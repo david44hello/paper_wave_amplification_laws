@@ -1,0 +1,914 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Frequency-Averaged Wave Amplification Obeys Exact Resonance-Free Laws from Earthquakes to Tsunamis},
+  pdfauthor={Dave Goel}
+}
+
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\Tr}{\operatorname{tr}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\numberwithin{equation}{section}
+
+\title[Frequency-Averaged Wave Amplification Laws]{Frequency-Averaged Wave Amplification Obeys Exact Resonance-Free Laws from Earthquakes to Tsunamis}
+\author{Dave Goel}
+\subjclass[2020]{Primary 74J20; Secondary 86A15, 76B15, 35P25}
+\keywords{wave amplification, Herglotz--Nevanlinna representation, quarter-wavelength approximation, Green's shoaling law, elastodynamics, heat kernel}
+
+
+\makeatletter
+\renewenvironment{abstract}{%
+  \global\setbox\abstractbox=\vtop \bgroup
+    \normalfont\Small
+    \list{}{\labelwidth\z@
+      \leftmargin1.2pc \rightmargin\leftmargin
+      \listparindent\normalparindent \itemindent\z@
+      \parsep\z@ \@plus\p@
+      \let\fullwidthdisplay\relax
+    }%
+    \item[\hskip\labelsep\scshape\abstractname.]%
+}{%
+  \endlist\egroup
+  \ifx\@setabstract\relax \@setabstracta \fi
+}
+\makeatother
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25628107}{December 25, 2026, 11:55 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/SMTNR.QVMTK}{mathpreprints.org/SMTNR.QVMTK}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Waves grow when they enter softer ground, shallower water, or narrower channels: earthquakes on sediments, tsunamis at a coast, sound in the ear, light at a surface. Internal reflections create sharp resonances that make amplification at any single frequency sensitive to every detail of the medium. We prove that its frequency average obeys universal, resonance-free laws across linear acoustic, elastic, shallow-water, and electromagnetic waves. For any lossless, uniformly positive, bounded-impedance one-dimensional layered or continuously varying medium overlying a uniform half-space and ending at a free surface, the Lorentzian-weighted mean of the squared surface-to-outcrop amplification at any bandwidth $\eta>0$ equals exactly the incoming impedance divided by an effective surface impedance $Z_{\mathrm{eff}}(\eta)$ that contains no resonance and lies between (strictly for any non-uniform profile) the harmonic and arithmetic means of the impedance over travel time with explicit weight $2\eta e^{-2\eta\tau}$. Matching the exponential mean depth $\bar{\tau}=(2\eta)^{-1}$ to the quarter-wavelength cutoff depth $(4f)^{-1}$ ($\eta=2f$), this replaces the empirical quarter-wavelength approximation of seismology with an exact finite-bandwidth identity and two-sided variational bounds, yields a sharp finite-band ceiling with constant $\pi$, and tightens the upper bound on $Z_{\mathrm{eff}}(\eta)$ to a geometric-mean bound whenever impedance is non-decreasing with depth. In the wide-band limit, an elementary Herglotz--Tauberian proof shows that only the two end impedances count for every uniformly positive, bounded profile admitting a surface Lebesgue limit, unconditionally completing the multi-layer conservation law for Normalized Energy Density at the surface, in every interior layer, and at every interface including the basement, and converting Green's 1838 shoaling rule for shallow-water waves into an exact averaged law for arbitrary uniformly positive, bounded non-WKB bathymetry and channel width admitting positive coastal limits at a reflecting wall. Passive causal viscoelasticity with positive relaxed modulus and uniformly bounded relaxation spectrum---or parallel velocity drag---can only lower the mean relative to the relaxed elastic baseline (and stays capped by the unrelaxed surface ratio in the wide-band limit when the Kelvin--Voigt viscosity vanishes, the density and unrelaxed modulus admit right surface Lebesgue limits, and the near-surface relaxation spectra are uniformly tight), while linear shallow-water bottom friction subtracts a nonnegative dissipation deficit below its lossy mobility and stays capped by Green's law in the wide-band limit. For coupled compressional and shear (P--SV) and three-dimensional anisotropic elastic strata at subcritical oblique incidence, where mode conversion breaks scalar invariants, we prove an exact matrix amplification law together with two-sided Cherkaev--Gibiansky Loewner bounds, and exhibit fast-layer counterexamples showing subcriticality in every layer is sharp. In two- and three-dimensional heterogeneous media and surface topography that are uniform outside a bounded region, the direction- and Gaussian-band-averaged squared scalar amplification is bounded above by (and equals whenever no trapped or guided modes intervene) the heat-kernel return probability ratio, yielding exact wide-band amplification factors at topographic ridges and corners. We test the theorems against direct time-domain wave simulations, analytical counterexamples, 945 measured shear-wave velocity profiles (invasive and non-invasive), and laboratory coastal bathymetry, and contrast the resulting 1D ceilings against empirical earthquake amplification across up to 1,723 Japanese strong-motion stations.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/SMTNR.QVMTK}{mathpreprints.org/SMTNR.QVMTK} and \href{https://github.com/david44hello/paper_wave_amplification_laws/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-25, 11:55 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25628107}{doi:10.5281/zenodo.25628107} (latest \href{https://doi.org/10.5281/zenodo.25628106}{25628106}) \textperiodcentered{} \href{https://github.com/david44hello/paper_wave_amplification_laws/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+\label{sec:intro}
+
+When a seismic wave climbs out of crystalline bedrock into soft basin sediments, or a tsunami crosses a continental shelf into a narrowing harbor, its amplitude grows. Two distinct mechanisms compete at the surface: the drop in wave impedance concentrates energy into a larger displacement, while multiple reflections between internal interfaces produce a forest of narrow resonances and antiresonances. Because shifting a single buried layer by a fraction of a wavelength moves every resonant peak, predicting single-frequency amplification requires detailed knowledge of the entire medium. Yet engineers, geophysicists, and oceanographers have long relied on smooth, resonance-free approximations: George Green's 1838 shoaling rule $H \propto b^{-1/2} h^{-1/4}$ for long water waves in a slowly varying canal \cite{Green1838}, and the quarter-wavelength (square-root-impedance) approximation of seismology \cite{JoynerWarrickFumal1981,BooreJoyner1997,Boore2013}. Green's shoaling rule had not been proved as an exact law beyond slowly varying (WKB) media; in seismology, Day \cite{Day1996} proved analytically that the wide-band root-mean-square SH surface amplification of a lossless piecewise-continuous one-dimensional half-space depends only on the surface and basement impedances (and that band averages depend only on structure down to two-way travel time $1/\Delta f$), while exact finite-bandwidth identities and two-sided variational bounds replacing the empirical quarter-wavelength approximation remained open.
+
+\medskip
+\noindent\textbf{The laws.}
+We show that averaging squared amplification over frequency removes every resonance completely and reveals exact, universal laws governing one-dimensional scalar waves, dissipative viscoelastic media, coupled multi-mode elastic waves, and three-dimensional heterogeneous media with surface topography.
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \emph{Finite-bandwidth 1D law and exact quarter-wavelength bounds (Theorem~\ref{thm:scalar1d}).}
+Consider any uniformly positive, bounded measurable one-dimensional impedance profile $Z(\tau)$ ($0 < Z_{\min} \le Z(\tau) \le Z_{\max} < \infty$) in one-way travel time $\tau \ge 0$ below a free surface ($\tau=0$), matching a uniform half-space $Z_b$ for $\tau \ge T$. Let $A(\omega)$ denote the complex surface-to-outcrop amplification at angular frequency $\omega$ (free-surface motion divided by the motion on a bare half-space of impedance $Z_b$). For every bandwidth $\eta > 0$,
+\begin{equation}
+  \langle |A|^2 \rangle_{\mathrm{L},\eta}
+  \;:=\;
+  \frac{2}{\pi}\int_0^\infty |A(\omega)|^2\,\frac{\eta}{\eta^2+\omega^2}\,d\omega
+  \;=\;
+  Z_b\,Y(\eta)
+  \;=\;
+  \frac{Z_b}{Z_{\mathrm{eff}}(\eta)},
+  \label{eq:intro-law}
+\end{equation}
+where $Y(s)$ is the surface mobility (admittance) evaluated on the positive real Laplace axis $s=\eta>0$. At real $s=\eta$, wave oscillation turns into pure exponential decay, all resonances vanish, and $Z_{\mathrm{eff}}(\eta)=1/Y(\eta)$ satisfies the exact two-sided bracket
+\begin{equation}
+  \left\langle \frac{1}{Z} \right\rangle_\eta^{-1}
+  \;\le\;
+  Z_{\mathrm{eff}}(\eta)
+  \;\le\;
+  \langle Z \rangle_\eta,
+  \qquad
+  \langle g \rangle_\eta \;:=\; \int_0^\infty 2\eta e^{-2\eta\tau}\,g(\tau)\,d\tau.
+  \label{eq:intro-bounds}
+\end{equation}
+The weight $2\eta e^{-2\eta\tau}$ has mean travel-time depth $\bar{\tau} = (2\eta)^{-1}$: at $\eta = 2f$ (with angular bandwidth $\eta$ in $\mathrm{s}^{-1}$, i.e.\ $\mathrm{rad\,s^{-1}}$, and cyclic frequency $f$ in $\mathrm{Hz}$) this matches the quarter-wavelength cutoff depth $(4f)^{-1}$ (twice the quarter-wavelength boxcar's mean depth $(8f)^{-1}$). Thus \eqref{eq:intro-law}--\eqref{eq:intro-bounds} replace the empirical quarter-wavelength approximation with an exact finite-bandwidth identity and two-sided variational bounds for arbitrary discontinuous or continuous profiles (with strict inequalities in \eqref{eq:intro-bounds} whenever $Z$ is non-uniform; for oblique SH waves, subcriticality $p < 1/\operatorname{ess\,sup}_z v_S(z)$ in every layer is required). Over any unweighted box $[0,\Omega]$, $\frac{1}{\Omega}\int_0^\Omega |A(\omega)|^2\,d\omega \le \pi Z_b Y(\Omega)$ with sharp constant $\pi$ over all bands. Whenever impedance is non-decreasing with depth, the arithmetic upper bound in \eqref{eq:intro-bounds} sharpens (strictly for non-uniform profiles) to the geometric mean $Z_{\mathrm{eff}}(\eta) \le \exp(\langle \ln Z\rangle_\eta)$, and $Z_b Y(\eta)$ is non-decreasing from $1$ to $Z_b/Z(0^+)$.
+
+\item \emph{Wide-band universality, interior/interface laws, and exact averaged Green's law (Theorem~\ref{thm:wideband}).}
+Whenever $\tau=0$ is a right Lebesgue point of $Z$ with value $Z(0^+)$, an elementary Herglotz--Tauberian proof establishes the unweighted Ces\`aro limit
+\begin{equation}
+  \lim_{\Omega\to\infty}\frac{1}{\Omega}\int_0^\Omega |A(\omega)|^2\,d\omega
+  \;=\;
+  \frac{Z_b}{Z(0^+)}.
+  \label{eq:intro-cesaro}
+\end{equation}
+The same method applied to interior traction- and velocity-jump Green's functions proves layer-by-layer conservation of Normalized Energy Density (NED) unconditionally across all rational-dependence dimensions $1 \le d \le n$ of discrete travel times---resolving Problem~7.6 of Goto \cite{Goto2026}---as well as continuous profiles, and yields exact interface Ces\`aro laws $\langle |v_2(\tau_0)|^2\rangle = Z_b/(Z_-+Z_+)$ at every internal interface and $\langle |v_2(T)|^2\rangle = Z_b/(Z(T^-)+Z_b)$ at the basement interface. Applied to linearized shallow-water waves in a channel of uniformly positive, bounded measurable depth $h(x)\in[h_{\min},h_{\max}]$ and width $b(x)\in[b_{\min},b_{\max}]$ (uniform outside a finite coastal zone) admitting positive right coastal limits at a vertical reflecting wall ($Z(\tau)=b\sqrt{gh}$), \eqref{eq:intro-cesaro} proves that Green's 1838 scaling $\sqrt{Z_0/Z_c} = (b_0/b_c)^{1/2}(h_0/h_c)^{1/4}$ holds \emph{exactly in the root-mean-square frequency average} for every non-WKB bathymetry and channel variation meeting those coastal limits, regardless of how abrupt the reflections are.
+
+\item \emph{Causal viscoelasticity and friction (Theorem~\ref{thm:damping}).}
+For passive linear Boltzmann viscoelastic media with strictly positive relaxed modulus $M_R\ge M_{\min}>0$ and uniformly bounded relaxation measures (including Kelvin--Voigt, standard linear solid, Prony series, and band-limited constant-$Q$ relaxation spectra, excluding zero-relaxed-modulus Maxwell fluids and unbounded-mass ideal power-law $s^{2\gamma}$) and parallel velocity drag $r(z)\ge 0$, reciprocity holds without modification while internal dissipation nonnegatively (strictly whenever dissipation is nonzero) subtracts from the radiated energy flux, yielding $\langle |A_{\mathrm{lossy}}|^2\rangle_{\mathrm{L},\eta} \le Z_b Y_{\mathrm{lossy}}(\eta) \le Z_b Y_{\mathrm{elastic},M_R}(\eta)$ relative to the relaxed modulus $M_R = M(\cdot,0)$ (and the wide-band unrelaxed cap $Z_b/Z_U(0^+)$ when $\eta_{\mathrm{KV}}\equiv 0$, $M_U$ and $\rho$ admit right Lebesgue limits at $0^+$, and the relaxation measures are uniformly tight near the surface). For shallow-water series bottom friction, the dissipation deficit $\langle |A_{\mathrm{friction}}|^2\rangle_{\mathrm{L},\eta} \le Z_0 Y_{\mathrm{friction}}(\eta)$ and wide-band Green's cap remain exact while the mobility inequality reverses ($Y_{\mathrm{friction}}(\eta)\ge Y_{\mathrm{lossless}}(\eta)$, Remark~\ref{rem:friction-duality}). We also exhibit explicit standard-linear-solid counterexamples showing that dispersion can exceed the \emph{unrelaxed} elastic value, clarifying which elastic baseline is universal.
+
+\item \emph{Coupled multi-mode elastic matrix law (Theorem~\ref{thm:matrix}).}
+In stratified two-dimensional P--SV and three-dimensional anisotropic elastic solids at oblique incidence (horizontal slowness $\mathbf{p}$), mode conversion at every interface breaks scalar NED conservation. We prove that whenever the slowness is subcritical in every layer ($|\mathbf{p}| < 1/\operatorname{ess\,sup}_z c_{\max}(\hat{\mathbf{p}},z)$), the Stroh Hamiltonian energy form is strictly positive definite, the surface mobility matrix $\mathbf{Y}(s,\mathbf{p})$ is matrix positive-real on $\RePart s > 0$, and the outcrop-normalized incident-to-surface transfer matrix satisfies the exact finite-bandwidth matrix law
+\begin{equation}
+  \frac{1}{\pi}\int_{-\infty}^\infty \frac{\eta}{\eta^2+\omega^2}\,
+  \mathbf{A}(\omega,\mathbf{p})\,\Herm\!\big(\mathbf{Z}_{b,\mathrm{dn}}(\mathbf{p})^{-1}\big)\,\mathbf{A}(\omega,\mathbf{p})^H\,d\omega
+  \;=\;
+  \Herm\mathbf{Y}(\eta,\mathbf{p}),
+  \label{eq:intro-matrix}
+\end{equation}
+whose wide-band limit depends solely on the surface layer (for right-continuous surface properties), together with two-sided Cherkaev--Gibiansky Loewner bounds. Explicit fast-layer counterexamples with poles in $\RePart s > 0$ prove that subcriticality throughout the stack is sharp.
+
+\item \emph{Three-dimensional heterogeneous media and topography (Theorem~\ref{thm:3d}).}
+For scalar waves ($\rho u_{tt} = \nabla\cdot(\kappa\nabla u)$) in two- and three-dimensional heterogeneous media and surface topography that are uniform outside a bounded region $B_R$, the direction- and Gaussian-band-averaged ($\omega^{d-1}e^{-t\omega^2}$) squared amplification is bounded above by the heat-kernel return probability ratio $K_t(\mathbf{x},\mathbf{x})/K_t^{\mathrm{flat}}(\mathbf{0},\mathbf{0})$, with exact equality whenever no trapped or guided modes intervene (including compactly supported smooth or piecewise-constant perturbations across finitely many regular subdomains where Rellich's theorem and unique continuation exclude positive $L^2$ eigenvalues). Whenever $(\rho,\kappa)$ are continuous at $\mathbf{x}$ and $\partial\mathcal{D}$ admits a local tangent cone of solid angle $\Theta_{\mathrm{loc}}(\mathbf{x})$ at $\mathbf{x}$, the wide-band ($t\to 0^+$, $\Omega\to\infty$) limit obeys the upper bound $\frac{|S^{d-1}_+|}{\Theta_{\mathrm{loc}}(\mathbf{x})}\frac{\rho_0 c_0^d}{\rho(\mathbf{x})c(\mathbf{x})^d}$ (with exact limit whenever no $L^2$ eigenfunction is nonvanishing at $\mathbf{x}$), predicting a $\pi/\theta$ energy enhancement at a 2D ridge of opening angle $\theta$, a $2\pi/\Theta_{\mathrm{peak}}$ enhancement at a 3D peak of solid angle $\Theta_{\mathrm{peak}}$, and a $c^{-d}$ velocity scaling at fixed density ($c^{-1}$ in 1D, $c^{-2}$ in 2D, $c^{-3}$ in 3D). For any nonzero real finite-footprint sensor or foundation $\phi\in (L^2(\partial\mathcal{D})\cap L^1(\partial\mathcal{D}))\setminus\{0\}$, the 3D resolvent mobility $Y_\phi(\eta)$ is finite and non-increasing in $(\kappa,\rho)$ on a fixed domain.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Why it is true.}
+For Theorems~\ref{thm:scalar1d}--\ref{thm:matrix}, two elementary physical identities drive the theory. First, \emph{reciprocity} equates the free-surface motion produced by an incident wave from the basement to the basement wave radiated by a unit force at the surface. Second, \emph{energy flux conservation} equates the power radiated into the basement to the real part of the surface mobility $\RePart Y(-i\omega)$ (minus any internal dissipation). Combining the two turns the squared amplification $|A(\omega)|^2$---a nonlinear, wildly resonant function of frequency---into the boundary real part of a causal, holomorphic positive-real function $Y(s)$. Poisson's formula immediately replaces the oscillatory real-frequency average by the single real-axis evaluation $Y(\eta)$, where the wave equation becomes a positive-definite elliptic problem governed by Dirichlet and Thomson variational principles (or their Cherkaev--Gibiansky extension in coupled elastodynamics). In Theorem~\ref{thm:3d}(a)--(b), the spectral theorem and generalized eigenfunction expansion directly bound the Gaussian-weighted directional average above by (and, absent embedded $L^2$ eigenvalues, equate it to) the on-diagonal heat kernel, whose short-time limit is governed by parabolic locality on the tangent cone.
+
+\medskip
+\noindent\textbf{What is old and what is new.}
+In seismology, Joyner, Warrick, and Fumal \cite{JoynerWarrickFumal1981} and Boore and Joyner \cite{BooreJoyner1997} introduced the quarter-wavelength (square-root-impedance) approximation, whose accuracy and limitations were analyzed empirically by Boore \cite{Boore2013} and Boore and Abrahamson \cite{BooreAbrahamson2023}. Day \cite{Day1996} proved analytically for lossless piecewise-continuous one-dimensional SH half-spaces that the wide-band root-mean-square surface amplification depends only on the surface and basement impedances (and that band averages depend only on structure down to two-way travel time $1/\Delta f$); however, no exact finite-bandwidth identity or two-sided variational bounds were previously established. Goto, Sawada, and Hirai \cite{GotoSawadaHirai2011} discovered conservation of Normalized Energy Density in lossless layered SH media and proved it analytically for two layers, while Goto et al.\ \cite{Goto2013GJI} applied its decay to estimate near-surface damping. In a recent preprint, Goto \cite{Goto2026} (our proof of Theorem~\ref{thm:wideband}(b) below is self-contained and independent of \cite{Goto2026}) proved multi-layer SH NED conservation for commensurable ($d=1$) and $\mathbb{Q}$-independent ($d=n$) travel times via Bernstein--Szeg\H{o} polynomials and torus lifting, explicitly leaving the intermediate commensurability regime $1 < d < n$ open (Problem~7.6), without continuous profiles, finite-bandwidth laws, variational bounds, or coupled P--SV modes. In hydrodynamics, Green's 1838 shoaling law \cite{Green1838} has remained a WKB approximation for slowly varying canals; no exact frequency-averaged shoaling identity for non-WKB bathymetry was known. In quantum optics and elastodynamics, Barnett and Loudon \cite{BarnettLoudon1996} derived a spontaneous-emission LDOS sum rule, while Lobkis and Weaver \cite{LobkisWeaver2001}, S\'anchez-Sesma et al.\ \cite{SanchezSesma2011}, and Kawase et al.\ \cite{Kawase2011} connected equipartitioned diffuse fields frequency-by-frequency to $\ImPart G(\mathbf{x},\mathbf{x};\omega)$, and S\'anchez-Sesma \cite{SanchezSesma1985} derived canonical antiplane SH wedge diffraction factors. Our proofs build on classical Herglotz--Nevanlinna representations \cite{Donoghue1974}, Karamata's Tauberian theorem \cite{BinghamGoldieTeugels1987}, Stroh's elastodynamic formalism \cite{Stroh1962,AkiRichards2002}, Cherkaev--Gibiansky variational principles \cite{CherkaevGibiansky1994} (extended to fixed-frequency and dissipative time-harmonic waves by Milton, Seppecher, and Bouchitt\'e \cite{MiltonSeppecherBouchitte2009} and Milton and Willis \cite{MiltonWillis2010}, whereas here we apply them on the positive real Laplace axis $s=\eta>0$ to bound frequency-averaged amplification), and heat-kernel locality \cite{Davies1989,Mosco1994,KuwaeShioya2003}. New here are the exact finite-bandwidth Herglotz--Poisson law and two-sided Riccati/variational QWL bounds (Theorem~\ref{thm:scalar1d}), the sharp $\pi$ box bound and monotone geometric-mean upgrade, the self-contained Herglotz--Tauberian extension of the wide-band surface law to measurable profiles with a surface right Lebesgue point together with interior/interface/basement conservation laws resolving Goto's Problem~7.6 across all commensurability classes and the exact non-WKB shallow-water Green's law (Theorem~\ref{thm:wideband}), the relaxed-modulus viscoelastic ceiling and unrelaxed counterexamples (Theorem~\ref{thm:damping} and Proposition~\ref{prop:unrelaxed}), the coupled P--SV / 3D anisotropic matrix amplification law with Cherkaev--Gibiansky Loewner bounds and fast-layer sharpness counterexamples (Theorem~\ref{thm:matrix} and Proposition~\ref{prop:fastlayer}), the 3D heat-kernel / finite-footprint resolvent framework (Theorem~\ref{thm:3d}), and direct verification across time-domain PDE simulations, measured shear-wave velocity and coastal datasets, and empirical strong-motion diagnostics.
+
+\section{Mathematical Setting and Main Theorems}
+\label{sec:theory}
+
+Throughout this paper, time-harmonic fields carry the factor $e^{-i\omega t}$, corresponding to the Laplace variable $s = -i\omega$ on the closed right half-plane $\overline{\mathbb{C}_+} := \{s\in\mathbb{C}:\RePart s \ge 0\}$ (with open right half-plane $\mathbb{C}_+ := \{\RePart s > 0\}$). For any complex square matrix $M$, we write $\Herm(M) := \frac{1}{2}(M + M^H)$ where $M^H = \overline{M}^T$, and $A \preceq B$ for the Loewner partial order ($B - A$ positive semidefinite). For any bandwidth parameter $\eta > 0$, define the Lorentzian frequency average (for even $F$) and exponential travel-time average:
+\begin{equation}
+  \langle F \rangle_{\mathrm{L},\eta} := \frac{2}{\pi}\int_0^\infty \frac{\eta}{\eta^2+\omega^2}\,F(\omega)\,d\omega,
+  \qquad
+  \langle g \rangle_\eta := \int_0^\infty 2\eta e^{-2\eta\tau}\,g(\tau)\,d\tau.
+  \label{eq:averages}
+\end{equation}
+The weight $2\eta e^{-2\eta\tau}$ integrates to $1$ on $[0,\infty)$ and has mean travel-time depth $\bar{\tau} = (2\eta)^{-1}$.
+
+\subsection{Scalar 1D finite-bandwidth law, two-sided bounds, and monotone upgrade}
+\label{sec:t1}
+
+Let $T > 0$ and let $Z \in L^\infty([0,\infty))$ be a real measurable impedance profile satisfying
+\begin{equation}
+  0 < Z_{\min} \le Z(\tau) \le Z_{\max} < \infty \quad \text{for a.e.\ }\tau\in[0,\infty),
+  \qquad
+  Z(\tau) = Z_b \quad \text{for all }\tau \ge T,
+  \label{eq:Z-hyp}
+\end{equation}
+where $Z_b \in [Z_{\min},Z_{\max}]$ is the uniform basement impedance. (In physical depth $z\in[0,H]$ with uniformly positive bounded density $\rho$ and modulus $\mu$, $\tau(z)=\int_0^z \sqrt{\rho/\mu}\,dz'$ is a bi-Lipschitz homeomorphism onto $[0,T]$ and $Z(\tau)=\sqrt{\rho\mu}$.) For $s\in\mathbb{C}$, consider the Carath\'eodory linear first-order system on $[0,T]$ for velocity $v(\tau,s)$ and downward traction $f(\tau,s)$:
+\begin{equation}
+  v'(\tau) = -\frac{s}{Z(\tau)}\,f(\tau),
+  \qquad
+  f'(\tau) = -s Z(\tau)\,v(\tau)
+  \qquad\text{for a.e.\ }\tau\in[0,T],
+  \label{eq:1d-ode}
+\end{equation}
+subject to the basement downgoing radiation condition $f(T) = Z_b v(T)$. System~\eqref{eq:1d-ode} covers all standard 1D lossless reciprocal wave families: longitudinal acoustic waves ($v$ particle velocity, $f$ acoustic pressure, $Z=\rho c$); vertically or subcritically obliquely propagating elastic SH waves ($p < 1/\operatorname{ess\,sup}_z v_S(z)$, $v$ transverse velocity, $f$ shear traction, vertical travel time $d\tau=\sqrt{v_S^{-2}-p^2}\,dz$, and impedance $Z=\rho v_S^2\sqrt{v_S^{-2}-p^2}=\rho v_S\cos\theta$); linearized shallow-water waves ($v=\eta_{\mathrm{surf}}$ surface elevation, $f=q$ volume discharge, $Z=b\sqrt{gh}$); and normally incident 1D electromagnetic waves in stratified dielectric/magnetic media ($v=E_\parallel$, $f=H_\perp$, $Z=\sqrt{\varepsilon/\mu}$ at a magnetic wall, or $v=H_\parallel$, $f=-E_\perp$, $Z=\sqrt{\mu/\varepsilon}$ at a conducting surface).
+\begin{itemize}[nosep]
+\item \emph{Forced problem:} $f_1(0) = 1$, $f_1(T) = Z_b v_1(T)$, defining the \emph{surface mobility} $Y(s) := v_1(0,s)$ and \emph{effective surface impedance} $Z_{\mathrm{eff}}(\eta) := 1/Y(\eta)$ for $\eta>0$.
+\item \emph{Free-surface scattering problem:} $f_2(0) = 0$, decomposed at $\tau=T$ into upgoing and downgoing waves $v_2(T)=v_\uparrow+v_\downarrow$, $f_2(T)=-Z_b v_\uparrow + Z_b v_\downarrow$ so that $Z_b v_2(T)-f_2(T)=2 Z_b v_\uparrow$. Normalizing to unit bare-rock outcrop motion ($2v_\uparrow = 1$), define the \emph{surface-to-outcrop amplification} $A(s) := v_2(0,s)$ and write $A(\omega) := A(-i\omega)$.
+\end{itemize}
+
+\begin{theorem}[1D finite-bandwidth law, two-sided bounds, sharp box bound, and monotone upgrade]
+\label{thm:scalar1d}
+Under \eqref{eq:Z-hyp}, the following hold for every $\eta > 0$:
+\begin{enumerate}[label=(\alph*),nosep]
+\item \emph{Exact finite-bandwidth law:} $Y(s)$ and $A(s)$ are holomorphic on a neighborhood of $\overline{\mathbb{C}_+}$, satisfy $\RePart Y(s)>0$ on $\mathbb{C}_+$, satisfy $|A(\omega)|^2 = Z_b \RePart Y(-i\omega)$ for all $\omega\in\mathbb{R}$, and obey
+\begin{equation}
+  \frac{2}{\pi}\int_0^\infty \frac{\eta}{\eta^2+\omega^2}\,|A(\omega)|^2\,d\omega
+  \;=\; Z_b Y(\eta) \;=\; \frac{Z_b}{Z_{\mathrm{eff}}(\eta)}.
+  \label{eq:t1-law}
+\end{equation}
+\item \emph{Two-sided Riccati / Dirichlet--Thomson bounds:}
+\begin{equation}
+  \frac{Z_b}{\langle Z \rangle_\eta} \;\le\; Z_b Y(\eta) \;\le\; Z_b \left\langle \frac{1}{Z} \right\rangle_\eta,
+  \qquad\text{equivalently}\qquad
+  \left\langle \frac{1}{Z} \right\rangle_\eta^{-1} \;\le\; Z_{\mathrm{eff}}(\eta) \;\le\; \langle Z \rangle_\eta.
+  \label{eq:t1-bounds}
+\end{equation}
+Equality holds in either inequality of \eqref{eq:t1-bounds} for a single $\eta>0$ if and only if $Z(\tau)=Z_b$ for a.e.\ $\tau\ge 0$.
+\item \emph{Sharp finite-band box bound:} For every $\Omega > 0$ and every band $[\omega_1,\omega_2]\subset\mathbb{R}$ with center $\omega_0 = (\omega_1+\omega_2)/2$ and half-width $\Delta = (\omega_2-\omega_1)/2 > 0$,
+\begin{equation}
+  \frac{1}{\Omega}\int_0^\Omega |A(\omega)|^2\,d\omega \;\le\; \pi\,Z_b Y(\Omega),
+  \qquad
+  \frac{1}{\omega_2-\omega_1}\int_{\omega_1}^{\omega_2} |A(\omega)|^2\,d\omega \;\le\; \pi\,Z_b \RePart Y(\Delta - i\omega_0).
+  \label{eq:t1-box}
+\end{equation}
+The constant $\pi$ in \eqref{eq:t1-box} is sharp even within the class of two-layer elastic stacks.
+\item \emph{Monotone profile upgrade:} If $Z$ is non-decreasing on $[0,\infty)$ (with $Z(0^+):=\operatorname{ess\,lim}_{\tau\to 0^+} Z(\tau)>0$), then $\eta \mapsto Z_b Y(\eta)$ is non-decreasing on $(0,\infty)$, so $1 \le Z_b Y(\eta) \le Z_b/Z(0^+)$ for all $\eta>0$, and $Z_{\mathrm{eff}}(\eta)$ satisfies the tighter geometric-mean bound
+\begin{equation}
+  \left\langle \frac{1}{Z} \right\rangle_\eta^{-1}
+  \;\le\; Z_{\mathrm{eff}}(\eta)
+  \;\le\; \exp\bigl(\langle \ln Z \rangle_\eta\bigr)
+  \;\le\; \langle Z \rangle_\eta
+  \label{eq:t1-mono}
+\end{equation}
+(with strict inequalities whenever $Z$ is non-uniform). Conversely, if $Z$ is non-increasing on $[0,\infty)$, then $Z_{\mathrm{eff}}(\eta) \ge \exp(\langle\ln Z\rangle_\eta)$ and $\eta\mapsto Z_b Y(\eta)$ is non-increasing.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).}
+\textbf{Step 1:} Because $Z, Z^{-1}\in L^\infty([0,T])$, the coefficient matrix of \eqref{eq:1d-ode} is in $L^\infty([0,T];\mathbb{C}^{2\times 2})$ and linear in $s$. By Carath\'eodory ODE theory (Picard iteration), the fundamental matrix $P(\tau,s)$ with $P(0,s)=I_2$ exists uniquely, is absolutely continuous in $\tau\in[0,T]$, and is entire in $s\in\mathbb{C}$.
+
+\textbf{Step 2:} For any solution $(v,f)\in AC([0,T])^2$ of \eqref{eq:1d-ode}, $\frac{d}{d\tau}(\bar{v}f) = -\frac{\bar{s}}{Z}|f|^2 - s Z|v|^2$ a.e. Taking real parts and integrating on $[0,T]$ (zero jump terms since $v,f\in AC([0,T])$) yields
+\begin{equation}
+  \RePart\bigl(\bar{v}(0)f(0)\bigr) - \RePart\bigl(\bar{v}(T)f(T)\bigr)
+  = \RePart(s)\int_0^T \left(Z(\tau)|v(\tau)|^2 + \frac{|f(\tau)|^2}{Z(\tau)}\right)d\tau.
+  \label{eq:1d-energy}
+\end{equation}
+Writing $D(s) := Z_b P_{11}(T,s) - P_{21}(T,s)$, the radiation condition $f(T)=Z_b v(T)$ reads $D(s)v(0) = (P_{22}(T,s)-Z_b P_{12}(T,s))f(0)$. If $D(s)=0$ for some $s\in\overline{\mathbb{C}_+}$, taking $f(0)=0, v(0)=1$ in \eqref{eq:1d-energy} gives $0 = Z_b|v(T)|^2 + \RePart(s)\int_0^T(Z|v|^2+|f|^2/Z)\,d\tau$, forcing $v(T)=f(T)=0$ and hence $(v,f)\equiv(0,0)$ by uniqueness, a contradiction. Thus $D(s)\neq 0$ on $\overline{\mathbb{C}_+}$, so $Y(s)$ and $A(s)$ are holomorphic on a neighborhood of $\overline{\mathbb{C}_+}$.
+
+\textbf{Step 3:} Applying \eqref{eq:1d-energy} to $(v_1,f_1)$ ($f_1(0)=1$, $v_1(0)=Y(s)$, $f_1(T)=Z_b v_1(T)$) gives $\RePart Y(s) = Z_b|v_1(T,s)|^2 + \RePart(s)\int_0^T(Z|v_1|^2+|f_1|^2/Z)\,d\tau$. Thus $\RePart Y(s)>0$ on $\mathbb{C}_+$, and at $s=-i\omega$ ($\RePart s=0$), $\RePart Y(-i\omega) = Z_b |v_1(T,-i\omega)|^2$.
+
+\textbf{Step 4:} The Wronskian $W(\tau) := v_1(\tau)f_2(\tau) - f_1(\tau)v_2(\tau)\in AC([0,T])$ obeys $W'(\tau)=0$ a.e.\ by \eqref{eq:1d-ode}. Evaluating at $\tau=0$ gives $W(0) = -v_2(0) = -A(s)$; evaluating at $\tau=T$ gives $W(T) = -v_1(T)(Z_b v_2(T)-f_2(T)) = -Z_b v_1(T)$. Hence $A(s)=Z_b v_1(T,s)$, and at $s=-i\omega$, $|A(\omega)|^2 = Z_b^2|v_1(T,-i\omega)|^2 = Z_b\RePart Y(-i\omega)$.
+
+\textbf{Step 5:} Because $Y$ is holomorphic on $\mathbb{C}_+$ with $\RePart Y>0$, the Herglotz--Nevanlinna representation (written in the boundary convention $s=-i\omega$) gives $a\ge 0$ and a unique positive Borel measure $\mu$ on $\mathbb{R}$ with $\int_{\mathbb{R}}(1+\omega^2)^{-1}\,d\mu(\omega)<\infty$ such that
+\begin{equation}
+  \RePart Y(\eta - i\xi) = a\eta + \frac{1}{\pi}\int_{-\infty}^\infty \frac{\eta}{\eta^2+(\xi-\omega)^2}\,d\mu(\omega)
+  \qquad (\eta>0,\;\xi\in\mathbb{R}).
+  \label{eq:herglotz}
+\end{equation}
+Since $Y$ is continuous on $\overline{\mathbb{C}_+}$, Stieltjes inversion yields $d\mu(\omega) = \RePart Y(-i\omega)\,d\omega$. Because \eqref{eq:1d-ode} has real coefficients, Schwarz reflection $Y(\bar{s})=\overline{Y(s)}$ makes $\RePart Y(-i\omega)$ (and hence $|A(\omega)|^2$) even in $\omega$, so the two-sided integral $\frac{1}{\pi}\int_{-\infty}^\infty$ at $\xi=0$ folds to $\frac{2}{\pi}\int_0^\infty$. By Part~(b) below (proved independently using only real $s=\eta>0$), $Y(\eta)\le 1/Z_{\min}$ for all $\eta>0$, so $0\le a \le \lim_{\eta\to\infty} Y(\eta)/\eta = 0$, giving $a=0$. Setting $\xi=0$ in \eqref{eq:herglotz} and multiplying by $Z_b$ proves \eqref{eq:t1-law}.
+
+\medskip\noindent\emph{Part (b).}
+\textbf{Step 1:} Fix $\eta>0$ and extend $(v_1,f_1)$ to $[0,\infty)$ by $v_1(\tau)=v_1(T)e^{-\eta(\tau-T)}$, $f_1(\tau)=Z_b v_1(T)e^{-\eta(\tau-T)}$ for $\tau\ge T$. By \eqref{eq:1d-energy} on $[\tau,T]$, $v_1(\tau)f_1(\tau) = Z_b v_1(T)^2 + \eta\int_\tau^T (Z v_1^2+f_1^2/Z)\,d\tau' > 0$ for all $\tau\ge 0$. Hence $\zeta(\tau):=f_1(\tau)/v_1(\tau)>0$ is locally absolutely continuous on $[0,\infty)$ with $\zeta(0)=Z_{\mathrm{eff}}(\eta)$, $\zeta(\tau)=Z_b$ for $\tau\ge T$, and obeys the Riccati ODE $\zeta'(\tau)=\frac{\eta}{Z(\tau)}(\zeta(\tau)^2-Z(\tau)^2)$ a.e.
+
+\textbf{Step 2:} Since $\frac{\zeta^2-Z^2}{Z} - 2(\zeta-Z) = \frac{(\zeta-Z)^2}{Z}\ge 0$, multiplying by $e^{-2\eta\tau}$ gives $\frac{d}{d\tau}(e^{-2\eta\tau}\zeta) = -2\eta e^{-2\eta\tau}Z + \frac{\eta e^{-2\eta\tau}}{Z}(\zeta-Z)^2$ a.e. Integrating from $0$ to $\infty$ yields the exact deficit identity
+\begin{equation}
+  \langle Z \rangle_\eta - Z_{\mathrm{eff}}(\eta) = \int_0^\infty \frac{\eta e^{-2\eta\tau}}{Z(\tau)}\bigl(\zeta(\tau)-Z(\tau)\bigr)^2\,d\tau \ge 0.
+  \label{eq:dirichlet-deficit}
+\end{equation}
+Equality holds iff $\zeta=Z$ a.e., which implies $\zeta'=0$ a.e., hence $\zeta\equiv\zeta(T)=Z_b$ and $Z=Z_b$ a.e.
+
+\textbf{Step 3:} Setting $y(\tau):=1/\zeta(\tau)>0$ gives $y'=\eta Z(y^2-Z^{-2})$ a.e.; repeating Step~2 with $(Z,\zeta)$ replaced by $(Z^{-1},y)$ yields $\langle 1/Z\rangle_\eta - Y(\eta) = \int_0^\infty \eta Z(\tau)e^{-2\eta\tau}(y(\tau)-Z(\tau)^{-1})^2\,d\tau \ge 0$, with equality iff $Z=Z_b$ a.e.
+
+\medskip\noindent\emph{Part (c).}
+\textbf{Step 1:} Setting $s=\Delta-i\omega_0$ in \eqref{eq:herglotz} ($a=0$) and restricting the nonnegative integrand to $[\omega_1,\omega_2]=[\omega_0-\Delta,\omega_0+\Delta]$, where $\frac{\Delta}{\Delta^2+(\omega-\omega_0)^2} \ge \frac{1}{2\Delta} = \frac{1}{\omega_2-\omega_1}$, gives $\frac{1}{\omega_2-\omega_1}\int_{\omega_1}^{\omega_2}|A(\omega)|^2\,d\omega \le \pi Z_b\RePart Y(\Delta-i\omega_0)$; taking $[-\Omega,\Omega]$ gives the first bound in \eqref{eq:t1-box}.
+
+\textbf{Step 2:} For sharpness of $\pi$, fix $\Omega>0$ and $\delta\in(0,1/4)$ and take a two-layer stack over $Z_b\gg 1$ with heavy thin cap $Z_1 = m/\tau_1$ ($\tau_1\to 0^+$, $m=1$) over soft thin cushion $Z_2 = k\tau_2$ ($\tau_2\to 0^+$, $k=(1-\delta)^2\Omega^2$, resonance $\omega_r = \sqrt{k/m} = (1-\delta)\Omega$). As $\tau_1,\tau_2\to 0^+$ and then $Z_b\to\infty$, $Z_b Y(\Omega) = \frac{Z_b \Omega}{m(\Omega^2+\omega_r^2)} + O(1)$, while the narrow resonance around $\omega_r\in(0,\Omega)$ contributes $\int_0^\Omega |A(\omega)|^2\,d\omega = \frac{\pi Z_b}{2m}(1+o(1))$. The ratio converges to $\frac{\pi}{2}(1+(1-\delta)^2)\to \pi$ as $\delta\to 0^+$.
+
+\medskip\noindent\emph{Part (d).}
+Replace $Z$ on a null set by its right-continuous non-decreasing representative.
+\textbf{Step 1:} Fix $\varepsilon>0$ and let $\zeta_\varepsilon$ solve $\zeta_\varepsilon'=\frac{\eta}{Z}(\zeta_\varepsilon^2-Z^2)$ with $\zeta_\varepsilon(T)=Z_b+\varepsilon>Z(T)$. Because $\zeta_\varepsilon$ is the impedance ratio $f_\varepsilon/v_\varepsilon$ of the linear system~\eqref{eq:1d-ode} with strictly positive basement impedance $Z_b+\varepsilon>0$, Part~(b) Step~1 guarantees that $\zeta_\varepsilon$ exists globally on $[0,T]$ and stays strictly positive ($\zeta_\varepsilon(\tau)>0$ for all $\tau\in[0,T]$). If $\zeta_\varepsilon(\tau_0)<Z(\tau_0)$ for some $\tau_0\in[0,T)$, let $\tau_1:=\inf\{\tau\in[\tau_0,T]:\zeta_\varepsilon(\tau)\ge Z(\tau)\}\le T$; by continuity of $\zeta_\varepsilon$ and right-continuity of $Z$, $\tau_1 > \tau_0$. On $[\tau_0,\tau_1)$ we have $0<\zeta_\varepsilon(\tau)<Z(\tau)$, hence $\zeta_\varepsilon^2-Z^2<0$ and $\zeta_\varepsilon' < 0$ a.e., so $\zeta_\varepsilon(\tau_1)\le\zeta_\varepsilon(\tau_0)<Z(\tau_0)\le Z(\tau_1^-)$; yet taking $\tau_k\downarrow\tau_1$ with $\zeta_\varepsilon(\tau_k)\ge Z(\tau_k)\ge Z(\tau_1^-)$ gives $\zeta_\varepsilon(\tau_1)\ge Z(\tau_1^-)$ by continuity, a contradiction. Letting $\varepsilon\to 0^+$ gives $\zeta(\tau)\ge Z(\tau)$ on $[0,T]$.
+
+\textbf{Step 2:} For $0<\eta_1<\eta_2$, $\delta(\tau):=\zeta(\tau;\eta_1)-\zeta(\tau;\eta_2)$ satisfies $\delta(T)=0$ and $\delta' - \frac{\eta_1(\zeta_1+\zeta_2)}{Z}\delta = (\eta_1-\eta_2)\frac{\zeta_2^2-Z^2}{Z}\le 0$ a.e. Multiplying by the positive integrating factor $\exp(\int_\tau^T \frac{\eta_1(\zeta_1+\zeta_2)}{Z}\,d\tau')$ gives $\delta(0)\ge 0$, so $Y(\eta)=1/\zeta(0;\eta)$ is non-decreasing. Since $\zeta(0;\eta)\ge Z(0^+)$ and $\lim_{\eta\to 0^+}Y(\eta)=1/Z_b$ from \eqref{eq:t1-bounds}, we get $1\le Z_b Y(\eta)\le Z_b/Z(0^+)$.
+
+\textbf{Step 3:} Dividing the Riccati ODE by $\zeta>0$ gives $(\ln\zeta)' = 2\eta\sinh(\ln(\zeta/Z))\ge 2\eta\ln(\zeta/Z)$ a.e.\ because $\ln(\zeta/Z)\ge 0$ and $\sinh u\ge u$ for $u\ge 0$. Multiplying by $e^{-2\eta\tau}$ and integrating on $[0,\infty)$ yields $-\ln Z_{\mathrm{eff}}(\eta)\ge -\langle\ln Z\rangle_\eta$, i.e.\ $Z_{\mathrm{eff}}(\eta)\le\exp(\langle\ln Z\rangle_\eta)\le\langle Z\rangle_\eta$ (by Jensen's inequality). For non-increasing $Z$, every inequality reverses.
+\end{proof}
+
+\subsection{Wide-band universality, Goto's Problem~7.6, interface laws, and Green's law}
+\label{sec:t2}
+
+\begin{theorem}[Wide-band law, interior/interface conservation, and exact averaged Green's law]
+\label{thm:wideband}
+Let $Z\in L^\infty([0,\infty))$ satisfy \eqref{eq:Z-hyp}.
+\begin{enumerate}[label=(\alph*),nosep]
+\item \emph{Unconditional wide-band law:} If there exists $Z_0>0$ such that $\lim_{\eta\to\infty}\int_0^\infty 2\eta e^{-2\eta\tau}|Z(\tau)-Z_0|\,d\tau = 0$ (in particular, whenever $\tau=0$ is a right Lebesgue point of $Z$), then
+\begin{equation}
+  \lim_{\Omega\to\infty}\frac{1}{\Omega}\int_0^\Omega |A(\omega)|^2\,d\omega \;=\; \frac{Z_b}{Z_0}.
+  \label{eq:t2-cesaro}
+\end{equation}
+\item \emph{Interior depths, interfaces, basement contact, and Goto's Problem~7.6:} For any depth $\tau_0\in(0,T]$ with left and right Lebesgue limits $Z_-:=Z(\tau_0^-)>0$ and $Z_+:=Z(\tau_0^+)>0$ (with $Z_+=Z_b$ at the basement interface $\tau_0=T$), the free-surface scattering solution $(v_2,f_2)$ (normalized to $2v_\uparrow=1$) obeys
+\begin{equation}
+  \lim_{\Omega\to\infty}\frac{1}{\Omega}\int_0^\Omega |v_2(\tau_0,\omega)|^2\,d\omega = \frac{Z_b}{Z_-+Z_+},
+  \qquad
+  \lim_{\Omega\to\infty}\frac{1}{\Omega}\int_0^\Omega |f_2(\tau_0,\omega)|^2\,d\omega = \frac{Z_b Z_- Z_+}{Z_-+Z_+}.
+  \label{eq:t2-interface}
+\end{equation}
+In particular, for any $n$-layer stack with arbitrary travel times $(\tau_1,\dots,\tau_n)\in(0,\infty)^n$ (covering every rational-dependence dimension $1\le d\le n$, resolving Problem~7.6 of \cite{Goto2026}), at any interior point of layer $k$ ($Z_-=Z_+=Z_k$) the upgoing ($+$) and downgoing ($-$) wave components $v_k^\pm = \frac{1}{2}(v_2\mp f_2/Z_k)$ obey exact Normalized Energy Density conservation:
+\begin{equation}
+  Z_k \lim_{\Omega\to\infty}\frac{1}{\Omega}\int_0^\Omega \bigl(|v_k^+(\omega)|^2 + |v_k^-(\omega)|^2\bigr)\,d\omega
+  \;=\; Z_b\bigl(|v_\uparrow|^2 + |v_\downarrow|^2\bigr) \qquad (k=1,\dots,n).
+  \label{eq:t2-ned}
+\end{equation}
+\item \emph{Exact averaged Green's law (1838):} For linearized 1D shallow-water waves in a channel of arbitrary measurable depth $h(x)\in[h_{\min},h_{\max}]$ ($h_{\min}>0$) and width $b(x)\in[b_{\min},b_{\max}]$ ($b_{\min}>0$) on $[0,L]$, uniform open ocean $(h_0,b_0)$ on $x\ge L$, and a vertical reflecting wall $q(0)=0$ at $x=0$ with right Lebesgue limits $h(0^+)=h_c>0, b(0^+)=b_c>0$, setting $\tau(x)=\int_0^x (gh(x'))^{-1/2}\,dx'$ and $Z(\tau)=b(x)\sqrt{gh(x)}$ (with amplification $A(\omega):=\eta_{\mathrm{surf}}(0,\omega)/(2\eta_{\mathrm{inc}}(\omega))$ normalized to bare vertical-wall reflection $2v_\uparrow=1$) yields Theorem~\ref{thm:scalar1d} for every $\eta>0$ and
+\begin{equation}
+  \lim_{\Omega\to\infty}\frac{1}{\Omega}\int_0^\Omega |A(\omega)|^2\,d\omega
+  \;=\; \frac{b_0}{b_c}\sqrt{\frac{h_0}{h_c}}
+  \qquad\Longleftrightarrow\qquad
+  A_{\mathrm{RMS}} \;=\; \left(\frac{b_0}{b_c}\right)^{1/2}\left(\frac{h_0}{h_c}\right)^{1/4}.
+  \label{eq:t2-green}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).}
+\textbf{Step 1:} Because $|Z^{-1}-Z_0^{-1}|\le (Z_{\min}Z_0)^{-1}|Z-Z_0|$, the hypothesis implies $\langle Z\rangle_\eta\to Z_0$ and $\langle 1/Z\rangle_\eta\to 1/Z_0$ as $\eta\to\infty$; by \eqref{eq:t1-bounds}, $Z_b Y(\eta)\to Z_b/Z_0 =: L$. (If $0$ is a right Lebesgue point, $F(h):=\int_0^h|Z-Z_0|\,d\tau = o(h)$ and integration by parts gives $\int_0^\infty 2\eta e^{-2\eta\tau}|Z-Z_0|\,d\tau = \int_0^\infty u e^{-u}\frac{F(u/(2\eta))}{u/(2\eta)}\,du\to 0$ by dominated convergence.)
+
+\textbf{Step 2:} For each $\Omega>0$, define the positive finite Borel measure $\sigma_\Omega$ on $[0,1]$ as the pushforward under $t=(1+u^2)^{-1}:[0,\infty)\to(0,1]$ (with $\sigma_\Omega(\{0\})=0$) of $\frac{2}{\pi}\frac{1}{1+u^2}|A(\Omega u)|^2\,du$, and let $\sigma_\infty$ be the corresponding measure with $|A(\Omega u)|^2$ replaced by $L$ (which has density $\frac{L}{\pi}t^{-1/2}(1-t)^{-1/2}\in L^1(0,1)$ and no atoms).
+
+\textbf{Step 3:} For every $c>0$, set $h_c(t):=\frac{c}{1+(c^2-1)t}\in C([0,1])$. Since $h_c((1+u^2)^{-1})(1+u^2)^{-1}=\frac{c}{c^2+u^2}$, Theorem~\ref{thm:scalar1d}(a) at $\eta=c\Omega$ gives
+\begin{equation}
+  \int_0^1 h_c(t)\,d\sigma_\Omega(t) = Z_b Y(c\Omega) \xrightarrow{\;\Omega\to\infty\;} L = \int_0^1 h_c(t)\,d\sigma_\infty(t).
+  \label{eq:taub-hc}
+\end{equation}
+In particular ($c=1$), $\sigma_\Omega([0,1]) = Z_b Y(\Omega)\to L$.
+
+\textbf{Step 4:} For $\lambda\in(-1/2,1/2)$, $g_\lambda(t):=(1+\lambda t)^{-1} = c^{-1}h_c(t)$ with $c=\sqrt{1+\lambda}$ lies in $\operatorname{span}\{h_c:c>0\}$. By Taylor's theorem, the $k$-th divided forward finite difference of $g_\lambda$ at $\lambda=0$ converges uniformly on $[0,1]$ to $\partial_\lambda^k g_\lambda(t)|_{\lambda=0}=(-1)^k k!\,t^k$. Hence every polynomial lies in the uniform closure of $\operatorname{span}\{h_c\}$, which is therefore uniformly dense in $C([0,1])$ by the Weierstrass theorem.
+
+\textbf{Step 5:} By uniform density and $\sigma_\Omega([0,1])\to L$, \eqref{eq:taub-hc} extends to $\int_0^1 g\,d\sigma_\Omega\to\int_0^1 g\,d\sigma_\infty$ for every $g\in C([0,1])$. Now $\frac{1}{\Omega}\int_0^\Omega |A(\omega)|^2\,d\omega = \int_0^1 \psi(t)\,d\sigma_\Omega(t)$ where $\psi(t):=\frac{\pi}{2t}\mathbf{1}_{[1/2,1]}(t)$ has $\int_0^1\psi\,d\sigma_\infty = L$. For $\delta\in(0,1/4)$, sandwich $0\le\psi_\delta^-\le\psi\le\psi_\delta^+$ by continuous ramps equal to $\psi$ outside $[1/2-\delta,1/2+\delta]$. Letting $\Omega\to\infty$ and then $\delta\to 0^+$ (using $\sigma_\infty(\{1/2\})=0$ and dominated convergence) proves \eqref{eq:t2-cesaro}.
+
+\medskip\noindent\emph{Part (b).}
+\textbf{Step 1:} For $\tau_0\in(0,T]$, define $Y_{\tau_0}(s)$ as $v_1(\tau_0)$ for the solution of \eqref{eq:1d-ode} on $[0,\tau_0)$ and $(\tau_0,\infty)$ with $f_1(0)=0$, downgoing radiation $f_1(\tau)=Z_b v_1(\tau)$ for $\tau\ge T$ (at $\tau_0=T$, $f_1(T^+)=Z_b v_1(T)$), $v_1$ continuous at $\tau_0$, and traction jump $f_1(\tau_0^+)-f_1(\tau_0^-)=1$. Integrating \eqref{eq:1d-energy} on $[0,\tau_0^-]$ and (when $\tau_0<T$) on $[\tau_0^+,T]$ gives $\RePart Y_{\tau_0}(s) = Z_b|v_1(T,s)|^2 + \RePart(s)\int_0^T(Z|v_1|^2+|f_1|^2/Z)\,d\tau$, while the Wronskian jump against $(v_2,f_2)$ gives $W(T^+)-W(0) = W(\tau_0^+)-W(\tau_0^-) = -v_2(\tau_0)$ (equivalently at $\tau_0=T$, $0=W(T^-)=v_2(T)-Z_b v_1(T)$), hence $v_2(\tau_0,s)=Z_b v_1(T,s)$ and $|v_2(\tau_0,\omega)|^2 = Z_b\RePart Y_{\tau_0}(-i\omega)$.
+
+\textbf{Step 2:} At real $s=\eta>0$, $Y_{\tau_0}(\eta)^{-1} = Z_{\mathrm{dn}}(\tau_0;\eta) + Z_{\mathrm{up}}(\tau_0;\eta)$, where $Z_{\mathrm{dn}}(\tau_0;\eta)\to Z_+$ by Theorem~\ref{thm:scalar1d}(b) on $[\tau_0,\infty)$ (identically $Z_{\mathrm{dn}}(T;\eta)\equiv Z_b=Z_+$ when $\tau_0=T$), and on $[0,\tau_0]$ the Dirichlet trial $e^{-\eta(\tau_0-\tau)}$ and Thomson trial $\sinh(\eta\tau)/\sinh(\eta\tau_0)$ bracket $Z_{\mathrm{up}}(\tau_0;\eta)\to Z_-$ as $\eta\to\infty$. Thus $Z_b Y_{\tau_0}(\eta)\to Z_b/(Z_-+Z_+)$, and Part~(a) Steps~2--5 give the first limit in \eqref{eq:t2-interface}.
+
+\textbf{Step 3:} To obtain the traction limit in \eqref{eq:t2-interface}, keep the same ODE~\eqref{eq:1d-ode} and boundary conditions ($f_1(0)=0$, $f_1(\tau)=Z_b v_1(\tau)$ for $\tau>T$, so $f_1(T^+)=Z_b v_1(T^+)$), but impose a unit velocity jump $v_1(\tau_0^+)-v_1(\tau_0^-)=1$ with continuous traction $f_1(\tau_0^+)=f_1(\tau_0^-)=:Z_{\mathrm{int}}(\tau_0,s)$ (the internal transfer impedance). Integrating \eqref{eq:1d-energy} on $[0,\tau_0^-]$ and (when $\tau_0<T$) on $[\tau_0^+,T]$ gives $\RePart Z_{\mathrm{int}}(\tau_0,s) = Z_b|v_1(T^+,s)|^2 + \RePart(s)\int_0^T(Z|v_1|^2+|f_1|^2/Z)\,d\tau$ (at $\tau_0=T$, $v_1(T^-)=v_1(T^+)-1$ and $f_1(T)=Z_b v_1(T^+)$ give the identical identity), proving that $Z_{\mathrm{int}}(\tau_0,s)$ is holomorphic and positive real on $\mathbb{C}_+$ with continuous extension to $\overline{\mathbb{C}_+}$. The Wronskian $W=v_1 f_2-f_1 v_2$ satisfies $W(0)=0$, $W(T^+)=-Z_b v_1(T^+)$, and $W(\tau_0^+)-W(\tau_0^-)=f_2(\tau_0)$, whence $f_2(\tau_0,s)=-Z_b v_1(T^+,s)$ and $|f_2(\tau_0,\omega)|^2 = Z_b\RePart Z_{\mathrm{int}}(\tau_0,-i\omega)$. At real $s=\eta>0$, the exact same impedances $Z_{\mathrm{dn}}(\tau_0;\eta)=f_1(\tau_0^+)/v_1(\tau_0^+)$ and $Z_{\mathrm{up}}(\tau_0;\eta)=-f_1(\tau_0^-)/v_1(\tau_0^-)$ from Step~2 obey $1 = v_1(\tau_0^+)-v_1(\tau_0^-) = (Z_{\mathrm{dn}}^{-1}+Z_{\mathrm{up}}^{-1})Z_{\mathrm{int}}(\tau_0,\eta)$, so $Z_{\mathrm{int}}(\tau_0,\eta)^{-1} = Z_{\mathrm{dn}}(\tau_0;\eta)^{-1}+Z_{\mathrm{up}}(\tau_0;\eta)^{-1}\to Z_+^{-1}+Z_-^{-1}$ as $\eta\to\infty$ (with $Z_{\mathrm{int}}(\tau_0,\eta)\le Z_{\mathrm{dn}}(\tau_0;\eta)\le Z_{\max}$, forcing Herglotz linear term $a=0$). Applying Part~(a) Steps~2--5 gives the second limit in \eqref{eq:t2-interface}. Inside layer $k$ ($Z_-=Z_+=Z_k$), decomposing $v_2 = v_k^+ + v_k^-$ and $f_2 = Z_k(v_k^- - v_k^+)$ gives $|v_k^+|^2+|v_k^-|^2 = \frac{1}{2}(|v_2|^2+|f_2|^2/Z_k^2)$; by total reflection at the free surface ($f_2(0)=0$), $|v_\downarrow|=|v_\uparrow|=1/2$, so $Z_k\langle|v_k^+|^2+|v_k^-|^2\rangle = \frac{Z_k}{2}(\frac{Z_b}{2Z_k}+\frac{Z_b}{2Z_k}) = \frac{Z_b}{2} = Z_b(|v_\uparrow|^2+|v_\downarrow|^2)$, proving \eqref{eq:t2-ned}.
+
+\medskip\noindent\emph{Part (c).}
+In the linearized shallow-water equations $b\partial_t\eta_{\mathrm{surf}}+\partial_x q=0$ and $\partial_t q+gbh\partial_x\eta_{\mathrm{surf}}=0$, Laplace transformation $\partial_t\mapsto s$ and the bi-Lipschitz change of variable $d\tau = (gh)^{-1/2}\,dx$ yield $\partial_\tau \eta_{\mathrm{surf}} = -(s/Z)q$ and $\partial_\tau q = -s Z\eta_{\mathrm{surf}}$ with $Z(\tau)=b\sqrt{gh}$. Theorem~\ref{thm:scalar1d} and Part~(a) immediately give \eqref{eq:t2-green}.
+\end{proof}
+
+\begin{remark}[Coastal shoreline singularities: $1/Z\in L^1_{\mathrm{loc}}$ vs.\ $h(0^+)>0$]
+\label{rem:shoreline}
+For a linear sloping beach $h(x)\sim\alpha x\to 0$ ($b\equiv b_0$), $\tau\sim 2\sqrt{x/(g\alpha)}$ is finite while $Z(\tau)\sim \frac{1}{2}b_0 g\alpha\tau\to 0$, violating $1/Z\in L^1_{\mathrm{loc}}([0,\delta])$. At real $s=\eta>0$, $(\tau v')'-\eta^2\tau v=0$ has solutions $c_1 I_0(\eta\tau)+c_2 K_0(\eta\tau)$; imposing $f(0^+)=1$ requires $c_2\neq 0$, whence $v(\tau)\sim -c_2\ln(\eta\tau)\to+\infty$, so both $Y(\eta)$ and $\langle|A|^2\rangle_{\mathrm{L},\eta}$ diverge logarithmically. However, $h_{\min}>0$ is \emph{not} necessary for the finite-bandwidth law Theorem~\ref{thm:scalar1d}(a)--(b): the sharp local condition is $1/Z\in L^1_{\mathrm{loc}}([0,\delta])$. For example, a concave shoreline $h(x)\propto x^{1/2}$ ($b$ constant) has $\tau\propto x^{3/4}$ and $Z(\tau)\propto\tau^{1/3}\to 0$, yet $1/Z\in L^1_{\mathrm{loc}}$ so Carath\'eodory solutions remain absolutely continuous, $\langle 1/Z\rangle_\eta<\infty$, and $Y(\eta)$ stays finite (for $Z(\tau)=\tau^{1/3}$ on $(0,1)$ over $Z_b=1$, exact Bessel evaluation yields $Y(0.5)=1.332$, $Y(1)=1.593$, $Y(5)=2.685$). By contrast, a positive coastal limit $Z(0^+)>0$ (hence $h(0^+)>0$, such as a reflecting seawall or truncated shelf) is required for a finite wide-band limit $Z_0/Z(0^+)$ in Theorem~\ref{thm:wideband}(c), since $Z(\tau)\to 0$ forces $Y(\eta)\to\infty$ as $\eta\to\infty$.
+\end{remark}
+
+\subsection{Passive damping, causal viscoelasticity, and bottom friction}
+\label{sec:t3}
+
+Because dispersive viscoelastic media have frequency-dependent wave speed, we work in physical depth $z\in[0,H]$ overlying an elastic basement $Z_b=\sqrt{\rho_b M_b}>0$. Let $\rho\in L^\infty([0,H])$ ($0<\rho_{\min}\le\rho\le\rho_{\max}$), parallel velocity drag $r\in L^\infty([0,H])$ ($r\ge 0$), and causal Boltzmann viscoelastic modulus
+\begin{equation}
+  M(z,s) = M_R(z) + \eta_{\mathrm{KV}}(z)\,s + \int_{(0,\infty)}\frac{s}{s+\gamma}\,d\nu_z(\gamma)
+  \qquad (s\in\overline{\mathbb{C}_+}),
+  \label{eq:boltzmann}
+\end{equation}
+with relaxed modulus $M_R\in L^\infty$ ($0<M_{\min}\le M_R\le M_{\max}$), Kelvin--Voigt viscosity $\eta_{\mathrm{KV}}\in L^\infty$ ($\eta_{\mathrm{KV}}\ge 0$), and a measurable family of uniformly bounded positive relaxation measures $\nu_z$ on $(0,\infty)$ ($\operatorname{ess\,sup}_z \nu_z((0,\infty))<\infty$). This class includes Kelvin--Voigt solids, standard linear solids, finite Prony series, and band-limited constant-$Q$ relaxation spectra with positive relaxed modulus (excluding Maxwell fluids with $M_R=0$ and unbounded-bandwidth power-law constant-$Q$ laws). Consider
+\begin{equation}
+  v'(z) = -\frac{s}{M(z,s)}\,f(z),
+  \qquad
+  f'(z) = -\bigl(s\rho(z)+r(z)\bigr)\,v(z),
+  \qquad
+  f(H) = Z_b v(H),
+  \label{eq:lossy-ode}
+\end{equation}
+defining $Y_{\mathrm{lossy}}(s):=v_1(0,s)$ ($f_1(0)=1$), $A_{\mathrm{lossy}}(s):=v_2(0,s)$ ($f_2(0)=0, 2v_\uparrow=1$, writing $A_{\mathrm{lossy}}(\omega):=A_{\mathrm{lossy}}(-i\omega)$), and the relaxed elastic reference mobility $Y_{\mathrm{elastic},M_R}(\eta)$ ($\eta_{\mathrm{KV}}\equiv 0, \nu_z\equiv 0, r\equiv 0$).
+
+\begin{theorem}[Causal viscoelastic and parallel-drag ceiling]
+\label{thm:damping}
+Under \eqref{eq:boltzmann}--\eqref{eq:lossy-ode}, for every $\eta>0$,
+\begin{equation}
+  \langle |A_{\mathrm{lossy}}|^2 \rangle_{\mathrm{L},\eta}
+  \;=\; Z_b Y_{\mathrm{lossy}}(\eta) - Z_b \langle D \rangle_{\mathrm{L},\eta}
+  \;\le\; Z_b Y_{\mathrm{lossy}}(\eta)
+  \;\le\; Z_b Y_{\mathrm{elastic},M_R}(\eta),
+  \label{eq:t3-chain}
+\end{equation}
+where $D(\omega) := \int_0^H \bigl(\frac{\omega(-\ImPart M(z,-i\omega))}{|M(z,-i\omega)|^2}|f_1(z,-i\omega)|^2 + r(z)|v_1(z,-i\omega)|^2\bigr)\,dz \ge 0$. Furthermore, if $\eta_{\mathrm{KV}}\equiv 0$, $M_U(z):=M_R(z)+\nu_z((0,\infty))$ and $\rho(z)$ have right Lebesgue limits at $z=0^+$ with $Z_U(0^+):=\sqrt{\rho(0^+)M_U(0^+)}$, and the relaxation measures are uniformly tight near $z=0$ ($\lim_{R\to\infty}\operatorname{ess\,sup}_{z\in(0,\delta)}\nu_z([R,\infty))=0$ for some $\delta>0$, automatic for layered media, finite Prony series with fixed (or uniformly bounded) relaxation rates, and spatially continuous spectra), then $\limsup_{\Omega\to\infty}\frac{1}{\Omega}\int_0^\Omega |A_{\mathrm{lossy}}(\omega)|^2\,d\omega \le Z_b/Z_U(0^+)$; if $\eta_{\mathrm{KV}}\ge\eta_0>0$ on $[0,\delta]$, the limit is $0$.
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1:} For all $s\in\overline{\mathbb{C}_+}$ and $\gamma>0$, $\RePart\frac{s}{s+\gamma}=\frac{|s|^2+\gamma\RePart s}{|s+\gamma|^2}\ge 0$, so \eqref{eq:boltzmann} satisfies the uniform lower bound
+\begin{equation}
+  \RePart M(z,s) = M_R(z) + \eta_{\mathrm{KV}}(z)\,\RePart s + \int_{(0,\infty)}\frac{|s|^2+\gamma\RePart s}{|s+\gamma|^2}\,d\nu_z(\gamma) \;\ge\; M_R(z) \;\ge\; M_{\min} > 0
+  \label{eq:M-lower}
+\end{equation}
+for a.e.\ $z\in[0,H]$. Hence $|s/M(z,s)|\le |s|/M_{\min}$ is uniformly bounded in $L^\infty([0,H])$ on compact subsets of $\overline{\mathbb{C}_+}$. Since $|s/(s+\gamma)|\le 1$ on $\overline{\mathbb{C}_+}$ and $\nu_z((0,\infty))$ is uniformly bounded, dominated convergence shows that $s\mapsto M(z,s)$ is holomorphic on $\mathbb{C}_+$ and continuous on all of $\overline{\mathbb{C}_+}$ (with $M(z,0)=M_R(z)$); by Carath\'eodory Picard iteration and dominated convergence, the fundamental matrix $P(z,s)$ of \eqref{eq:lossy-ode} ($P(0,s)=I_2$) is likewise holomorphic on $\mathbb{C}_+$ and continuous on $\overline{\mathbb{C}_+}$. Moreover, for $s\in\mathbb{C}_+$, $\RePart(M(z,s)/s) = \RePart(M_R/s) + \eta_{\mathrm{KV}} + \int\RePart((s+\gamma)^{-1})\,d\nu_z > 0$, hence $\RePart(s/M(z,s)) > 0$, and on $s=-i\omega$ ($\omega\in\mathbb{R}$), $\RePart(-i\omega/M(z,-i\omega)) = \omega(-\ImPart M)/|M|^2 \ge 0$.
+
+\textbf{Step 2:} For any solution $(v,f)$ of \eqref{eq:lossy-ode} at $s\in\overline{\mathbb{C}_+}$, integrating $-\frac{d}{dz}\RePart(\bar{v}f)$ on $[0,H]$ yields $\RePart(\bar{v}(0)f(0)) - \RePart(\bar{v}(H)f(H)) = \int_0^H[\RePart(s/M)|f|^2 + (\RePart(s)\rho+r)|v|^2]\,dz$. Writing $D(s):=Z_b P_{11}(H,s)-P_{21}(H,s)$, the radiation condition $f(H)=Z_b v(H)$ reads $D(s)v(0)=(P_{22}(H,s)-Z_b P_{12}(H,s))f(0)$. If $D(s)=0$ for some $s\in\overline{\mathbb{C}_+}$, taking $f(0)=0, v(0)=1$ gives $0 = Z_b|v(H)|^2 + \int_0^H[\RePart(s/M)|f|^2+(\RePart(s)\rho+r)|v|^2]\,dz$, forcing $v(H)=f(H)=0$ and hence $(v,f)\equiv(0,0)$ by Carath\'eodory uniqueness (at $s=0$, $v'=0$ and $f'=-r v$ directly yield $D(0)=Z_b+\int_0^H r(z)\,dz\ge Z_b>0$), a contradiction. Thus $D(s)\neq 0$ everywhere on $\overline{\mathbb{C}_+}$, so $Y_{\mathrm{lossy}}(s)=(P_{22}(H,s)-Z_b P_{12}(H,s))/D(s)$ is holomorphic on $\mathbb{C}_+$, extends continuously to all of $\overline{\mathbb{C}_+}$ (including $s=0$), and obeys $\RePart Y_{\mathrm{lossy}}(s) = Z_b|v_1(H,s)|^2 + \int_0^H[\RePart(s/M)|f_1|^2 + (\RePart(s)\rho+r)|v_1|^2]\,dz > 0$ on $\mathbb{C}_+$. The Wronskian $W=v_1 f_2 - f_1 v_2$ still obeys $W'=0$ a.e.\ (complex symmetry requires no conjugation), so $A_{\mathrm{lossy}}(s)=Z_b v_1(H,s)$ and $|A_{\mathrm{lossy}}(\omega)|^2 = Z_b\RePart Y_{\mathrm{lossy}}(-i\omega) - Z_b D(\omega)$.
+
+\textbf{Step 3:} At real $s=\eta>0$, $M(z,\eta)\ge M_R(z)$ and $\eta\rho+r\ge \eta\rho$. By the Thomson variational principle on $[0,H]$,
+\begin{equation}
+  Y_{\mathrm{lossy}}(\eta) = \min_{\tilde{f}\in H^1(0,H),\,\tilde{f}(0)=1}\left\{\frac{\tilde{f}(H)^2}{Z_b} + \int_0^H\left(\frac{(\tilde{f}')^2}{\eta\rho+r} + \frac{\eta}{M(z,\eta)}\tilde{f}^2\right)dz\right\}
+  \le Y_{\mathrm{elastic},M_R}(\eta).
+  \label{eq:t3-thomson}
+\end{equation}
+Testing \eqref{eq:t3-thomson} with $\tilde{f}(z)=e^{-\beta z}$, $\beta=\eta\sqrt{\rho_{\min}/M_{\min}}$, gives $Y_{\mathrm{lossy}}(\eta)\le e^{-2\beta H}Z_b^{-1}+(1-e^{-2\beta H})(\rho_{\min}M_{\min})^{-1/2}\le\max\{(\rho_{\min}M_{\min})^{-1/2},Z_b^{-1}\}$ for all $\eta>0$, so the Herglotz linear term vanishes ($a=0$) and Poisson representation gives \eqref{eq:t3-chain}.
+
+\textbf{Step 4:} Under uniform tightness of $\nu_z$ on $(0,\delta)$ with $\eta_{\mathrm{KV}}\equiv 0$, for any $\varepsilon\in(0,1/2)$ choose $R>0$ with $\operatorname{ess\,sup}_{z\in(0,\delta)}\nu_z([R,\infty))\le\varepsilon M_{\min}/2$. Since $M_U(z)-M(z,\eta)=\int_{(0,\infty)}\frac{\gamma}{\eta+\gamma}\,d\nu_z(\gamma)\le \frac{R}{\eta}\nu_z((0,R))+\nu_z([R,\infty))$, there exists $\eta_*>0$ such that $(1-\varepsilon)M_U(z)\le M(z,\eta)\le M_U(z)$ for a.e.\ $z\in(0,\delta)$ and all $\eta\ge\eta_*$. Defining the fixed elastic profile $\tilde{M}(z)=(1-\varepsilon)M_U(z)$ on $[0,\delta]$ and $M_{\min}$ on $(\delta,H]$, \eqref{eq:t3-thomson} gives $Y_{\mathrm{lossy}}(\eta)\le Y_{\mathrm{elastic},\tilde{M}}(\eta)\to (1-\varepsilon)^{-1/2}Z_U(0^+)^{-1}$ as $\eta\to\infty$ by Theorem~\ref{thm:scalar1d}(b). Conversely, for $\eta\ge\|r\|_\infty/(\varepsilon\rho_{\min})$, $\eta\rho+r\le(1+\varepsilon)\eta\rho$ and $M(z,\eta)\le M_U(z)$, so \eqref{eq:t3-thomson} gives $Y_{\mathrm{lossy}}(\eta)\ge (1+\varepsilon)^{-1/2}Y_{\mathrm{elastic},M_U}((1+\varepsilon)^{1/2}\eta)\to(1+\varepsilon)^{-1/2}Z_U(0^+)^{-1}$. Letting $\varepsilon\to 0^+$ yields $\lim_{\eta\to\infty}Z_b Y_{\mathrm{lossy}}(\eta)=Z_b/Z_U(0^+)$, and Theorem~\ref{thm:wideband}(a) Steps~2--5 applied to $Z_b\RePart Y_{\mathrm{lossy}}(-i\omega)\ge |A_{\mathrm{lossy}}(\omega)|^2$ give $\limsup\le Z_b/Z_U(0^+)$. When $\eta_{\mathrm{KV}}\ge\eta_0>0$ on $[0,\delta]$, testing \eqref{eq:t3-thomson} with $\tilde{f}(z)=\max(0,1-z/\delta)e^{-\beta z}$, $\beta=\sqrt{\eta\rho_{\min}/\eta_0}$, yields $Y_{\mathrm{lossy}}(\eta)=O(\eta^{-1/2})\to 0$, forcing the Ces\`aro limit to be $0$.
+\end{proof}
+
+\begin{proposition}[Dispersion counterexample against the unrelaxed modulus $M_U$]
+\label{prop:unrelaxed}
+Comparing a viscoelastic medium against its \emph{unrelaxed} elastic modulus $M_U=M(\cdot,\infty)$ fails in general. For a single standard linear solid (Zener) layer of thickness $h=0.5$, density $\rho_1=1.8$, and modulus $M(s)=M_R+(M_U-M_R)\frac{s}{s+\tau_{\mathrm{rel}}^{-1}}$ ($\gamma=\tau_{\mathrm{rel}}^{-1}$, $M_R=1.0$, $M_U=4.0$, relaxation time $\tau_{\mathrm{rel}}=0.02$) over $Z_b=10.0$ at $\eta=1.0$, $\langle|A_{\mathrm{lossy}}|^2\rangle_{\mathrm{L},1}\approx 2.521 > 2.029 \approx \langle|A_{\mathrm{elastic},M_U}|^2\rangle_{\mathrm{L},1}$, whereas Theorem~\ref{thm:damping} holds: $2.521 \le Z_b Y_{\mathrm{lossy}}(1)\approx 4.773 \le Z_b Y_{\mathrm{elastic},M_R}(1)\approx 4.974$.
+\end{proposition}
+
+\begin{remark}[Shallow-water series bottom friction vs.\ parallel velocity drag]
+\label{rem:friction-duality}
+In linearized 1D shallow-water waves with bounded linear bottom friction $\partial_t q + r q + gbh\partial_x\eta_{\mathrm{surf}} = 0$ ($r\in L^\infty([0,L])$, $r\ge 0$), friction acts in \emph{series} with discharge inertia ($\partial_x\eta_{\mathrm{surf}} = -\frac{s+r}{gbh}q$), equivalent to a Maxwell-type effective modulus $M_{\mathrm{eff}}(s)=\frac{s}{s+r}gbh$ with $M_R=0$. Because the ODE coefficient $(s+r)/(gbh)$ is entire in $s$ and bounded in $L^\infty([0,L])$ up to $s=0$, the energy-flux and Wronskian arguments of Theorem~\ref{thm:damping} Steps~1--2 apply directly with dissipation integrand $D(\omega)=\int_0^L \frac{r(x)}{gb(x)h(x)}|q_1(x,-i\omega)|^2\,dx\ge 0$ (avoiding any $0/0$ indeterminacy at $\omega=0$). Moreover, for $\eta\ge 1$, $\frac{\eta+r}{gbh}\le\frac{\eta(1+\|r\|_\infty)}{gb_{\min}h_{\min}}$, so testing the Thomson functional with $\tilde{q}(x)=e^{-\beta x}$ ($\beta=\eta\sqrt{(1+\|r\|_\infty)/(gh_{\min})}$) yields $Y_{\mathrm{friction}}(\eta)=O(1)$ uniformly for $\eta\ge 1$, forcing $a=0$ in the Herglotz representation and establishing the exact dissipation identity $\langle|A_{\mathrm{friction}}|^2\rangle_{\mathrm{L},\eta} = Z_0 Y_{\mathrm{friction}}(\eta) - Z_0\langle D\rangle_{\mathrm{L},\eta} \le Z_0 Y_{\mathrm{friction}}(\eta)$ and wide-band ceiling $\limsup\le Z_0/Z_c$ (since $M_{\mathrm{eff}}(\eta)/(gbh) = \eta/(\eta+r)\to 1$ uniformly on $[0,L]$). However, because $M_{\mathrm{eff}}(\eta) \le gbh$ on the real axis (strict whenever $r>0$ on a set of positive measure), \eqref{eq:t3-thomson} reverses to $Y_{\mathrm{friction}}(\eta)\ge Y_{\mathrm{lossless}}(\eta)$: extra bottom drag increases the coastal head needed to drive a unit discharge $q(0)=1$, even while internal dissipation $Z_0\langle D\rangle_{\mathrm{L},\eta}$ pulls $\langle|A_{\mathrm{friction}}|^2\rangle_{\mathrm{L},\eta}$ below $Z_0 Y_{\mathrm{lossless}}(\eta)$ in all tested shelves (Section~\ref{sec:data}).
+\end{remark}
+
+\subsection{Coupled multi-mode elastic matrix law (2D P--SV and 3D anisotropic strata)}
+\label{sec:t4}
+
+Consider a horizontally stratified linear elastic half-space $z\in[0,\infty)$ (uniform for $z\ge H$) with measurable uniformly positive bounded density $\rho(z)\in[\rho_{\min},\rho_{\max}]$ and measurable, uniformly bounded, symmetric ($C_{ijkl}=C_{jikl}=C_{klij}$), uniformly strongly convex (elliptic) stiffness tensor $\mathbf{C}(z)$ (components $C_{ijkl}(z)$) on $[0,\infty)$ ($m=3$ for general 3D triclinic anisotropy, or $m=2$ for 2D isotropic P--SV). Fix a real horizontal slowness $\mathbf{p}=(p_1,p_2,0)^T\in\mathbb{R}^3$ and fields proportional to $e^{s(t-\mathbf{p}\cdot\mathbf{x}_\parallel)}$ ($\mathbf{v}=s\mathbf{u}$, downward traction $\mathbf{f}=-\boldsymbol{\sigma}\mathbf{e}_3$). Defining $(\mathbf{a}\mathbf{b})_{ik}:=C_{ijkl}(z)a_j b_l$, $T:=(\mathbf{e}_3\mathbf{e}_3)>0$, $R:=(\mathbf{e}_3\mathbf{p})$, $\boldsymbol{\Gamma}(\mathbf{p}):=(\mathbf{p}\mathbf{p})\ge 0$, and the Stroh compliance, coupling, and inertia blocks
+\begin{equation}
+  S(z):=T(z)^{-1}>0,\qquad B(z):=T(z)^{-1}R(z),\qquad A(z):=\rho(z)I_m - \boldsymbol{\Gamma}(\mathbf{p},z) + R(z)^T T(z)^{-1}R(z),
+  \label{eq:stroh-blocks}
+\end{equation}
+the elastodynamic equations take the exact $2m\times 2m$ Stroh form
+\begin{equation}
+  \frac{d}{dz}\begin{pmatrix}\mathbf{v}\\\mathbf{f}\end{pmatrix}
+  = s\,M(z,\mathbf{p})\begin{pmatrix}\mathbf{v}\\\mathbf{f}\end{pmatrix},
+  \qquad
+  M(z,\mathbf{p}) := \begin{pmatrix} B(z) & -S(z) \\ -A(z) & +B(z)^T \end{pmatrix}.
+  \label{eq:stroh}
+\end{equation}
+Assume strict \emph{subcriticality in every layer}: there exists $\delta_0>0$ such that
+\begin{equation}
+  \rho(z)I_m - \boldsymbol{\Gamma}(\mathbf{p},z) \succeq \delta_0 I_m \qquad\text{for a.e.\ }z\in[0,\infty)
+  \label{eq:subcritical}
+\end{equation}
+(equivalently, $|\mathbf{p}| < 1/\operatorname{ess\,sup}_z c_{\max}(\hat{\mathbf{p}},z)$, i.e.\ $p < 1/\operatorname{ess\,sup}_z v_P(z)$ in isotropic 2D P--SV). Let $\mathbf{Z}_{b,\mathrm{dn}}(\mathbf{p})$ and $\mathbf{Z}_{b,\mathrm{up}}(\mathbf{p})$ be the real $m\times m$ downgoing ($\mathbf{f}=\mathbf{Z}_{b,\mathrm{dn}}\mathbf{v}$) and upgoing ($\mathbf{f}=-\mathbf{Z}_{b,\mathrm{up}}\mathbf{v}$) basement impedance matrices (proved well-defined with $\Herm\mathbf{Z}_{b,\mathrm{dn}}>0$ and $\Herm\mathbf{Z}_{b,\mathrm{up}}>0$ in Step~2 below). Define the forced surface mobility matrix $\mathbf{Y}(s,\mathbf{p}):=\mathbf{v}_1(0,s)$ and basement response $\mathbf{V}_H(s,\mathbf{p}):=\mathbf{v}_1(H,s)$ ($\mathbf{f}_1(0)=I_m$, $\mathbf{f}_1(H)=\mathbf{Z}_{b,\mathrm{dn}}\mathbf{v}_1(H)$), the free-surface velocity matrix $\mathbf{T}_v(s,\mathbf{p}):=\mathbf{v}_2(0,s)$ for unit incident upgoing basement velocity ($\mathbf{f}_2(0)=\mathbf{0}$, $\mathbf{v}_\uparrow(H)=I_m$), and the bare-rock-normalized scattering amplification matrix $\mathbf{A}(\omega,\mathbf{p}) := \mathbf{T}_v(-i\omega,\mathbf{p})\mathbf{T}_{\mathrm{bare}}(\mathbf{p})^{-1}$, where $\mathbf{T}_{\mathrm{bare}}(\mathbf{p}) = \mathbf{Z}_{b,\mathrm{dn}}^{-1}(\mathbf{Z}_{b,\mathrm{dn}}+\mathbf{Z}_{b,\mathrm{up}})$.
+
+\begin{theorem}[Coupled P--SV and 3D anisotropic matrix amplification law]
+\label{thm:matrix}
+Under \eqref{eq:subcritical}, the $2m\times 2m$ symmetric energy-density matrix $\mathcal{Q}(z,\mathbf{p}) := \begin{pmatrix} A & -B^T \\ -B & S \end{pmatrix}$ is uniformly positive definite on $[0,\infty)$, and:
+\begin{enumerate}[label=(\alph*),nosep]
+\item \emph{Exact finite-bandwidth matrix law:} $\mathbf{Y}(s,\mathbf{p})$ is holomorphic on a neighborhood of $\overline{\mathbb{C}_+}$ with $\Herm\mathbf{Y}(s,\mathbf{p})>0$ on $\mathbb{C}_+$, obeys $\mathbf{Y}(s,-\mathbf{p})=\mathbf{Y}(s,\mathbf{p})^T$ and the pointwise identity $\mathbf{A}(\omega,\mathbf{p})\Herm(\mathbf{Z}_{b,\mathrm{dn}}(\mathbf{p})^{-1})\mathbf{A}(\omega,\mathbf{p})^H = \Herm\mathbf{Y}(-i\omega,\mathbf{p})$ for all $\omega\in\mathbb{R}$, and satisfies for every $\eta>0$:
+\begin{equation}
+  \frac{1}{\pi}\int_{-\infty}^\infty \frac{\eta}{\eta^2+\omega^2}\,
+  \mathbf{A}(\omega,\mathbf{p})\,\Herm\!\bigl(\mathbf{Z}_{b,\mathrm{dn}}(\mathbf{p})^{-1}\bigr)\,\mathbf{A}(\omega,\mathbf{p})^H\,d\omega
+  \;=\; \Herm\mathbf{Y}(\eta,\mathbf{p}).
+  \label{eq:t4-law}
+\end{equation}
+\item \emph{Wide-band layer-independence:} If $\rho$ and $\mathbf{C}$ are right-continuous at $z=0^+$ with surface half-space downgoing impedance $\mathbf{Z}_{\mathrm{surf}}(\mathbf{p})$, then
+\begin{equation}
+  \lim_{\Omega\to\infty}\frac{1}{2\Omega}\int_{-\Omega}^{\Omega}
+  \mathbf{A}(\omega,\mathbf{p})\,\Herm\!\bigl(\mathbf{Z}_{b,\mathrm{dn}}(\mathbf{p})^{-1}\bigr)\,\mathbf{A}(\omega,\mathbf{p})^H\,d\omega
+  \;=\; \Herm\!\bigl(\mathbf{Z}_{\mathrm{surf}}(\mathbf{p})^{-1}\bigr),
+  \label{eq:t4-wideband}
+\end{equation}
+independent of all intermediate layers and mode conversions.
+\item \emph{Cherkaev--Gibiansky two-sided Loewner bounds:} For $\eta>0$, define on $H^1(0,\infty;\mathbb{R}^m)^2$ the convex functionals
+\begin{align}
+  \mathcal{J}_D[\tilde{\mathbf{v}}_e,\tilde{\mathbf{f}}_o] &:= \int_0^\infty\!\left[\eta\begin{pmatrix}\tilde{\mathbf{v}}_e\\\tilde{\mathbf{f}}_o\end{pmatrix}^{\!T}\!\mathcal{Q}\begin{pmatrix}\tilde{\mathbf{v}}_e\\\tilde{\mathbf{f}}_o\end{pmatrix} + \frac{1}{\eta}\begin{pmatrix}\tilde{\mathbf{f}}_o'\\\tilde{\mathbf{v}}_e'\end{pmatrix}^{\!T}\!\mathcal{Q}^{-1}\begin{pmatrix}\tilde{\mathbf{f}}_o'\\\tilde{\mathbf{v}}_e'\end{pmatrix}\right]dz,
+  \label{eq:t4-JD}\\
+  \mathcal{J}_T[\tilde{\mathbf{f}}_e,\tilde{\mathbf{v}}_o] &:= \int_0^\infty\!\left[\eta\begin{pmatrix}\tilde{\mathbf{v}}_o\\\tilde{\mathbf{f}}_e\end{pmatrix}^{\!T}\!\mathcal{Q}\begin{pmatrix}\tilde{\mathbf{v}}_o\\\tilde{\mathbf{f}}_e\end{pmatrix} + \frac{1}{\eta}\begin{pmatrix}\tilde{\mathbf{f}}_e'\\\tilde{\mathbf{v}}_o'\end{pmatrix}^{\!T}\!\mathcal{Q}^{-1}\begin{pmatrix}\tilde{\mathbf{f}}_e'\\\tilde{\mathbf{v}}_o'\end{pmatrix}\right]dz.
+  \label{eq:t4-JT}
+\end{align}
+Then for all $\mathbf{v}_0,\mathbf{f}_0\in\mathbb{R}^m$ (with $\tilde{\mathbf{v}}_o(0)$ unconstrained in $\mathcal{J}_T$),
+\begin{equation}
+  \mathbf{v}_0^T\bigl(\Herm\mathbf{Y}(\eta,\mathbf{p})\bigr)^{-1}\mathbf{v}_0 = \min_{\tilde{\mathbf{v}}_e(0)=\mathbf{v}_0,\,\tilde{\mathbf{f}}_o(0)=\mathbf{0}}\mathcal{J}_D[\tilde{\mathbf{v}}_e,\tilde{\mathbf{f}}_o],
+  \qquad
+  \mathbf{f}_0^T\Herm\mathbf{Y}(\eta,\mathbf{p})\,\mathbf{f}_0 = \min_{\tilde{\mathbf{f}}_e(0)=\mathbf{f}_0}\mathcal{J}_T[\tilde{\mathbf{f}}_e,\tilde{\mathbf{v}}_o].
+  \label{eq:t4-cg}
+\end{equation}
+In particular, setting $\tilde{\mathbf{f}}_o\equiv\mathbf{0}$ and $\tilde{\mathbf{v}}_o\equiv\mathbf{0}$ yields closed-form Loewner bounds for any $V,F\in H^1(0,\infty;\mathbb{R}^{m\times m})$ with $V(0)=F(0)=I_m$:
+\begin{equation}
+  \left(\int_0^\infty\!\Bigl[\eta V^T A V + \frac{1}{\eta}(V')^T(\mathcal{Q}^{-1})_{22}V'\Bigr]dz\right)^{\!-1}
+  \preceq \Herm\mathbf{Y}(\eta,\mathbf{p})
+  \preceq \int_0^\infty\!\Bigl[\eta F^T S F + \frac{1}{\eta}(F')^T(\mathcal{Q}^{-1})_{11}F'\Bigr]dz.
+  \label{eq:t4-loewner}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1 (Schur complement):} Because $S=T^{-1}>0$, the Schur complement of $S$ in $\mathcal{Q}$ is $A - B^T S^{-1} B = \rho I_m - \boldsymbol{\Gamma}(\mathbf{p})$. By \eqref{eq:subcritical}, $\mathcal{Q}$ is uniformly symmetric positive definite on $[0,\infty)$ ($c_1 I_{2m}\preceq\mathcal{Q}\preceq c_2 I_{2m}$).
+
+\textbf{Step 2 (Passivity and basement impedances):} From \eqref{eq:stroh}, $-\frac{d}{dz}\RePart(\mathbf{v}^H\mathbf{f}) = \RePart(s)\binom{\mathbf{v}}{\mathbf{f}}^H\mathcal{Q}\binom{\mathbf{v}}{\mathbf{f}}$. In the uniform basement, any eigenpair $M_b(\mathbf{p})\binom{\mathbf{v}}{\mathbf{f}}=\lambda\binom{\mathbf{v}}{\mathbf{f}}$ has $\mathbf{v}\neq\mathbf{0}$ (since $S_b=T_b^{-1}>0$) and eliminates $\mathbf{f}=(R_b-\lambda T_b)\mathbf{v}$ into the Hermitian quadratic pencil $[\lambda^2 T_b - \lambda(R_b+R_b^T) + (\boldsymbol{\Gamma}_b(\mathbf{p})-\rho_b I_m)]\mathbf{v}=\mathbf{0}$; taking the inner product with $\mathbf{v}$ yields a real quadratic in $\lambda$ with strictly positive discriminant $(\mathbf{v}^H(R_b+R_b^T)\mathbf{v})^2 - 4(\mathbf{v}^H T_b\mathbf{v})(\mathbf{v}^H(\boldsymbol{\Gamma}_b(\mathbf{p})-\rho_b I_m)\mathbf{v}) \ge 4\delta_0\|\mathbf{v}\|^2(\mathbf{v}^H T_b\mathbf{v}) > 0$ and nonzero constant term $\mathbf{v}^H(\boldsymbol{\Gamma}_b(\mathbf{p})-\rho_b I_m)\mathbf{v}\le -\delta_0\|\mathbf{v}\|^2 < 0$. Hence all $2m$ eigenvalues $\lambda$ of $M_b(\mathbf{p})$ are strictly real and nonzero. At $\mathbf{p}=\mathbf{0}$, $M_b(\mathbf{0})=\begin{pmatrix}0&-S_b\\-A_b&0\end{pmatrix}$ ($A_b,S_b>0$) has $m$ negative and $m$ positive real eigenvalues, so continuity along the subcritical homotopy $\theta\mapsto\theta\mathbf{p}$ ($\theta\in[0,1]$) preserves the $m/m$ split (counted with algebraic multiplicity) into the $m$-dimensional real generalized eigenspaces $\mathcal{E}_-$ ($\lambda<0$) and $\mathcal{E}_+$ ($\lambda>0$) of $M_b(\mathbf{p})$. For any nonzero real $\mathbf{y}_0=(\mathbf{v}_0,\mathbf{f}_0)^T\in\mathcal{E}_-$, the $s=1$ solution $\mathbf{y}(z)=(\mathbf{v}(z),\mathbf{f}(z))^T=e^{z M_b(\mathbf{p})}\mathbf{y}_0$ decays exponentially as $z\to\infty$ (including when $M_b(\mathbf{p})$ has nontrivial Jordan blocks); integrating $-\frac{d}{dz}(\mathbf{v}^T\mathbf{f})=\mathbf{y}^T\mathcal{Q}_b\mathbf{y}$ over $[0,\infty)$ gives $\mathbf{v}_0^T\mathbf{f}_0=\int_0^\infty\mathbf{y}(z)^T\mathcal{Q}_b\mathbf{y}(z)\,dz > 0$ since $\mathcal{Q}_b>0$. Hence $\mathbf{v}_0\neq\mathbf{0}$ for every nonzero $\mathbf{y}_0\in\mathcal{E}_-$, so the velocity projection $\mathcal{E}_-\to\mathbb{R}^m$ is injective (hence an isomorphism), uniquely representing $\mathcal{E}_-$ as the graph $\mathbf{f}=\mathbf{Z}_{b,\mathrm{dn}}(\mathbf{p})\mathbf{v}$ with $\Herm\mathbf{Z}_{b,\mathrm{dn}}(\mathbf{p})>0$. The analogous integral over $(-\infty,0]$ for $\mathbf{y}_0\in\mathcal{E}_+$ yields $-\mathbf{v}_0^T\mathbf{f}_0=\int_{-\infty}^0\mathbf{y}(z)^T\mathcal{Q}_b\mathbf{y}(z)\,dz>0$, uniquely representing $\mathcal{E}_+$ as $\mathbf{f}=-\mathbf{Z}_{b,\mathrm{up}}(\mathbf{p})\mathbf{v}$ with $\Herm\mathbf{Z}_{b,\mathrm{up}}(\mathbf{p})>0$ (so both $\mathbf{Z}_{b,\mathrm{dn}}$ and $\mathbf{Z}_{b,\mathrm{dn}}+\mathbf{Z}_{b,\mathrm{up}}$ are invertible, making $\mathbf{T}_{\mathrm{bare}}(\mathbf{p})$ well-defined and invertible). For every $s\in\mathbb{C}_+$, $\RePart(s\lambda)=(\RePart s)\lambda$ retains the sign of $\lambda$, so the decaying subspace $\mathcal{E}_-\otimes_{\mathbb{R}}\mathbb{C}$ and real downgoing impedance $\mathbf{Z}_{b,\mathrm{dn}}(\mathbf{p})$ are strictly $s$-independent throughout $\mathbb{C}_+$. Integrating on $[0,H]$ yields $\RePart(\mathbf{v}(0)^H\mathbf{f}(0)) = \mathbf{v}(H)^H\Herm(\mathbf{Z}_{b,\mathrm{dn}})\mathbf{v}(H) + \RePart(s)\int_0^H\binom{\mathbf{v}}{\mathbf{f}}^H\mathcal{Q}\binom{\mathbf{v}}{\mathbf{f}}\,dz$, which rules out poles on $\overline{\mathbb{C}_+}$, proves $\Herm\mathbf{Y}(s,\mathbf{p})>0$ on $\mathbb{C}_+$, and gives $\Herm\mathbf{Y}(-i\omega,\mathbf{p}) = \mathbf{V}_H(-i\omega,\mathbf{p})^H\Herm(\mathbf{Z}_{b,\mathrm{dn}})\mathbf{V}_H(-i\omega,\mathbf{p})$ at $s=-i\omega$.
+
+\textbf{Step 3 ($\pm\mathbf{p}$ symplectic reciprocity):} Since $A,S$ are even and $B$ is odd in $\mathbf{p}$, $M(z,+\mathbf{p})^T J + J M(z,-\mathbf{p}) = \mathbf{0}$ for $J=\begin{pmatrix}0&I_m\\-I_m&0\end{pmatrix}$. Thus $\mathbf{y}_1^T J \mathbf{y}_2$ is constant in $z$ for solutions at $(s,+\mathbf{p})$ and $(s,-\mathbf{p})$, giving $\mathbf{Z}_{b,\mathrm{dn}}(-\mathbf{p})=\mathbf{Z}_{b,\mathrm{dn}}(+\mathbf{p})^T$, $\mathbf{Y}(s,-\mathbf{p})=\mathbf{Y}(s,+\mathbf{p})^T$, and $\mathbf{A}(\omega,-\mathbf{p})=\mathbf{V}_H(-i\omega,+\mathbf{p})^T\mathbf{Z}_{b,\mathrm{dn}}(+\mathbf{p})^T$. Transposing the $s=-i\omega$ identity of Step~2 and using $Z^{-1}\Herm(Z)Z^{-T}=\Herm(Z^{-1})$ proves $\Herm\mathbf{Y}(-i\omega,\mathbf{p}) = \mathbf{A}(\omega,\mathbf{p})\Herm(\mathbf{Z}_{b,\mathrm{dn}}(\mathbf{p})^{-1})\mathbf{A}(\omega,\mathbf{p})^H$.
+
+\textbf{Step 4 (Matrix Poisson law):} For each unit $\mathbf{u}\in\mathbb{C}^m$, $y_{\mathbf{u}}(s):=\mathbf{u}^H\mathbf{Y}(s,\mathbf{p})\mathbf{u}$ is positive real on $\mathbb{C}_+$, continuous on $\overline{\mathbb{C}_+}$, and has bounded real part on $\mathbb{R}_+$ by Step~5 below (so $a_{\mathbf{u}}=\lim_{\eta\to\infty}\RePart y_{\mathbf{u}}(\eta)/\eta=0$). Applying the scalar Herglotz--Poisson formula to $y_{\mathbf{u}}$ and polarizing over $\mathbf{u}$ yields \eqref{eq:t4-law}.
+
+\textbf{Step 5 (Cherkaev--Gibiansky principle \cite{CherkaevGibiansky1994}):} Fix $\eta>0$, $\mathbf{f}_0\in\mathbb{R}^m$, and solve \eqref{eq:stroh} at $s=\eta$ for $+\mathbf{p}$ and $-\mathbf{p}$ with identical traction $\mathbf{f}_\pm(0)=\mathbf{f}_0$. Set $\mathbf{v}_{e,o}:=\frac{1}{2}(\mathbf{v}_+\pm\mathbf{v}_-)$ and $\mathbf{f}_{e,o}:=\frac{1}{2}(\mathbf{f}_+\pm\mathbf{f}_-)$; then $\mathbf{f}_e(0)=\mathbf{f}_0$, $\mathbf{f}_o(0)=\mathbf{0}$, and $\mathbf{v}_e(0)=\Herm\mathbf{Y}(\eta,\mathbf{p})\mathbf{f}_0=:\mathbf{v}_0$. Adding and subtracting \eqref{eq:stroh} yields
+\begin{equation}
+  \begin{pmatrix}-\mathbf{f}_o'\\-\mathbf{v}_e'\end{pmatrix} = \eta\mathcal{Q}\begin{pmatrix}\mathbf{v}_o\\\mathbf{f}_e\end{pmatrix},
+  \qquad
+  \begin{pmatrix}-\mathbf{f}_e'\\-\mathbf{v}_o'\end{pmatrix} = \eta\mathcal{Q}\begin{pmatrix}\mathbf{v}_e\\\mathbf{f}_o\end{pmatrix}.
+  \label{eq:eo-ode}
+\end{equation}
+Integrating $-\frac{d}{dz}(\mathbf{v}_e^T\mathbf{f}_e + \mathbf{v}_o^T\mathbf{f}_o)$ on $[0,\infty)$ (using $\mathbf{f}_o(0)=\mathbf{0}$) and substituting \eqref{eq:eo-ode} gives $\mathcal{J}_D[\mathbf{v}_e,\mathbf{f}_o]=\mathcal{J}_T[\mathbf{f}_e,\mathbf{v}_o]=\mathbf{v}_0^T(\Herm\mathbf{Y})^{-1}\mathbf{v}_0=\mathbf{f}_0^T(\Herm\mathbf{Y})\mathbf{f}_0$. For any admissible perturbation $(\delta\mathbf{v}_e,\delta\mathbf{f}_o)$ with $\delta\mathbf{v}_e(0)=\delta\mathbf{f}_o(0)=\mathbf{0}$, integration by parts shows the first variation of $\mathcal{J}_D$ vanishes identically via \eqref{eq:eo-ode}; similarly, for $(\delta\mathbf{f}_e,\delta\mathbf{v}_o)$ with $\delta\mathbf{f}_e(0)=\mathbf{0}$ and $\delta\mathbf{v}_o(0)$ unconstrained, the boundary term $\delta\mathbf{f}_e(0)^T\mathbf{v}_e(0)+\delta\mathbf{v}_o(0)^T\mathbf{f}_o(0)$ vanishes because $\mathbf{f}_o(0)=\mathbf{0}$, and the bulk first variation of $\mathcal{J}_T$ vanishes via \eqref{eq:eo-ode}. Positive definiteness of $\mathcal{Q}$ (hence strict convexity of $\mathcal{J}_D$ and $\mathcal{J}_T$) proves \eqref{eq:t4-cg}, and setting $\tilde{\mathbf{f}}_o\equiv\mathbf{0}$, $\tilde{\mathbf{v}}_o\equiv\mathbf{0}$ gives \eqref{eq:t4-loewner}. When instead the trial fields are truncated at the basement interface $z=H$ with $\tilde{\mathbf{f}}_o\equiv\mathbf{0}$ (resp.\ $\tilde{\mathbf{v}}_o\equiv\mathbf{0}$) on $[0,H]$ and exact basement minimizers on $[H,\infty)$, continuity across $z=H$ fixes the admissible basement energy terms to $V(H)^T(\Herm(\mathbf{Z}_{b,\mathrm{dn}}^{-1}))^{-1}V(H)$ in $\mathcal{J}_D$ (where $\tilde{\mathbf{f}}_o(H)=\mathbf{0}$) and $F(H)^T(\Herm\mathbf{Z}_{b,\mathrm{dn}})^{-1}F(H)$ in $\mathcal{J}_T$ (where $\tilde{\mathbf{v}}_o(H)=\mathbf{0}$ enforces $\mathbf{v}_+(H)=\mathbf{v}_-(H)$).
+
+\textbf{Step 6 (Wide-band limit \eqref{eq:t4-wideband}):} Given $\varepsilon\in(0,1/2)$, choose $\delta>0$ so $(1-\varepsilon)\mathcal{Q}_0\preceq\mathcal{Q}(z)\preceq(1+\varepsilon)\mathcal{Q}_0$ on $[0,\delta]$. Inserting the scaled surface half-space minimizers of $\mathcal{Q}_0$ into $\mathcal{J}_T$ (with $\tilde{\mathbf{v}}_o(0)$ free) and $\mathcal{J}_D$ bounds $\Herm\mathbf{Y}(\eta,\mathbf{p})$ above and below by $(1\pm\varepsilon)/(1\mp\varepsilon)\Herm(\mathbf{Z}_{\mathrm{surf}}^{-1}) + O(e^{-2\gamma_0\eta\delta})$. Letting $\eta\to\infty$ then $\varepsilon\to 0^+$ yields $\Herm\mathbf{Y}(\eta,\mathbf{p})\to\Herm(\mathbf{Z}_{\mathrm{surf}}^{-1})$. Applying the Tauberian argument of Theorem~\ref{thm:wideband}(a) to $\mathbf{u}^H[\Herm\mathbf{Y}(-i\omega,\mathbf{p})+\Herm\mathbf{Y}(i\omega,\mathbf{p})]\mathbf{u}/2$ and polarizing over $\mathbf{u}$ proves \eqref{eq:t4-wideband}.
+\end{proof}
+
+\begin{proposition}[Sharpness of subcriticality in every layer]
+\label{prop:fastlayer}
+The layer-by-layer subcriticality hypothesis \eqref{eq:subcritical} is sharp in the sense that it cannot be dropped in general (not that every supercritical violation necessarily creates a pole): if a surface or intermediate layer is supercritical ($v>1/p$) even while the basement remains subcritical ($p<1/v_{\max,b}$), $\mathcal{Q}$ loses positive definiteness, the moving-frame Stroh operator loses ellipticity on $\RePart s>0$, and $\mathbf{Y}(s,\mathbf{p})$ can develop poles on $\RePart s>0$, breaking \eqref{eq:t4-law}:
+\begin{enumerate}[label=(\roman*),nosep]
+\item \emph{Oblique SH:} A fast surface layer $(\rho_1=3.0,\beta_1=7.0,h_1=2.0)$ over basement $(\rho_b=2.8,\beta_b=3.5)$ at $p=0.20\in(1/7,1/3.5)$ (with $\kappa_1:=\sqrt{p^2-\beta_1^{-2}}$, $\mu_1:=\rho_1\beta_1^2$, and $Z_b:=\rho_b\beta_b\sqrt{1-p^2\beta_b^2}$) has an exact sequence of positive real poles of $Y(s,p)$ starting at $s_* = (h_1\kappa_1)^{-1}\arctan(Z_b/(\mu_1\kappa_1))\approx 1.1712>0$, with $Y(2)\approx -0.2057<0$ vs.\ Poisson integral $+0.0505$.
+\item \emph{Coupled 2D P--SV:} The three-layer stack $(h,\rho,v_P,v_S)=(0.25,1.9,2.2,0.9)$, $(2.0,3.0,7.0,4.0)$, $(0.4,2.3,3.8,1.8)$ over basement $(2.8,6.0,3.5)$ at $p=0.15\in(1/7,1/6)$ has a real right-half-plane pole (zero of $\det(\mathbf{Z}_{b,\mathrm{dn}}P_{11}-P_{21})$) at $s_*\approx 15.39966$ and attains $\lambda_{\min}(\Herm\mathbf{Y}(15.25))=Y_{zz}(15.25)\approx -0.1236<0$, strictly contradicting the positive-semidefinite Poisson integral of \eqref{eq:t4-law}.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Three-dimensional heterogeneous media, topography, and finite-footprint resolvent}
+\label{sec:t5}
+
+Let $d\in\{1,2,3\}$ and let $\mathcal{D}\subset\mathbb{R}^d$ be an unbounded connected Lipschitz domain coinciding with the flat half-space $\mathbb{R}^d_+=\{x_d>0\}$ outside a bounded ball $B_R$, with uniformly positive bounded $\rho,\kappa\in L^\infty(\mathcal{D})$ equal to $(\rho_0,\kappa_0)$ ($c_0=\sqrt{\kappa_0/\rho_0}$) outside $B_R$. Let $L$ be the nonnegative self-adjoint Neumann wave operator on $L^2(\mathcal{D},\rho\,d\mathbf{x})$ associated with $\int_{\mathcal{D}} \kappa\nabla u\cdot\nabla\bar{v}\,d\mathbf{x}$ on $H^1(\mathcal{D})$, with heat kernel $K_t(\mathbf{x},\mathbf{y})$ (relative to $\rho(\mathbf{y})\,d\mathbf{y}$) and flat boundary benchmark $K_t^{\mathrm{flat}}(\mathbf{0},\mathbf{0})=2/(\rho_0(4\pi c_0^2 t)^{d/2})$. Let $S^{d-1}_+ := \{\hat{\mathbf{k}}\in S^{d-1}:\hat{k}_d < 0\}$ denote the hemisphere of unit wavevector directions incoming from the deep half-space $x_d>0$ toward the free surface. Let $A_{\hat{\mathbf{k}}}(\mathbf{x},\omega):=\psi_{\hat{\mathbf{k}}}(\mathbf{x},\omega)/2$ be the scattering state for an incoming unit-amplitude plane wave from $\hat{\mathbf{k}}\in S^{d-1}_+$ normalized to bare flat ground, and let $\overline{|A(\mathbf{x},\omega)|^2}_{\mathrm{dir}}:=|S^{d-1}_+|^{-1}\int_{S^{d-1}_+}|A_{\hat{\mathbf{k}}}(\mathbf{x},\omega)|^2\,dS(\hat{\mathbf{k}})$.
+
+\begin{theorem}[3D heat-kernel law, topography, and finite-footprint resolvent]
+\label{thm:3d}
+\begin{enumerate}[label=(\alph*),nosep]
+\item \emph{Exact heat-kernel bound and equality:} At every point $\mathbf{x}\in\overline{\mathcal{D}}$ admitting a continuous on-diagonal heat kernel and local spectral measure $d\mu_{\mathbf{x}}$ (in particular, every interior point of a smooth-coefficient region and every conical boundary point) and every $t>0$,
+\begin{equation}
+  \frac{\int_0^\infty \omega^{d-1} e^{-t\omega^2}\,\overline{|A(\mathbf{x},\omega)|^2}_{\mathrm{dir}}\,d\omega}{\int_0^\infty \omega^{d-1} e^{-t\omega^2}\,d\omega}
+  \;\le\; \frac{K_t(\mathbf{x},\mathbf{x})}{K_t^{\mathrm{flat}}(\mathbf{0},\mathbf{0})},
+  \label{eq:t5-heat}
+\end{equation}
+with exact equality for the full diffuse-field local density of states ratio, and exact equality for incident body waves whenever $L$ has no $L^2$ eigenfunction nonvanishing at $\mathbf{x}$---which holds unconditionally for smooth or piecewise-constant (across finitely many subdomains with Lipschitz or piecewise-smooth interfaces connected through shared $(d-1)$-dimensional faces) compactly supported perturbations of $\mathbb{R}^d_+$ where exterior-domain and compact-perturbation scattering theory exclude singular continuous spectrum \cite{Wilcox1975,Yafaev2010} and Rellich's theorem \cite{Wilcox1975,ColtonKress2019} together with unique continuation exclude positive $L^2$ eigenvalues (long-lived basin resonances are already part of the continuous scattering spectrum).
+\item \emph{Wide-band topographic and $c^{-d}$ scaling:} If $\rho,\kappa$ are continuous at $\mathbf{x}_0\in\overline{\mathcal{D}}$ and either $\mathbf{x}_0\in\mathcal{D}$ (with $\mathcal{C}_{\mathbf{x}_0}=\mathbb{R}^d$, $\Theta_{\mathrm{loc}}(\mathbf{x}_0)=|S^{d-1}|$) or $\mathbf{x}_0\in\partial\mathcal{D}$ where $\partial\mathcal{D}$ is locally a Lipschitz graph admitting a positively homogeneous first-order tangent cone $\mathcal{C}_{\mathbf{x}_0}$ of solid angle $\Theta_{\mathrm{loc}}(\mathbf{x}_0)\in(0,|S^{d-1}|)$ (so that the rescaled domains $\mathcal{D}_t:=(\mathcal{D}-\mathbf{x}_0)/\sqrt{t}$ have uniformly bounded local Lipschitz and Sobolev-extension constants and converge locally to $\mathcal{C}_{\mathbf{x}_0}$ as $t\to 0^+$), then
+\begin{equation}
+  \limsup_{\Omega\to\infty}\frac{d}{\Omega^d}\int_0^\Omega \omega^{d-1}\,\overline{|A(\mathbf{x}_0,\omega)|^2}_{\mathrm{dir}}\,d\omega
+  \;\le\;
+  \lim_{t\to 0^+}\frac{K_t(\mathbf{x}_0,\mathbf{x}_0)}{K_t^{\mathrm{flat}}(\mathbf{0},\mathbf{0})}
+  \;=\;
+  \frac{|S^{d-1}_+|}{\Theta_{\mathrm{loc}}(\mathbf{x}_0)}\cdot\frac{\rho_0 c_0^d}{\rho(\mathbf{x}_0)\,c(\mathbf{x}_0)^d},
+  \label{eq:t5-limit}
+\end{equation}
+with exact limit $=$ whenever $L$ has no $L^2$ eigenfunction nonvanishing at $\mathbf{x}_0$. In particular, in this wide-band ($t\to 0^+$, $\Omega\to\infty$) limit, a uniform-velocity 2D ridge (or 3D edge) of apex/dihedral angle $\theta$ on a flat half-space gives $\pi/\theta$, a 3D conical peak of solid angle $\Theta_{\mathrm{peak}}$ gives $2\pi/\Theta_{\mathrm{peak}}$, and material contrast scales as $Z_0/Z$ ($d=1$), $\kappa_0/\kappa$ ($d=2$), and $\rho_0 c_0^3/(\rho c^3)$ ($d=3$)---reducing to $(c_0/c)^d$ at fixed density $\rho=\rho_0$.
+\item \emph{Finite-footprint 3D resolvent monotonicity:} For any nonzero real surface footprint $\phi\in(L^2(\partial\mathcal{D})\cap L^1(\partial\mathcal{D}))\setminus\{0\}$ (in particular, any nonzero compactly supported $\phi\in L^2_{\mathrm{comp}}(\partial\mathcal{D})\setminus\{0\}$ or Gaussian footprint), let $v_s\in H^1(\mathcal{D})$ ($s\in\mathbb{C}_+$) solve $\int_{\mathcal{D}}(\frac{\kappa}{s}\nabla v_s\cdot\nabla\bar{w}+s\rho v_s\bar{w})\,d\mathbf{x}=\int_{\partial\mathcal{D}}\phi\bar{w}\,dS$ for all $w\in H^1(\mathcal{D})$ (with the $L^2(\partial\mathcal{D})$ boundary pairing well-defined via the global trace inequality in Step~3), and set $Y_\phi(s):=\int_{\partial\mathcal{D}}\phi v_s\,dS$. Then $Y_\phi$ is holomorphic and positive real ($\RePart Y_\phi(s)>0$) on $\mathbb{C}_+$, admits a positive boundary spectral measure $d\mu_\phi(\omega)$ on $[0,\infty)$ (reducing to $\RePart Y_\phi(-i\omega+0^+)\,d\omega$ whenever $L$ has purely absolutely continuous spectrum) such that for all $\eta>0$,
+\begin{equation}
+  Y_\phi(\eta) = \frac{2}{\pi}\int_0^\infty\frac{\eta}{\eta^2+\omega^2}\,d\mu_\phi(\omega)
+  \ge \frac{4}{(2\pi)^d\rho_0 c_0^d}\int_0^\infty\frac{\eta\,\omega^{d-1}}{\eta^2+\omega^2}\!\left(\int_{S^{d-1}_+}\!\Bigl|\int_{\partial\mathcal{D}}\!\phi A_{\hat{\mathbf{k}}}\,dS\Bigr|^2 dS(\hat{\mathbf{k}})\right)d\omega,
+  \label{eq:t5-footprint}
+\end{equation}
+and obeys $Y_\phi(\eta) = \max_{v\in H^1(\mathcal{D};\mathbb{R})}\bigl\{2\int_{\partial\mathcal{D}}\phi v\,dS - \int_{\mathcal{D}}(\frac{\kappa}{\eta}|\nabla v|^2 + \eta\rho v^2)\,d\mathbf{x}\bigr\}$. Consequently, $\rho_1\le\rho_2$ and $\kappa_1\le\kappa_2$ a.e.\ on $\mathcal{D}$ imply $Y_\phi^{(2)}(\eta)\le Y_\phi^{(1)}(\eta)$ for every $\eta>0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1:} By the spectral theorem, $K_t(\mathbf{x},\mathbf{x})=\int_0^\infty e^{-t\lambda}\,d\mu_{\mathbf{x}}(\lambda)$, where $d\mu_{\mathbf{x}}=d\mu_{\mathbf{x}}^{\mathrm{body}}+d\mu_{\mathbf{x}}^{\mathrm{other}}$ ($d\mu_{\mathbf{x}}^{\mathrm{other}}\ge 0$). Generalized eigenfunction expansion gives $d\mu_{\mathbf{x}}^{\mathrm{body}}(\omega^2)=\overline{|A(\mathbf{x},\omega)|^2}_{\mathrm{dir}}\,d\mu_{\mathbf{0}}^{\mathrm{flat}}(\omega^2)$ with $d\mu_{\mathbf{0}}^{\mathrm{flat}}(\omega^2)=\frac{4|S^{d-1}_+|}{(2\pi)^d\rho_0 c_0^d}\omega^{d-1}\,d\omega$, whose $e^{-t\omega^2}$ integral equals $K_t^{\mathrm{flat}}(\mathbf{0},\mathbf{0})$. Dividing by $K_t^{\mathrm{flat}}(\mathbf{0},\mathbf{0})$ yields \eqref{eq:t5-heat}. When $\mathcal{D}$ and $(\rho,\kappa)$ equal the flat uniform half-space outside $B_R$, combining exterior uniform-half-space scattering \cite{Wilcox1975} with compact-perturbation / Kato--Kuroda scattering theory \cite{Yafaev2010} via local Rellich compactness $H^1(\mathcal{D}\cap B_{2R})\hookrightarrow L^2(\mathcal{D}\cap B_{2R})$ establishes the limiting absorption principle, $\sigma_{\mathrm{sc}}(L)=\emptyset$, and asymptotic completeness of the incoming body-wave generalized eigenfunctions on $\mathcal{H}_{\mathrm{ac}}(L)$. Reflecting any $L^2$ eigenfunction $u$ with $\lambda>0$ evenly across $x_d=0$ produces a Helmholtz solution outside $B_R$ that vanishes on $\mathcal{D}\setminus B_R$ by Rellich's theorem \cite{Wilcox1975,ColtonKress2019}. For smooth perturbations, standard unique continuation \cite{ColtonKress2019} yields $u\equiv 0$. For piecewise-constant $(\rho,\kappa)$ across finitely many subdomains with Lipschitz or piecewise-smooth interfaces connected through shared $(d-1)$-dimensional faces, vanishing on an exterior subdomain forces zero trace and zero conormal flux across any shared $(d-1)$-dimensional Lipschitz face $\Gamma$ of an adjacent constant-coefficient subdomain $\Omega_1$; on any small ball $B$ straddling $\Gamma$, $u|_B\in H^1(B)$ vanishes on the exterior side of $\Gamma$ and satisfies $-\kappa_1\Delta u=\lambda\rho_1 u$ weakly on all of $B$, so elliptic regularity makes $u|_B$ real-analytic and hence $u\equiv 0$ on $\Omega_1$, and iterating across the connected $(d-1)$-face adjacency graph forces $u\equiv 0$. At $\lambda=0$, only constants exist and are not in $L^2(\mathcal{D})$. Thus $\sigma_{\mathrm{pp}}(L)=\sigma_{\mathrm{sc}}(L)=\emptyset$, so $d\mu_{\mathbf{x}}^{\mathrm{other}}=0$ and \eqref{eq:t5-heat} is an exact equality.
+
+\textbf{Step 2:} Under the parabolic blow-up $\mathbf{y}=(\mathbf{x}'-\mathbf{x}_0)/\sqrt{t}$, the rescaled heat kernel $\widetilde{K}_t(\mathbf{y},\mathbf{z}):=t^{d/2}K_t(\mathbf{x}_0+\sqrt{t}\mathbf{y},\mathbf{x}_0+\sqrt{t}\mathbf{z})$ is the unit-time Neumann heat kernel on $\mathcal{D}_t:=(\mathcal{D}-\mathbf{x}_0)/\sqrt{t}$ with uniformly elliptic coefficients $(\rho(\mathbf{x}_0+\sqrt{t}\mathbf{y}),\kappa(\mathbf{x}_0+\sqrt{t}\mathbf{y}))\to(\rho(\mathbf{x}_0),\kappa(\mathbf{x}_0))$ locally uniformly on compact subsets of $\overline{\mathcal{D}_t}$. Because $\mathcal{D}_t\to\mathcal{C}_{\mathbf{x}_0}$ locally with uniformly bounded local Lipschitz and Sobolev-extension constants, the rescaled Neumann Dirichlet forms converge in the Mosco / strong-resolvent sense on varying spaces to the constant-coefficient Neumann form on $\mathcal{C}_{\mathbf{x}_0}$ \cite{Mosco1994,KuwaeShioya2003}, yielding strong convergence of the unit-time semigroups. Uniform Gaussian upper bounds and uniform De Giorgi--Nash--Moser H\"older equicontinuity of $\widetilde{K}_t$ on compact subsets of $\overline{\mathcal{D}_t}\times\overline{\mathcal{D}_t}$ \cite{Davies1989} upgrade this to locally uniform convergence of the heat kernels, giving pointwise convergence $\widetilde{K}_t(\mathbf{0},\mathbf{0})\to K_1^{\mathcal{C}_{\mathbf{x}_0}}(\mathbf{0},\mathbf{0})$, i.e.\ $K_t(\mathbf{x}_0,\mathbf{x}_0)/K_t^{\mathcal{C}_{\mathbf{x}_0}}(\mathbf{0},\mathbf{0})\to 1$ as $t\to 0^+$. On the exact infinite cone $\mathcal{C}_{\mathbf{x}_0}$ with constant $(\rho(\mathbf{x}_0),\kappa(\mathbf{x}_0))$, polar separation of variables expands $K_t^{\mathcal{C}}$ in Neumann eigenfunctions of $-\Delta_\Sigma$ ($\Sigma=\mathcal{C}_{\mathbf{x}_0}\cap S^{d-1}$); every non-constant angular mode $\mu_m>0$ vanishes at the apex $r=0$, leaving only the constant mode $\varphi_0\equiv\Theta_{\mathrm{loc}}(\mathbf{x}_0)^{-1/2}$, which yields $K_t^{\mathcal{C}}(\mathbf{0},\mathbf{0})=\frac{|S^{d-1}_+|}{\Theta_{\mathrm{loc}}(\mathbf{x}_0)}\frac{2}{\rho(\mathbf{x}_0)(4\pi c(\mathbf{x}_0)^2 t)^{d/2}}$. Dividing by $K_t^{\mathrm{flat}}(\mathbf{0},\mathbf{0})$ and applying Karamata's Tauberian theorem to $d\mu_{\mathbf{x}_0}$ gives \eqref{eq:t5-limit}.
+
+\textbf{Step 3:} Coercivity of the sesquilinear form on $H^1(\mathcal{D})$ and Lax--Milgram establish unique holomorphic $v_s\in H^1(\mathcal{D})$ and the real-axis maximum characterization. Because $\phi\in L^2(\partial\mathcal{D})\setminus\{0\}$ and the trace space $\gamma(H^1(\mathcal{D}))$ is dense in $L^2(\partial\mathcal{D})$, $v_s\not\equiv 0$ in $H^1(\mathcal{D})$, so testing the weak formulation with $w=v_s$ yields $\RePart Y_\phi(s)=\frac{\RePart s}{|s|^2}\int_{\mathcal{D}}\kappa|\nabla v_s|^2\,d\mathbf{x}+(\RePart s)\int_{\mathcal{D}}\rho|v_s|^2\,d\mathbf{x}>0$ for all $s\in\mathbb{C}_+$. Because $\mathcal{D}$ coincides with the flat half-space $\mathbb{R}^d_+$ outside $B_R$, a smooth partition of unity separating $\mathcal{D}\cap B_{2R}$ (bounded Lipschitz) from $\mathbb{R}^d_+\setminus B_R$ yields the global multiplicative trace inequality $\|v\|_{L^2(\partial\mathcal{D})}^2 \le C_{\mathcal{D}}(\varepsilon\|\nabla v\|_{L^2}^2 + \varepsilon^{-1}\|v\|_{L^2}^2)$ for all $\varepsilon\in(0,1]$; setting $\varepsilon=\eta^{-1}$ ($\eta\ge 1$) inside the maximum yields $Y_\phi(\eta)\le C_{\mathcal{D}}\|\phi\|_{L^2(\partial\mathcal{D})}^2/\min(\kappa_{\min},\rho_{\min})$ uniformly for $\eta\ge 1$. Hence the Herglotz linear term $a_\phi=\lim_{\eta\to\infty}Y_\phi(\eta)/\eta=0$, yielding the Poisson representation in \eqref{eq:t5-footprint} (with the boundary Herglotz measure $d\mu_\phi(\omega)$ reducing to $\RePart Y_\phi(-i\omega+0^+)\,d\omega$ whenever $L$ has purely absolutely continuous spectrum) and pointwise monotonicity in $(\rho,\kappa)$. Moreover, letting $\gamma:H^1(\mathcal{D})\to L^2(\partial\mathcal{D})$ be the bounded trace operator, the weak formulation at $s=\eta>0$ reads $((L+\eta^2)v_\eta,w)_{L^2(\mathcal{D},\rho)}=\eta\int_{\partial\mathcal{D}}\phi\bar{w}\,dS$, so $Y_\phi(\eta)=\eta\langle\gamma^*\phi,(L+\eta^2)^{-1}\gamma^*\phi\rangle=\int_0^\infty\frac{\eta}{\eta^2+\lambda}\,d\tilde{\mu}_\phi(\lambda)$ with $d\tilde{\mu}_\phi(\omega^2)=\frac{2}{\pi}d\mu_\phi(\omega)=d\tilde{\mu}_\phi^{\mathrm{body}}(\omega^2)+d\tilde{\mu}_\phi^{\mathrm{other}}(\omega^2)$ ($d\tilde{\mu}_\phi^{\mathrm{other}}\ge 0$). For every $(\omega,\hat{\mathbf{k}})$, the body-wave generalized eigenfunction $\psi_{\hat{\mathbf{k}}}=2A_{\hat{\mathbf{k}}}$ has trace in $L^2(\partial\mathcal{D}\cap B_{2R})$ (local trace of $H^1_{\mathrm{loc}}$) and is bounded on $\partial\mathcal{D}\setminus B_{2R}$ (incident plane wave plus radiating exterior Helmholtz wave), so $\int_{\partial\mathcal{D}}\phi A_{\hat{\mathbf{k}}}\,dS$ is well-defined for all $\phi\in L^2(\partial\mathcal{D})\cap L^1(\partial\mathcal{D})$. For compactly supported footprints, pairing $\psi_{\hat{\mathbf{k}}}=2A_{\hat{\mathbf{k}}}$ with $\phi$ under Step~1's Plancherel normalization $\frac{1}{(2\pi)^d\rho_0 c_0^d}\omega^{d-1}\,d\omega\,dS(\hat{\mathbf{k}})$ yields $d\tilde{\mu}_\phi^{\mathrm{body}}(\omega^2)=\frac{4}{(2\pi)^d\rho_0 c_0^d}\omega^{d-1}\bigl(\int_{S^{d-1}_+}\bigl|\int_{\partial\mathcal{D}}\phi A_{\hat{\mathbf{k}}}\,dS\bigr|^2 dS(\hat{\mathbf{k}})\bigr)\,d\omega$, establishing \eqref{eq:t5-footprint}; truncating $\phi_n:=\phi\mathbf{1}_{B_n}\to\phi$ in $L^2(\partial\mathcal{D})\cap L^1(\partial\mathcal{D})$ passes \eqref{eq:t5-footprint} to every $\phi\in(L^2(\partial\mathcal{D})\cap L^1(\partial\mathcal{D}))\setminus\{0\}$ by continuity of $(L+\eta^2)^{-1/2}\gamma^*$ and Fatou's lemma.
+\end{proof}
+
+\begin{remark}[Non-compact guided-mode extensions and Neumann domain comparison]
+\label{rem:3d-scope}
+For compactly supported smooth or piecewise-constant (across finitely many subdomains with Lipschitz or piecewise-smooth interfaces) perturbations of $\mathbb{R}^d_+$ treated in Theorem~\ref{thm:3d}, unique continuation excludes embedded $L^2$ eigenvalues, so finite soft basins carry long-lived scattering resonances rather than trapped modes and obey exact equality in \eqref{eq:t5-heat}--\eqref{eq:t5-limit}. In \emph{non-compact} extensions outside Theorem~\ref{thm:3d}'s bounded-ball hypothesis---such as a laterally unbounded slow surface layer over a half-space supporting guided Love waves (or vector elastodynamic Rayleigh waves)---guided surface modes contribute strictly positive weight to $d\mu_{\mathbf{x}}^{\mathrm{other}}$, turning \eqref{eq:t5-heat}--\eqref{eq:t5-limit} into strict upper bounds for incident body waves while preserving exact equality for the full diffuse-field local density of states. Moreover, unlike Dirichlet heat kernels (which increase monotonically under domain enlargement $\mathcal{D}_1\subset\mathcal{D}_2$ at every common point), Neumann heat kernels and resolvents reverse sign at a common boundary point: for the quarter-plane $\mathcal{D}_1=\{x>0,y>0\}\subset\mathcal{D}_2=\{y>0\}$ (half-plane) at their shared boundary point $\mathbf{x}_0=(0,0)$, exact image summation gives $K_t^{\mathcal{D}_2}(\mathbf{x}_0,\mathbf{x}_0)=\frac{1}{2}K_t^{\mathcal{D}_1}(\mathbf{x}_0,\mathbf{x}_0)<K_t^{\mathcal{D}_1}(\mathbf{x}_0,\mathbf{x}_0)$ for every $t>0$, and restricting trial functions from $H^1(\mathcal{D}_2)$ to $H^1(\mathcal{D}_1)$ in Theorem~\ref{thm:3d}(c) yields $Y_\phi^{\mathcal{D}_2}(\eta)\le Y_\phi^{\mathcal{D}_1}(\eta)$ whenever $\operatorname{supp}(\phi)\subset\partial\mathcal{D}_1\cap\partial\mathcal{D}_2$. Meanwhile, adding a topographic ridge moves the surface observation point onto a sharper apex ($\theta<\pi$), raising $K_t$ by $\pi/\theta>1$. Theorem~\ref{thm:3d}(c) therefore states material monotonicity in $(\rho,\kappa)$ on a fixed domain $\mathcal{D}$.
+\end{remark}
+
+\section{Verification on Real Geophysical Profiles, Earthquakes, and Coastal Bathymetry}
+\label{sec:data}
+
+To test the practical tightness and diagnostic value of Theorems~\ref{thm:scalar1d}--\ref{thm:damping} on real Earth structures, we evaluate three complete, publicly available datasets (retaining all records that meet basic data-completeness criteria). We distinguish direct evaluations of the linear wave models on measured profiles (where exact continuum quantities must obey Theorems~\ref{thm:scalar1d}--\ref{thm:damping} with zero violations and time-domain FDTD tracks them within its discrete grid and pulse-bandwidth error) from comparisons with empirical earthquake recordings (which include real 3D scattering, intrinsic attenuation, and finite frequency bandwidth) and nonlinear laboratory wave-tank measurements (which lie outside the linearized hypotheses).
+
+\subsection{Piedmont shear-wave velocity database (945 measured profiles)}
+\label{sec:piedmont}
+
+The Piedmont Region Geophysical Database \cite{Comina2024Piedmont} contains $998$ georeferenced shear-wave velocity profiles (invasive and non-invasive; $7,949$ layer rows; up to $30$ layers per site) across northwest Italy, of which $984$ have at least three rows; excluding $39$ profiles whose sorted layer-bottom depths contain repeated or non-strictly-increasing values leaves $945$ multi-layer profiles (zero profiles have $V_s\le 0$). Seven of the $945$ profiles include a $z=0$ surface row parsed as a zero-thickness top layer; dropping those zero-thickness rows shifts the monotone count from $361$ to $362$ while leaving all $0/4,725$ bound checks, the $35$ inverted surface-cap exceedances, and the $13$ geometric-mean exceedances unchanged. Using Brocher's empirical relations \cite{Brocher2005} with $V_p(V_s)$ clamped to $[1.5, 8.5]\,\mathrm{km\,s^{-1}}$ and $\rho(V_p)$ clamped to $[1,600, 3,300]\,\mathrm{kg\,m^{-3}}$ (with a constant-density sensitivity check at $\eta=4.0\,\mathrm{rad\,s^{-1}}$ yielding identical zero violations and median $U/L=1.169$) and treating the deepest measured layer as the uniform elastic half-space, $361$ sites have monotonically non-decreasing impedance $Z(\tau)$ with depth and $584$ sites contain genuine shear-wave velocity inversions.
+
+To test the empirical quarter-wavelength (QWL) rule \cite{BooreJoyner1997,Boore2013} at the bandwidth where our exponential kernel's mean travel-time depth $\bar{\tau}=(2\eta)^{-1}$ matches the QWL boxcar cutoff (maximum) travel-time depth $(4f_c)^{-1}$, we evaluate all $945$ sites at $\eta = 2 f_c$ for $f_c \in \{0.5, 1.0, 2.0, 5.0, 10.0\}\,\mathrm{Hz}$ ($\eta \in \{1.0, 2.0, 4.0, 10.0, 20.0\}\,\mathrm{rad\,s^{-1}}$; $4,725$ site--bandwidth pairs). Table~\ref{tab:piedmont} and Fig.~\ref{fig:piedmont-goto}(a) summarize the results:
+\begin{itemize}[nosep]
+\item \emph{Zero violations of Theorems~\ref{thm:scalar1d}(a)--(d):} Across all $4,725$ site--bandwidth pairs, the two-sided Dirichlet--Thomson bounds \eqref{eq:t1-bounds} have $0/4,725$ violations, and direct Lorentzian quadrature on a uniformly index-spaced subsample of $30$ profiles matches $Z_b Y(\eta)$ to relative error $\le 5.4\times 10^{-4}$. The finite-band box bound \eqref{eq:t1-box} has $0/100$ violations across the first $100$ profiles (maximum box-to-$Z_b Y$ ratio $1.075 \ll \pi$).
+\item \emph{Tightness of the two-sided bounds and monotone geometric-mean upgrade:} Without computing any resonant transfer function, the exponential-weight harmonic and arithmetic means bracket the exact band-averaged amplification to a median upper/lower ratio of $1.083$--$1.272$ across $0.5$--$10\,\mathrm{Hz}$. On the $361$ monotone profiles, the geometric-mean bound \eqref{eq:t1-mono} has $0/1,805$ violations (and $0$ violations of $\eta$-monotonicity or the surface cap $Z_b/Z(0^+)$); evaluated on the \emph{same} $361$-site monotone subset, the median of per-site bracket width ratios $\Delta_{\mathrm{gm}}/\Delta_{\mathrm{ar}} = (U - L_{\mathrm{gm}})/(U - L_{\mathrm{ar}})$ is $48.8\%$--$66.5\%$ (e.g., cutting the monotone median $U/L$ from $1.269$ to $1.146$ at $2.0\,\mathrm{Hz}$ and from $1.290$ to $1.146$ at $5.0\,\mathrm{Hz}$).
+\item \emph{Velocity inversions as physical diagnostics:} Conversely, among the $584$ real inverted profiles, $35$ sites genuinely exceed the wide-band surface ratio $Z_b/Z(0^+)$ across $\eta\in\{1,\dots,20\}\,\mathrm{rad\,s^{-1}}$---reaching $1.609\times$ at a $29$-layer inverted profile ($Z_b/Z(0^+)=0.914$, $\max_\eta Z_b Y(\eta)=1.471$)---and $13$ inverted site--bandwidth pairs break the monotone geometric-mean bound. Thus Theorem~\ref{thm:scalar1d}(d) is both sharp and practically diagnostic of buried low-velocity layers.
+\item \emph{Cutoff-matched and mean-depth-matched comparisons with the empirical quarter-wavelength (QWL) rule:} Comparing the travel-time averaged quarter-wavelength impedance $\bar{Z}_{\mathrm{QWL}}(f_c)=4f_c\int_0^{(4f_c)^{-1}} Z(\tau)\,d\tau$ ($A_{\mathrm{QWL}}^2=Z_b/\bar{Z}_{\mathrm{QWL}}$) \cite{BooreJoyner1997,Boore2013} against the cutoff-matched exact band-averaged law $Z_b Y(2f_c)$ ($\bar{\tau}=(2\eta)^{-1}=(4f_c)^{-1}$) reveals a clean scale-dependent regime transition: at low frequencies ($0.5$--$2.0\,\mathrm{Hz}$), single-frequency QWL tracks $Z_b Y(2f_c)$ within $3.7\%$--$6.1\%$ median relative difference (outside exact bounds at only $18$--$72/945$ sites), whereas at higher frequencies ($5.0$--$10.0\,\mathrm{Hz}$) the QWL median relative difference rises to $11.0\%$--$15.4\%$ (90th percentile $25.6\%$--$30.8\%$), placing QWL \emph{outside} our exact two-sided bounds at $488/945$ ($51.6\%$) and $753/945$ ($79.7\%$) of sites. Crucially, these high-frequency excursions are overwhelmingly one-sided above the upper bound $U$---$474/488$ ($97.1\%$) at $5.0\,\mathrm{Hz}$ and $733/753$ ($97.3\%$) at $10.0\,\mathrm{Hz}$---because the QWL boxcar kernel $4f_c\,\mathbf{1}_{[0,(4f_c)^{-1}]}(\tau)$ has cutoff depth $(4f_c)^{-1}$ but \emph{mean} travel-time depth $(8f_c)^{-1}$, sampling half as deeply (hence softer shallow strata and higher $A_{\mathrm{QWL}}^2$) as the $\eta=2f_c$ exponential kernel on stiffening profiles. In a matched-mean-depth sensitivity check at $\eta=4f_c$ ($\bar{\tau}=(8f_c)^{-1}$, $0/4,725$ bound violations), the $10.0\,\mathrm{Hz}$ QWL median relative difference drops by more than half from $15.4\%$ to $6.3\%$ (90th percentile $18.4\%$, $595/945$ outside with direction reversed to $395$ below $L$ and $200$ above $U$), while $0.5$--$2.0\,\mathrm{Hz}$ discrepancies rise to $11.9\%$--$22.5\%$ ($927$--$940/945$ outside, with $923$--$940$ below $L$, reflecting QWL's arithmetic-mean denominator closer to $L$). Thus no single $\eta\propto f_c$ scaling eliminates QWL's mismatch against exact band-averaged amplification across all frequencies. This comparison evaluates the classical unadjusted QWL approximation \cite{BooreJoyner1997,Boore2013} rather than modern frequency-dependent square-root-impedance corrections \cite{BooreAbrahamson2023}.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Piedmont shear-wave velocity database ($945$ multi-layer profiles, invasive and non-invasive: $361$ monotone, $584$ inverted; direct 1D model tests of Theorem~\ref{thm:scalar1d} at QWL cutoff-matched bandwidth $\eta = 2f_c$, where the exponential mean depth $\bar{\tau}=(2\eta)^{-1}$ equals the QWL cutoff depth $(4f_c)^{-1}$). General bounds have $0/4,725$ violations; monotone geometric-mean bounds have $0/1,805$ violations. Monotone $U/L_{\mathrm{ar}} \to U/L_{\mathrm{gm}}$ compares arithmetic and geometric brackets on the \emph{same} $361$-site monotone subset, and $\Delta_{\mathrm{gm}}/\Delta_{\mathrm{ar}}$ reports the median of per-site width ratios $(U - L_{\mathrm{gm}})/(U - L_{\mathrm{ar}})$; QWL relative difference compares $A_{\mathrm{QWL}}^2=Z_b/\bar{Z}_{\mathrm{QWL}}(f_c)$ against $Z_b Y(2f_c)$ (at $5.0$ and $10.0\,\mathrm{Hz}$, $474/488$ and $733/753$ outside sites lie above $U$; see text for the $\eta=4f_c$ matched-mean-depth sensitivity check).}
+\label{tab:piedmont}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{ccccccc}
+\toprule
+$f_c$ (Hz) & $\eta$ ($\mathrm{rad/s}$) & All $U/L$ med (p90) & Mono $U/L_{\mathrm{ar}}\!\to\!U/L_{\mathrm{gm}}$ & $\Delta_{\mathrm{gm}}/\Delta_{\mathrm{ar}}$ & QWL med diff (p90) & QWL outside \\
+\midrule
+0.5  & 1.0  & 1.083 (1.233) & $1.098 \to 1.063$ & 0.665 & 3.7\% (10.2\%)  & 18 / 945 \\
+1.0  & 2.0  & 1.145 (1.404) & $1.173 \to 1.107$ & 0.652 & 5.6\% (15.1\%)  & 18 / 945 \\
+2.0  & 4.0  & 1.224 (1.593) & $1.269 \to 1.146$ & 0.626 & 6.1\% (19.2\%)  & 72 / 945 \\
+5.0  & 10.0 & 1.272 (1.727) & $1.290 \to 1.146$ & 0.556 & 11.0\% (25.6\%) & 488 / 945 \\
+10.0 & 20.0 & 1.213 (1.577) & $1.250 \to 1.110$ & 0.488 & 15.4\% (30.8\%) & 753 / 945 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_piedmont_and_goto.pdf}
+\caption{1D finite-bandwidth bounds and wide-band universality (Theorems~\ref{thm:scalar1d} and~\ref{thm:wideband}). (a) Tightness of exact Dirichlet--Thomson and monotone geometric-mean brackets (on the same $361$-site monotone subset) across $945$ measured Piedmont shear-wave velocity profiles ($0/4,725$ violations) vs.\ the cutoff-matched ($\eta=2f_c$) Boore--Joyner QWL median relative difference. (b) Ces\`aro convergence consistent with $O(\Omega^{-1})$ on the intermediate-commensurability three-layer stack $T=[1,1,\sqrt{2}]$ (Goto Problem~7.6) across surface, internal interface, basement interface ($\tau=T$), and interior NED laws; inset illustrates the two-layer Helmholtz resonator approaching the sharp finite-band box ceiling $\pi$ ($98.12\%$ at $\varepsilon=0.003$).}
+\label{fig:piedmont-goto}
+\end{figure}
+
+\subsection{Japanese strong-motion stations (OpenAmp v1.0, 1,723 recorded earthquake sites)}
+\label{sec:openamp}
+
+The OpenAmp v1.0 database \cite{Zhu2026OpenAmp,Zhu2021} compiles nonparametric Fourier-domain Generalized Inversion Technique (GIT) earthquake site amplification curves at $33$ log-spaced frequencies ($0.16$--$19.06\,\mathrm{Hz}$, covering $\frac{2}{\pi}[\arctan(\omega_{\max}/\eta)-\arctan(\omega_{\min}/\eta)]=88.3\%$ of the analytical Lorentzian weight at $\eta=2\pi\cdot 2\,\mathrm{Hz}$; note that Section~\ref{sec:piedmont} set $\eta=2f_c\,\mathrm{s}^{-1}$ to match the exponential mean travel-time depth $\bar{\tau}=(2\eta)^{-1}$ to the QWL cutoff depth $(4f_c)^{-1}$, corresponding to median cyclic frequency $f_c/\pi$, whereas here $\eta=2\pi\cdot 2\,\mathrm{Hz}$ centers the Lorentzian median cyclic frequency at $2\,\mathrm{Hz}$) together with $31$-layer J-SHIS v3.2 subsurface models $(V_P,V_S,\rho,Q_P,Q_S)$, borehole surface velocities, site attenuation $\kappa_0$, and the 1D--3D dimensionality index $I_{\mathrm{1D3D}}$ \cite{PilzCotton2019,PilzCottonZhu2022} for $1,742$ Japanese K-NET and KiK-net stations ($1,723$ with complete empirical amplification and J-SHIS profiles; $1,651$ with measured borehole $V_{s,\mathrm{surf}}$; and $656$ with measured $V_{s30}$---among the remaining $1,067$ stations without measured $V_{s30}$, $995$ have shallow boreholes $<30\,\mathrm{m}$, $41$ have boreholes $\ge 100\,\mathrm{m}$ with unpopulated $V_{s30}$, and $31$ have no recorded borehole depth). Following Nakano et al.\ \cite{Nakano2015} and Zhu et al.\ \cite{Zhu2026OpenAmp}, empirical GIT amplifications are referenced to deconvolved Japanese seismological bedrock ($V_s \approx 3.2$--$3.45\,\mathrm{km\,s^{-1}}$; e.g., reference station \texttt{YMGH01} has $V_{s30}=1,388\,\mathrm{m\,s^{-1}}$ and $V_{s,\mathrm{borehole}}=3,100\,\mathrm{m\,s^{-1}}$), matching J-SHIS basement layer \texttt{D30} ($V_s=3,200\,\mathrm{m\,s^{-1}}$, $\rho=2,650\,\mathrm{kg\,m^{-3}}$). We first validated our J-SHIS layer parser (including the $[0,\texttt{JSHIS\_D0}]$ surface layer with $V_s=350\,\mathrm{m\,s^{-1}}$, $\rho=1,850\,\mathrm{kg\,m^{-3}}$, $Q_S=60$ whenever $\texttt{JSHIS\_D0}>0$, present at $224$ of the $1,723$ valid stations) directly against OpenAmp's published quarter-wavelength velocities across all $56,859$ station--frequency checks ($1,723\times 33$; median relative discrepancy $5.26\times 10^{-6}$, 90th percentile $2.97\times 10^{-5}$, maximum $1.27\%$; on the $224$ $\texttt{JSHIS\_D0}>0$ stations, median $4.07\times 10^{-6}$, 90th percentile $2.21\times 10^{-5}$, maximum $0.58\%$).
+
+\begin{enumerate}[label=(\alph*),nosep]
+\item \emph{Exact 1D model checks:} Across all $1,723$ J-SHIS $31$-layer profiles at $\eta = 2\pi\cdot 2\,\mathrm{Hz}$, Theorem~\ref{thm:scalar1d}(b) passes with $0/1,723$ violations (median upper/lower ratio $1.124$). Mapping J-SHIS's frequency-independent $Q_S$ into Theorem~\ref{thm:damping}'s bounded-measure class via a causal one-term Zener solid ($M_R=\rho V_s^2$, modulus defect $\delta = 2/Q_S$, relaxation time $\tau_{\mathrm{rel}}=(2\pi\cdot 1\,\mathrm{Hz})^{-1}$, matching $Q_S^{-1}$ to leading order at $1\,\mathrm{Hz}$) passes Theorem~\ref{thm:damping} with $0/40$ violations across $40$ uniformly index-spaced stations (median lossy-to-elastic ratio $0.925$).
+\item \emph{Empirical earthquake recordings vs.\ 1D ceilings:} Integrating the recorded $33$-frequency squared GIT amplifications with the Lorentzian weight at $\eta=2\pi\cdot 2\,\mathrm{Hz}$ (renormalized by the discrete trapezoidal weight mass $0.8856$, vs.\ analytical coverage $0.8826$; $n=1,651$ stations with measured $V_{s,\mathrm{surf}}$), $90.7\%$ of stations lie below the bare-surface borehole impedance ratio $Z_b/Z_{\mathrm{surf}}$---computed using Brocher's $\rho(V_p(V_{s,\mathrm{surf}}))$ clamped to $[1,600, 3,300]\,\mathrm{kg\,m^{-3}}$, an infinite-bandwidth monotone upper bound that can be looser than the finite-bandwidth $\eta=2\pi\cdot 2\,\mathrm{Hz}$ ceiling on monotone profiles and violated on velocity-inverted profiles (median empirical-to-cap ratio $0.229$). Across the $n=656$ stations with measured $V_{s30}$, median band-averaged $|A_{\mathrm{emp}}|^2$ decreases monotonically from $31.34$ on soft soils ($V_{s30}\le 250\,\mathrm{m\,s^{-1}}$, $n=65$) to $7.44$ ($250$--$600\,\mathrm{m\,s^{-1}}$, $n=430$), $1.74$ ($600$--$1,200\,\mathrm{m\,s^{-1}}$, $n=151$), and $0.94$ on rock ($V_{s30}>1,200\,\mathrm{m\,s^{-1}}$, $n=10$; $100\%$ below cap). At high frequencies ($n=1,499$ stations with $\kappa_0$, whose lowest quartile includes negative empirical values down to $-0.072\,\mathrm{s}$; unweighted mean over log-spaced frequencies $5$--$19\,\mathrm{Hz}$), the highest-damping quartile ($\kappa_0\in[0.062,0.179]\,\mathrm{s}$) drops to median $|A_{\mathrm{emp}}|^2 = 1.93$ vs.\ $2.64$--$2.81$ in lower-$\kappa_0$ quartiles, consistent with, though not controlled against stiffness for, Theorem~\ref{thm:damping}'s attenuation suppression.
+\item \emph{1D-to-3D stratification and $V_{s30}$ confounding control (Table~\ref{tab:openamp} and Fig.~\ref{fig:openamp-tsunami}(a)):} Stratifying the $1,662$ stations with $I_{\mathrm{1D3D}}$ into quartiles (reporting total $n$, the subset $n_{\mathrm{surf}}$ with measured borehole $V_{s,\mathrm{surf}}$ totaling $1,630$, and median $V_{s30}$ over the $n=636$ stations with both $I_{\mathrm{1D3D}}$ and measured $V_{s30}$) shows a strong raw trend: in the most 1D quartile ($I_{\mathrm{1D3D}}\le 0.280$, $n=416$, $n_{\mathrm{surf}}=415$), $408/415$ ($98.3\%$) remain below $Z_b/Z_{\mathrm{surf}}$ and median empirical/J-SHIS is $0.665 < 1$, whereas across Q2--Q4 median empirical/J-SHIS rises to $1.222$, $1.918$, and $2.726$ ($79.1\%$ below $Z_b/Z_{\mathrm{surf}}$ in Q4). Crucially, however, $I_{\mathrm{1D3D}}$ is strongly confounded with site stiffness ($\rho(I_{\mathrm{1D3D}},V_{s30})=-0.578$, $p=7.2\times 10^{-58}$; median $V_{s30}$ falls from $637\,\mathrm{m\,s^{-1}}$ in Q1 to $305\,\mathrm{m\,s^{-1}}$ in Q4), and the regional J-SHIS model floors its shallowest layer at $V_s\ge 350\,\mathrm{m\,s^{-1}}$, so unmodeled soft shallow soils alone can push empirical/J-SHIS above unity. On the $n=636$ stations with both metrics, controlling for $V_{s30}$ reduces the Spearman correlation between $I_{\mathrm{1D3D}}$ and empirical/J-SHIS from raw $\rho=0.486$ ($p=5.2\times 10^{-39}$) to partial $\rho_{\mathrm{part}}=0.179$ ($p=5.9\times 10^{-6}$). Within the $V_{s30}\ge 350\,\mathrm{m\,s^{-1}}$ subset ($n=458$, raw $\rho=0.333$, $p=2.7\times 10^{-13}$; partial $\rho_{\mathrm{part}}=0.142$, $p=2.3\times 10^{-3}$; median empirical/J-SHIS rising from $0.634$ in Q1 to $1.564$ in Q4), $383/458$ ($84\%$) stations still have borehole $V_{s,\mathrm{surf}}<350\,\mathrm{m\,s^{-1}}$ (median $200\,\mathrm{m\,s^{-1}}$), so $V_{s30}\ge 350\,\mathrm{m\,s^{-1}}$ does not eliminate shallow-layer truncation by J-SHIS's $350\,\mathrm{m\,s^{-1}}$ floor. Selecting directly on borehole $V_{s,\mathrm{surf}}\ge 350\,\mathrm{m\,s^{-1}}$ across all stations with $I_{\mathrm{1D3D}}$ ($n=101$) retains a positive association (raw $\rho=0.321$, $p=1.1\times 10^{-3}$; partial controlling for $V_{s,\mathrm{surf}}$: $\rho_{\mathrm{part}}=0.324$, $p=1.0\times 10^{-3}$; median empirical/J-SHIS rising from $0.543$ in Q1 [$n=44$] to $0.919$ in Q2 [$n=38$] and $0.935$ in Q3 [$n=17$], with $1.135$ on only $n=2$ sites in Q4), whereas restricting further to the $n=75$ stations with both $V_{s30}\ge 350\,\mathrm{m\,s^{-1}}$ and $V_{s,\mathrm{surf}}\ge 350\,\mathrm{m\,s^{-1}}$ yields a weak raw correlation ($\rho=0.206$, $p=0.076$; partial controlling for $V_{s,\mathrm{surf}}$: $0.199$, $p=0.089$) that vanishes after controlling for $V_{s30}$ ($\rho_{\mathrm{part}}=-0.059$, $p=0.62$, with only $n=1$ site in Q4). Thus unmodeled shallow stiffness accounts for most of the raw empirical/J-SHIS trend, and while a modest $V_{s30}$-adjusted association persists in the full $n=636$ sample, the small hard-surface subset ($n=75$) lacks power to separate a residual 3D effect from subsurface stiffness differences.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{OpenAmp v1.0 Japanese strong-motion stations ($n=1,662$ with $I_{\mathrm{1D3D}}$; $n_{\mathrm{surf}}=1,630$ with measured borehole $V_{s,\mathrm{surf}}$; median $V_{s30}$ over the $n=636$ stations with both $I_{\mathrm{1D3D}}$ and measured $V_{s30}$; empirical comparison at $\eta=2\pi\cdot 2\,\mathrm{Hz}$). Here ``J-SHIS'' denotes the lossless 1D value $Z_b Y_{\mathrm{J\text{-}SHIS}}(\eta)$, and ``Below $Z_b/Z_{\mathrm{surf}}$'' tests the infinite-bandwidth monotone borehole surface cap (with Brocher $\rho$ clamped to $[1,600, 3,300]\,\mathrm{kg\,m^{-3}}$). Exact 1D J-SHIS transfer-matrix tests pass with $0/1,723$ violations (median $U/L = 1.124$).}
+\label{tab:openamp}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+$I_{\mathrm{1D3D}}$ quartile & $n$ ($n_{\mathrm{surf}}$) & Range & Med $V_{s30}$ ($\mathrm{m\,s^{-1}}$) & Med $\langle|A_{\mathrm{emp}}|^2\rangle_{\mathrm{L},\eta}$ & Med emp / J-SHIS & Below $Z_b/Z_{\mathrm{surf}}$ \\
+\midrule
+Q1 (most 1D) & 416 (415) & $[0.000, 0.280]$ & 637 & 2.67 & 0.665 & 98.3\% (408/415) \\
+Q2           & 420 (413) & $[0.281, 0.400]$ & 479 & 5.53 & 1.222 & 96.4\% (398/413) \\
+Q3           & 410 (404) & $[0.401, 0.541]$ & 395 & 11.03 & 1.918 & 90.1\% (364/404) \\
+Q4 (most 3D) & 416 (398) & $[0.542, 1.000]$ & 305 & 19.09 & 2.726 & 79.1\% (315/398) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Tsunami coastal bathymetry and non-WKB Green's law (NTHMP benchmarks)}
+\label{sec:nthmp}
+
+We test Theorem~\ref{thm:wideband}(c) and Remark~\ref{rem:friction-duality} using both exact transfer matrices and an independent fine-grid direct time-domain 1D staggered-grid shallow-water FDTD solver ($N_x=1,200$, $170,984$--$290,533$ time steps, broadband Gaussian incident pulse $\sigma_t=0.012$, absorbing open-ocean boundary, renormalized by the covered Lorentzian weight mass $0.977$--$0.990$ on Monai and $0.981$--$0.991$ on the canyon-funnel; omitting the $\omega=0$ bin while renormalizing accounts for most of the small $+0.6\%$--$+1.6\%$ positive FDTD bias at low $\eta$ on stiffening profiles where $|A(0)|^2=1$ is a minimum) on two geometries:
+\begin{enumerate}[label=(\alph*),nosep]
+\item \emph{NTHMP Benchmark BP07 (1993 Okushiri / Monai Valley 1:400 laboratory bathymetry \cite{Synolakis2008}):} Along the valley centerline transect ($y=1.876\,\mathrm{m}$, $L=3.234\,\mathrm{m}$) truncated at positive wall depth $h_c=0.015321\,\mathrm{m}$ ($h_0=0.135283\,\mathrm{m}$, exact Green's 1838 squared ratio $\sqrt{h_0/h_c}=2.9715$), exact continuum $Z_0 Y(\eta)$ sits strictly inside the two-sided variational brackets at all three bandwidths $\eta\in\{0.5, 1.5, 4.0\}\,\mathrm{rad\,s^{-1}}$ (Table~\ref{tab:tsunami}), while fine-grid lossless FDTD agrees with exact $Z_0 Y(\eta)$ within $0.71\%$--$1.14\%$ (at $\eta=4.0$, the $0.91\%$ FDTD discretization/pulse error exceeds the $0.46\%$ margin between exact $Z_0 Y$ and the upper bound, placing the simulated value slightly above $U$). The unweighted Ces\`aro mean ($\Omega=150\,\mathrm{rad\,s^{-1}}$) hits $2.9657$ ($0.20\%$ relative error vs.\ $2.9715$). Adding linear bottom friction $r=0.15\,\mathrm{s}^{-1}$ lowers the FDTD mean from $1.866$ to $1.184$ at $\eta=0.5$ (matching transfer-matrix $1.179$ within $0.5\%$, $0.42\%$ diff.), while $Z_0 Y_{\mathrm{friction}}(0.5) = 2.168 > 1.845 = Z_0 Y_{\mathrm{lossless}}(0.5)$, directly confirming Remark~\ref{rem:friction-duality}'s series-friction duality.
+\item \emph{Abrupt non-WKB stepped shelf, submarine canyon, and narrowing funnel:} On a four-segment discontinuous bathymetry/width profile of length $L=4.0\,\mathrm{m}$---$(h,b)=(0.04,0.50)$ on $[0,1.0)$, $(0.35,1.40)$ on $[1.0,2.2)$, $(0.08,0.80)$ on $[2.2,3.0)$, and $(0.25,1.20)$ on $[3.0,4.0]$, meeting open ocean $(h_0,b_0)=(0.40,1.50)$ ($Z_0/Z_c = (b_0/b_c)\sqrt{h_0/h_c} = 9.4868$)---where strong internal reflections drive sampled pointwise $|A(\omega)|^2$ across a $15,000$-fold range $[0.0794, 1,195.6]$ over the $200,000$-point frequency grid $\omega\in[0,300]$ (utterly invalidating WKB; Fig.~\ref{fig:openamp-tsunami}(b)), the unweighted Ces\`aro mean ($\Omega=300\,\mathrm{rad\,s^{-1}}$) equals $9.4681$ ($0.20\%$ from Green's exact $9.4868$), exact continuum $Z_0 Y(\eta)$ sits strictly inside every variational bracket, and fine-grid time-domain FDTD matches exact $Z_0 Y(\eta)$ within $0.57\%$--$1.62\%$ across all three bandwidths (at $\eta=1.5$ and $4.0$, the $0.67\%$ and $0.57\%$ FDTD errors exceed the narrow $0.56\%$ and $0.0002\%$ upper margins between exact $Z_0 Y$ and $U$, placing those two simulated values slightly above $U$; Table~\ref{tab:tsunami}).
+\end{enumerate}
+For physical scale context outside the linearized positive-wall-depth hypotheses, NTHMP Benchmark BP05 Case~A nonlinear solitary-wave laboratory gauges (G4--G10 on a composite sloping beach \cite{Synolakis2008}) exhibit a shoaling peak-height ratio of $2.074$ and RMS-energy ratio of $3.435$, showing the same order-of-magnitude shoaling amplification under real wave-tank nonlinearity.
+
+\begin{table}[t]
+\centering
+\caption{Fine-grid ($N_x=1,200$) direct time-domain 1D shallow-water FDTD and exact continuum bounds for Theorem~\ref{thm:wideband}(c) and Remark~\ref{rem:friction-duality} (direct linear model tests). Exact continuum $Z_0 Y(\eta)$ obeys every outward-rounded variational bracket $[L,U]$ with zero violations; three simulated FDTD values ($\eta=4.0$ on Monai and $\eta=1.5,4.0$ on the canyon-funnel) sit slightly above $U$ because the FDTD grid/pulse/$\omega=0$-omission bias ($+0.57\%$--$+0.91\%$; omitting $\omega=0$ while renormalizing by covered Lorentzian weight accounts for most of the positive low-$\eta$ bias on stiffening profiles where $|A(0)|^2=1$ is minimal) exceeds the narrow upper margin ($0.0002\%$--$0.56\%$) between exact $Z_0 Y(\eta)$ and $U$. Green's wide-band limit is $2.9715$ (Monai BP07) and $9.4868$ (non-WKB canyon-funnel).}
+\label{tab:tsunami}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{lcccccc}
+\toprule
+Coastal geometry & $\eta$ & Exact $Z_0 Y(\eta)$ & Bounds $[L, U]$ & FDTD lossless & Rel.\ err & FDTD w/ friction \\
+\midrule
+BP07 Monai Valley & 0.5 & 1.845 & $[1.768, 1.907]$ & 1.866 & 1.14\% & 1.184 ($r=0.15$) \\
+BP07 Monai Valley & 1.5 & 2.323 & $[2.281, 2.358]$ & 2.340 & 0.71\% & 1.356 ($r=0.15$) \\
+BP07 Monai Valley & 4.0 & 2.649 & $[2.634, 2.661]$ & 2.673 & 0.91\% & 1.507 ($r=0.15$) \\
+\midrule
+Non-WKB Canyon-Funnel & 0.5 & 7.166 & $[4.567, 7.995]$ & 7.282 & 1.62\% & 1.759 ($r=0.20$) \\
+Non-WKB Canyon-Funnel & 1.5 & 9.369 & $[9.002, 9.421]$ & 9.431 & 0.67\% & 1.674 ($r=0.20$) \\
+Non-WKB Canyon-Funnel & 4.0 & 9.487 & $[9.486, 9.487]$ & 9.541 & 0.57\% & 1.573 ($r=0.20$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_openamp_and_tsunami.pdf}
+\caption{Empirical earthquake stratification and non-WKB coastal shoaling. (a) OpenAmp v1.0 Japanese strong-motion stations ($n=1,662$ stratified by $I_{\mathrm{1D3D}}$; percentages over $n_{\mathrm{surf}}=1,630$ stations with measured $V_{s,\mathrm{surf}}$): the raw median empirical/J-SHIS ratio rises from $0.665\times$ in Q1 ($98.3\%$ below $Z_b/Z_{\mathrm{surf}}$) to $2.726\times$ in Q4, reflecting primarily shallow-stiffness confounding against J-SHIS's $350\,\mathrm{m\,s^{-1}}$ floor alongside a modest $V_{s30}$-adjusted partial correlation ($\rho_{\mathrm{part}}=0.179$, $p=5.9\times 10^{-6}$ on $n=636$; see text for the $V_{s,\mathrm{surf}}\ge 350\,\mathrm{m\,s^{-1}}$ subsets). (b) Abrupt non-WKB stepped canyon-funnel coast: sampled pointwise squared amplification oscillates across $[0.079, 1196]$ over $\omega\in[0,300]$ ($200,000$-point grid), yet the running Ces\`aro average locks onto Green's 1838 exact value $Z_0/Z_c = 9.487$ ($0.20\%$ error at $\Omega=300$).}
+\label{fig:openamp-tsunami}
+\end{figure}
+
+\section{Direct Time-Domain PDE Simulations, Sharpness, and Counterexamples}
+\label{sec:numerics}
+
+To test the multi-mode, wide-band, viscoelastic, and multidimensional laws (Theorems~\ref{thm:scalar1d}--\ref{thm:3d}) independently of transfer-matrix algebra, we verify every sharpness constant, intermediate commensurability regime, 1D viscoelastic FDTD, coupled 2D P--SV staggered-grid FDTD, 2D heterogeneous topographic/basin FDTD with grid refinement, 3D finite-footprint FDTD and exact 3D conical-peak heat kernels, and counterexamples testing sharpness of the hypotheses (all direct linear wave-equation tests).
+
+\subsection{Sharp \texorpdfstring{$\pi$}{pi} box constant, Goto Problem~7.6, and 1D viscoelastic FDTD}
+\label{sec:num-1d}
+
+\begin{enumerate}[label=(\alph*),nosep]
+\item \emph{Sharpness of the finite-band box ceiling (Theorem~\ref{thm:scalar1d}(c)):} Evaluating the two-layer Helmholtz resonator family ($\Omega=1$, $Z_1=\varepsilon^{-1}$, $Z_2=\varepsilon$, $Z_b=\varepsilon^{-3/2}$, $T_1=T_2=\tau_\varepsilon=\arctan(\varepsilon)/(1-\varepsilon/2)$ so the fundamental resonance approaches $\omega_0\to\Omega^-$) across $\varepsilon\in\{0.1, 0.03, 0.01, 0.003\}$ yields unweighted box-to-$Z_b Y(\Omega)$ ratios of $2.701$ ($85.97\%$ of $\pi$), $2.930$ ($93.28\%$), $3.028$ ($96.39\%$), and $3.083$ ($98.12\%$ of $\pi$; Fig.~\ref{fig:piedmont-goto}(b) inset), illustrating the sharp asymptotic approach to $\pi$ proved in Theorem~\ref{thm:scalar1d}(c).
+\item \emph{Intermediate commensurability ($1<d<n$, Theorem~\ref{thm:wideband}(a)--(b)):} On a three-layer stack with $Z=[1.2, 2.7, 0.65]$, $Z_b=4.5$, and travel times $T=[1, 1, \sqrt{2}]$ ($\mathbb{Q}$-dimension $d=2$, outside both $d=1$ and $d=n$ of \cite{Goto2026}), direct Ces\`aro integration across $\Omega\in\{100, 500, 2000, 8000\}$ decays within an $O(\Omega^{-1})$ envelope at every surface, interior, internal-interface, and basement-interface location (Fig.~\ref{fig:piedmont-goto}(b)). At $\Omega=8,000$: the surface mean hits $3.7496$ vs.\ $Z_b/Z_1=3.7500$ ($1.14\times 10^{-4}$ relative error); interior Normalized Energy Density hits $0.99989$ (Layer~1, $\tau=0.4$), $0.99995$ (Layer~2, $\tau=1.5$), and $1.00002$ (Layer~3, $\tau=2.7$); internal interfaces hit $1.15386$ vs.\ $Z_b/(Z_1+Z_2)=1.15385$ ($9.32\times 10^{-6}$ at $\tau=1.0$) and $1.34320$ vs.\ $Z_b/(Z_2+Z_3)=1.34328$ ($6.56\times 10^{-5}$ at $\tau=2.0$); and the basement interface ($\tau=T=2+\sqrt{2}$) hits $0.873784$ vs.\ $Z_b/(Z_3+Z_b)=4.5/5.15=0.873786$ ($3.18\times 10^{-6}$ relative error; traction mean $2.55588$ vs.\ $2.55583$, $2.20\times 10^{-5}$). In addition, exact Bessel-function evaluation verifies Remark~\ref{rem:shoreline}'s concave power-law shoreline $Z(\tau)=\tau^{1/3}$ ($h\propto x^{1/2}$) ($Y(0.5)=1.3319$, $Y(1)=1.5932$, $Y(5)=2.6851$, all finite and bracketed by \eqref{eq:t1-bounds}).
+\item \emph{Causal viscoelasticity, direct 1D Zener FDTD, and unrelaxed counterexample (Theorem~\ref{thm:damping} and Proposition~\ref{prop:unrelaxed}):} Across $30$ random causal Zener and Kelvin--Voigt layered stacks, the chain $\langle|A_{\mathrm{lossy}}|^2\rangle_{\mathrm{L},\eta}\le Z_b Y_{\mathrm{lossy}}(\eta)\le Z_b Y_{\mathrm{elastic},M_R}(\eta)$ has $0/30$ violations (median lossy-to-relaxed ratio $0.503$). On a direct time-domain 1D memory-variable staggered-grid Zener FDTD simulation ($N_z=500$, $N_t=137,706$, $T=80$, exact Crank--Nicolson basement radiation boundary condition, Gaussian incident pulse $t_0=0.40$, $\sigma_t=0.018$, two-layer viscoelastic overburden $(h,\rho,M_R,M_U,\tau_{\mathrm{rel}})=(0.4,1.5,1.2,2.4,0.10)$ over $(0.6,2.0,3.0,4.8,0.15)$ above $Z_b=8.0$), the renormalized time-domain Lorentzian averages (covered weight masses $0.972$, $0.984$, and $0.976$ at $\eta=1, 3, 8$) match the exact transfer-matrix lossy means within $1.18\%$--$1.88\%$ while obeying the full relaxed-modulus chain: $2.228$ (TM $2.192$) $\le 3.830 \le 4.059$ at $\eta=1.0$; $2.227$ (TM $2.201$) $\le 5.082 \le 5.709$ at $\eta=3.0$; and $1.421$ (TM $1.395$) $\le 4.954 \le 5.960$ at $\eta=8.0$. On a second single-layer Zener counterexample ($h=1$, $\rho=1$, $M_R=1$, $M_U=4$, $\tau_{\mathrm{rel}}=0.02$, $Z_b=10$, $\eta=1$, distinct from Proposition~\ref{prop:unrelaxed}'s parameters), $\langle|A_{\mathrm{lossy}}|^2\rangle_{\mathrm{L},\eta}=3.7953 > 3.0305 = Z_b Y_{\mathrm{elastic},M_U}(\eta)$, confirming Proposition~\ref{prop:unrelaxed} while strictly obeying $3.7953 \le 7.6907 = Z_b Y_{\mathrm{lossy}}(\eta) \le 8.0062 = Z_b Y_{\mathrm{elastic},M_R}(\eta)$.
+\end{enumerate}
+
+\subsection{Coupled 2D P--SV time-domain FDTD, Loewner bounds, and fast-layer sharpness}
+\label{sec:num-psv}
+
+We test Theorem~\ref{thm:matrix} and Proposition~\ref{prop:fastlayer} across three independent checks:
+\begin{enumerate}[label=(\alph*),nosep]
+\item \emph{Random subcritical stacks, near-critical stress tests, and 3D triclinic crystal:} Across $50$ random subcritical multi-layer P--SV stacks, the pointwise matrix reciprocity--flux identity of Theorem~\ref{thm:matrix}(a) holds to max error $2.67\times 10^{-15}$ and the Cherkaev--Gibiansky Loewner bounds \eqref{eq:t4-loewner} have $0/50$ violations (median trace bracket ratio $\Tr(\mathbf{U})/\Tr(\mathbf{L})=1.201$). The closed-form bounds use diagonal exponential travel-time trials $V(z)=F(z)=\operatorname{diag}(e^{-\eta\tau_S(z)},e^{-\eta\tau_P(z)})$ ($\tau'_{S,P}=\sqrt{v_{S,P}^{-2}-p^2}$) on $[0,H]$, setting $\Phi_H := V(H) = F(H) = \operatorname{diag}(e^{-\eta\tau_S(H)},e^{-\eta\tau_P(H)})$, terminated by the exact admissible basement energies $\Phi_H(\Herm(\mathbf{Z}_{b,\mathrm{dn}}^{-1}))^{-1}\Phi_H$ (for $\mathcal{J}_D$, where $\tilde{\mathbf{f}}_o(H)=\mathbf{0}$) and $\Phi_H(\Herm\mathbf{Z}_{b,\mathrm{dn}})^{-1}\Phi_H$ (for $\mathcal{J}_T$, where $\tilde{\mathbf{v}}_o(H)=\mathbf{0}$). An additional near-critical stress test of $500$ random one-layer stacks ($p\in[0.80,0.992]/v_{\max}$) plus an explicit near-critical layer ($h=0.29$, $\rho=1.63$, $v_P=2.8$, $v_S=1.77$, $p=0.197$, $\eta=2.0$ over the Table~\ref{tab:psv} basement, giving exact $Y_{xx}=0.4492\in[0.4197, 0.4741]$) yields $0/500$ Loewner violations. For a general 3D triclinic $21$-component anisotropic elastic crystal overlying an anisotropic half-space, the $3\times 3$ matrix reciprocity--flux identity holds to $<2\times 10^{-16}$ pointwise and $\pm\mathbf{p}$ symplectic reciprocity holds to $<2\times 10^{-16}$.
+\item \emph{Direct time-domain 2D P--SV staggered-grid FDTD (Table~\ref{tab:psv} and Fig.~\ref{fig:psv-topo}(a)):} We integrate the coupled elastodynamic velocity--stress equations directly in time in the oblique traveling-wave frame ($\partial_x=-p\partial_t$) using a staggered leapfrog scheme ($N_z=310$, $N_t=177,777$--$211,870$, $T=50$, broadband Gaussian incident pulse $\sigma_t=0.020$, $t_0=12\sigma_t=0.24$) with exact stress-free surface conditions and an exact Crank--Nicolson non-reflecting basement impedance condition $\mathbf{f}(H)=\mathbf{Z}_{b,\mathrm{dn}}(p)\mathbf{v}(H)-(\mathbf{Z}_{b,\mathrm{dn}}+\mathbf{Z}_{b,\mathrm{dn}}^T)\mathbf{v}_{\mathrm{inc}}(t)$, on a three-layer mode-converting stack ($h=[0.18, 0.24, 0.20]$, $v_P=[2.0, 3.2, 2.5]$, $v_S=[1.0, 1.7, 1.3]$, $\rho=[1.8, 2.2, 2.0]$ over $\rho_b=2.7$, $v_{P,b}=5.0$, $v_{S,b}=2.9$). Across normal incidence ($p=0.00$), oblique incidence ($p=0.12$, $\sin\theta_P=0.60$), and steep near-critical incidence ($p=0.17$, $\sin\theta_P=0.85$) at $\eta\in\{2, 5, 10\}$ (renormalized Lorentzian band coverages $0.974$, $0.977$, and $0.966$), the FDTD time-domain matrix averages match exact $\Herm\mathbf{Y}(\eta,p)$ to $0.24\%$--$1.01\%$ relative Frobenius error, and every exact matrix lies strictly inside its outward-rounded Cherkaev--Gibiansky Loewner bracket evaluated with diagonal exponential travel-time trials $V(z)=F(z)=\operatorname{diag}(e^{-\eta\tau_S(z)},e^{-\eta\tau_P(z)})$ ($\tau'_{S,P}=\sqrt{v_{S,P}^{-2}-p^2}$).
+\item \emph{Supercritical fast-layer counterexamples (Proposition~\ref{prop:fastlayer}):} An oblique SH fast surface layer ($p=0.20$, $\beta_1=7.0 > 1/p$) exhibits right-half-plane poles starting at $s_*=1.1712$, giving $Y(2.0)=-0.2057<0$ against the strictly positive Lorentzian average $+0.0505$. A coupled 2D P--SV fast intermediate layer ($p=0.15$, $v_{P,2}=7.0 > 1/p$) has a real right-half-plane pole at $s_*=15.39966$ and yields $\lambda_{\min}(\Herm\mathbf{Y}(15.25))=-0.1236<0$ against the positive-semidefinite Poisson integral (and at $\eta=20.0$, converged $120$-panel segmented adaptive quadrature gives a Frobenius norm discrepancy of $0.0130$, $2.00\%$ relative, max entry $0.0128$), proving that subcriticality throughout the stack is sharp.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Direct time-domain coupled 2D P--SV staggered-grid FDTD vs.\ exact $\Herm\mathbf{Y}(\eta,p)$ and outward-rounded Cherkaev--Gibiansky Loewner diagonal bounds (direct linear model tests of Theorem~\ref{thm:matrix}). For isotropic (horizontally reflection-symmetric) strata, off-diagonal entries of $\Herm\mathbf{Y}(\eta,p)$ vanish identically by horizontal reflection symmetry ($p\mapsto -p$) combined with $\pm\mathbf{p}$ symplectic reciprocity $\mathbf{Y}(s,-p)=\mathbf{Y}(s,p)^T$, which forces $Y_{zx}=-Y_{xz}$ (FDTD off-diagonal residuals $\le 4.2\times 10^{-6}$).}
+\label{tab:psv}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lccccccc}
+\toprule
+Slowness $p$ & $\eta$ & Exact $Y_{xx}$ & FDTD $Y_{xx}$ & CG bound $Y_{xx}$ & Exact $Y_{zz}$ & FDTD $Y_{zz}$ & CG bound $Y_{zz}$ \\
+\midrule
+$0.00$ (normal) & 2.0  & 0.376 & 0.380 & $[0.311, 0.410]$ & 0.149 & 0.149 & $[0.122, 0.166]$ \\
+$0.00$ (normal) & 5.0  & 0.497 & 0.500 & $[0.471, 0.511]$ & 0.210 & 0.210 & $[0.187, 0.223]$ \\
+$0.00$ (normal) & 10.0 & 0.545 & 0.547 & $[0.540, 0.548]$ & 0.251 & 0.251 & $[0.240, 0.257]$ \\
+\midrule
+$0.12$ (oblique) & 2.0  & 0.390 & 0.394 & $[0.335, 0.428]$ & 0.150 & 0.151 & $[0.121, 0.166]$ \\
+$0.12$ (oblique) & 5.0  & 0.509 & 0.512 & $[0.482, 0.528]$ & 0.211 & 0.211 & $[0.183, 0.224]$ \\
+$0.12$ (oblique) & 10.0 & 0.557 & 0.559 & $[0.548, 0.565]$ & 0.251 & 0.251 & $[0.236, 0.258]$ \\
+\midrule
+$0.17$ (steep) & 2.0  & 0.417 & 0.421 & $[0.376, 0.456]$ & 0.149 & 0.149 & $[0.117, 0.165]$ \\
+$0.17$ (steep) & 5.0  & 0.525 & 0.527 & $[0.496, 0.549]$ & 0.210 & 0.210 & $[0.176, 0.224]$ \\
+$0.17$ (steep) & 10.0 & 0.571 & 0.572 & $[0.557, 0.584]$ & 0.250 & 0.250 & $[0.230, 0.260]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Direct 2D and 3D FDTD for ridges, soft basins, conical peaks, and finite footprints}
+\label{sec:num-2d}
+
+We test all three parts of Theorem~\ref{thm:3d} directly across two- and three-dimensional time-domain PDE simulations and analytical heat kernels (Table~\ref{tab:topo} and Fig.~\ref{fig:psv-topo}(b)):
+\begin{enumerate}[label=(\alph*),nosep]
+\item \emph{2D soft compact basins---direct verification of Theorem~\ref{thm:3d}(a)--(b) equality ($c_0^2/c^2$ law):} Because a compactly supported semi-elliptical soft basin ($R_x=0.80, R_z=0.45$) coincides with the uniform half-space outside $B_R$, Rellich's theorem and unique continuation rule out embedded $L^2$ eigenvalues, so long-lived basin resonances belong to the continuous scattering spectrum and Theorem~\ref{thm:3d}(a) predicts exact equality between body-wave scattering and the heat-kernel LDOS. Running double-precision 2D staggered-grid scalar FDTD at $\Delta x=0.010$ ($760\times 440$ grid, $T=20.0$, width-$0.80$ cubic absorbing sponge on lateral and bottom boundaries, Gaussian source pulse $t_0=0.25$, $\sigma_t=0.025$, Gaussian heat time $t=0.008$, frequency integration $\omega\in[0.2, 28.0]$) with both closed-box far-field flux and $36$ incoming point sources at radius $R=1.60$ (midpoint angles over $(-90^\circ,+90^\circ)$, normalized by a flat half-space reference run to approximate plane-wave incidence by reciprocity and far-field asymptotics up to finite-radius $O(a/R)$ error) confirms equality cleanly: for $c/c_0=1/\sqrt{2}\approx 0.7071$ (2D theory $c_0^2/c^2=2.000$ vs.\ 1D $c_0/c=1.414$), FDTD yields heat-kernel LDOS $2.015$ ($0.77\%$ error), far-field flux $2.0005$ ($0.02\%$ error), and $36$-source incoming average $2.003$ ($0.59\%$ from LDOS); for $c/c_0=0.500$ (2D theory $4.000$ vs.\ 1D $2.000$), FDTD yields LDOS $4.071$ ($1.76\%$ error), far-field flux $4.0000$ ($0.001\%$ error), and $36$-source incoming average $4.051$ ($0.48\%$ from LDOS).
+\item \emph{2D topographic ridges---two-resolution grid refinement and Richardson extrapolation ($\pi/\theta$ law):} To quantify Cartesian staircase apex-cell discretization error on finite-height triangular ridges ($H_{\mathrm{ridge}}=0.60$, $\theta\in\{180^\circ, 120^\circ, 90^\circ, 60^\circ\}$), we run both coarse ($\Delta x=0.010$, $520\times 320$ grid) and fine ($\Delta x=0.005$, $1,040\times 640$ grid) 2D GPU FDTD simulations ($T=6.5$, width-$0.80$ cubic absorbing sponge, Gaussian pulse $t_0=0.25$, $\sigma_t=0.025$, heat time $t=0.004$, frequency cutoff $\omega\in[0.2, 45.0]$) measuring both heat-kernel LDOS and closed-box far-field radiated flux (Table~\ref{tab:topo}). Halving $\Delta x$ cuts the LDOS discrepancy from $\pi/\theta$ on every ridge ($120^\circ$: $1.645\to 1.571$; $90^\circ$: $2.243\to 2.100$; $60^\circ$: $3.241\to 3.159$), brings far-field flux into $0.57\%$--$0.86\%$ agreement with LDOS on the fine grid, and yields $O(\Delta x)$ Richardson extrapolations within $0.22\%$--$2.58\%$ of $\pi/\theta$ ($1.497$ vs.\ $1.500$; $1.957$ vs.\ $2.000$; $3.077$ vs.\ $3.000$). For the sharpest $60^\circ$ ridge, halving $\Delta x$ reduces the LDOS error from $8.0\%$ to $5.3\%$, so the first-order Richardson extrapolation there is an indicative refinement trend rather than a fully asymptotic regime. In exact polar coordinates, analytical Bessel-function heat-kernel evaluation recovers $\pi/\theta = 3, 2, 2/3$ for $\theta=\pi/3, \pi/2, 3\pi/2$ to within $5.9\times 10^{-9}$ at $r=10^{-6}$ (exact as $r\to 0^+$).
+\item \emph{3D conical peaks ($2\pi/\Theta_{\mathrm{peak}}$ and $c^{-3}$) and 3D finite-footprint FDTD (Theorem~\ref{thm:3d}(b)--(c)):} In three dimensions, analytical consistency checks verify an exact zero-truncation $8$-image octant-corner closed form together with the analytical leading-mode ($\nu_0=0$) spherical-cone algebra ($2\pi/\Theta_{\mathrm{peak}}\cdot\rho_0 c_0^3/(\rho c^3) = 20.0, 32.0, 42.667$ for $(\Theta_{\mathrm{peak}},\rho/\rho_0,c/c_0)=(\pi, 0.8, 0.5)$, $(\pi/2, 1.0, 0.5)$, and $(\pi/2, 0.75, 0.5)$, respectively, to $<10^{-10}$ relative error) and discrete 3D finite-footprint resolvent monotonicity ($12/12$ tests passed on a $7\times 7\times 7$ heterogeneous lattice). Moreover, for a unit-$L^2$ Gaussian surface footprint $\phi(r)=(\pi a^2)^{-1/2}e^{-r^2/(2a^2)}$ ($a=0.25$) on a uniform half-space ($\kappa_0=\rho_0=1$), Theorem~\ref{thm:3d}(c) admits the exact continuum closed form $Y_\phi^{\mathrm{exact}}(\eta)=\sqrt{\pi}\,a\eta\,e^{a^2\eta^2}\operatorname{erfc}(a\eta)$, equal to $0.4559$ at $\eta=1.5$ and $0.6739$ at $\eta=3.0$. Placing velocity/potential nodes directly on the free surface $z_k=k\Delta x$ with second-order Neumann half-cell volume weight $1/2$ on the surface plane $k=0$ and truncating $\phi$ to the bounded $64\times 64$ surface face ($x,y\in[-1.60,1.55]$, where $\phi/\phi(0)<5\times 10^{-9}$ at the boundary, giving a compactly supported surface footprint)---shared identically by both 3D conjugate-gradient elliptic solves ($u=0$ Dirichlet on the five non-free outer faces) and direct 3D time-domain staggered-grid GPU FDTD on the same bounded $64\times 64\times 48$ mesh ($\Delta x=0.05$, $T=7.0$, $12$-cell cubic absorbing sponge on the five non-free outer walls, Gaussian pulse $t_0=0.40$, $\sigma_t=0.06$, direct un-renormalized frequency integral over $|S(\omega)|>10^{-4}\max|S|$ covering $\omega\in[0.90, 71.5]$ with covered Lorentzian weights $0.796$ at $\eta=1.5$ and $0.878$ at $\eta=3.0$; because $\RePart Y_\phi(-i\omega)=2a\omega D(a\omega)=O(\omega^2)$ vanishes near $\omega=0$, the omitted $\omega=0$ bin contributes negligibly and renormalizing by covered weight would bias the estimate upward by $+14\%$--$+24\%$, while $\RePart Y_\phi(-i\omega)\to 1$ as $\omega\to\infty$ leaves a $2.9\%$--$4.0\%$ high-frequency tail truncation above $\omega=71.5$ that partially cancels spatial-grid and finite-domain error in the $-1.43\%$ and $-0.04\%$ uniform matches)---confirms both accuracy against the exact continuum formula and strict 3D monotonicity ($\text{soft} > \text{uniform} > \text{stiff}$) for a spherical pocket of radius $0.30$ centered at $(0,0,z=0.35)$ in a uniform background ($\kappa_0=\rho_0=1$) across $\eta\in\{1.5, 3.0\}$: at $\eta=1.5$, uniform half-space gives static $0.4521$ ($0.83\%$ from exact $0.4559$) vs.\ 3D FDTD $0.4494$ ($0.60\%$ vs.\ static, $1.43\%$ vs.\ exact), soft pocket ($\kappa=0.4,\rho=0.7$) gives static $0.5071$ vs.\ FDTD $0.5038$ ($0.66\%$), and stiff pocket ($\kappa=2.5,\rho=1.5$) gives static $0.3964$ vs.\ FDTD $0.3902$ ($1.58\%$); at $\eta=3.0$, uniform half-space gives static $0.6698$ ($0.60\%$ from exact $0.6739$) vs.\ FDTD $0.6736$ ($0.57\%$ vs.\ static, $0.04\%$ vs.\ exact), soft pocket gives $0.7508$ vs.\ $0.7544$ ($0.49\%$), and stiff pocket gives $0.5867$ vs.\ $0.5827$ ($0.68\%$).
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Direct 2D double-precision GPU FDTD verification of Theorem~\ref{thm:3d}(a)--(b) (direct linear model tests). Top: two-resolution grid refinement ($\Delta x=0.010\to 0.005$, $t=0.004$) and $O(\Delta x)$ Richardson extrapolation on finite-height topographic ridges (at $\theta=60^\circ$, the $8.0\%\to 5.3\%$ drop is an indicative refinement trend rather than a fully asymptotic regime). Bottom: long-time compact soft basins ($\Delta x=0.010$, $T=20.0$, $t=0.008$) confirming Theorem~\ref{thm:3d}(a) equality ($\text{36-source incoming at }R=1.60\approx\text{far-field flux}\approx\text{LDOS}=c_0^2/c^2$) and separating 2D $c_0^2/c^2$ from 1D $c_0/c$.}
+\label{tab:topo}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+2D ridge ($\Delta x\colon 0.01\to 0.005$) & 1D $Z_0/Z$ & 2D Thm.~\ref{thm:3d} & Coarse LDOS & Fine LDOS & Fine flux & Richardson LDOS \\
+\midrule
+Flat ($\theta=180^\circ$)  & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 \\
+Ridge ($\theta=120^\circ$) & 1.000 & 1.500 & 1.645 & 1.571 & 1.562 & 1.497 ($0.22\%$ err) \\
+Ridge ($\theta=90^\circ$)  & 1.000 & 2.000 & 2.243 & 2.100 & 2.118 & 1.957 ($2.15\%$ err) \\
+Ridge ($\theta=60^\circ$)  & 1.000 & 3.000 & 3.241 & 3.159 & 3.141 & 3.077 ($2.58\%$ err) \\
+\midrule
+Soft basin ($\Delta x=0.01$, $T=20$) & 1D $Z_0/Z$ & 2D Thm.~\ref{thm:3d} & --- & LDOS & 36-src inc. & Far-field flux \\
+\midrule
+Basin ($c/c_0 = 0.7071$) & 1.414 & 2.000 & --- & 2.015 ($0.77\%$ err) & 2.003 & 2.0005 \\
+Basin ($c/c_0 = 0.500$)  & 2.000 & 4.000 & --- & 4.071 ($1.76\%$ err) & 4.051 & 4.0000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_psv_and_topo_pde.pdf}
+\caption{Direct time-domain PDE verification of Theorems~\ref{thm:matrix} and~\ref{thm:3d}. (a) Coupled 2D P--SV staggered-grid FDTD averages ($\times$, relative Frobenius errors $0.24\%$--$0.92\%$ for plotted oblique slownesses $p\in\{0.12, 0.17\}$ and bandwidths $\eta\in\{2, 5, 10\}$) vs.\ exact $\Herm\mathbf{Y}(\eta,p)$ and Cherkaev--Gibiansky Loewner brackets. (b) Fine-grid 2D scalar GPU FDTD heat-kernel LDOS and far-field flux (ridges, $\Delta x=0.005$) / $36$-source incoming averages ($R=1.60$, compact basins, $\Delta x=0.010$) confirming exact Theorem~\ref{thm:3d} equality ($\pi/\theta$ and $c_0^2/c^2$ vs.\ 1D $c_0/c$ dashed red diamonds).}
+\label{fig:psv-topo}
+\end{figure}
+
+\section{Scope, Sharpness of Hypotheses, and Open Questions}
+\label{sec:scope}
+
+Each main theorem relies on sharp physical hypotheses that delimit its domain of validity:
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \emph{Linearity and radiation boundary:} Theorems~\ref{thm:scalar1d}--\ref{thm:3d} govern linear wave equations overlying a uniform half-space; nonlinear soil softening, wave breaking, and finite-depth reflecting bottoms without radiation damping fall outside their exact domain (as seen in the nonlinear solitary-wave laboratory scale reference in Section~\ref{sec:data}).
+\item \emph{Coastal depth integrability and positive wall limit:} For finite bandwidth $\eta>0$, $Y(\eta)<\infty$ holds for a bounded profile uniformly positive away from the coast whenever $1/Z\in L^1([0,\delta])$ (so $Z,1/Z\in L^1([0,T])$; e.g., a power-law beach $h\propto x^{1/2}$ has $Z\propto\tau^{1/3}$ and finite $Y(\eta)$); a linear sloping beach $h(x)\sim\alpha x\to 0$ violates $1/Z\in L^1([0,\delta])$ ($Z\propto\tau$), causing both $Y(\eta)$ and $\langle|A|^2\rangle_{\mathrm{L},\eta}$ to diverge logarithmically (Remark~\ref{rem:shoreline}), while a finite wide-band Green's limit $Z_0/Z_c$ requires positive coastal limits $h(0^+)>0, b(0^+)>0$.
+\item \emph{Relaxed elastic reference and friction duality:} In Theorem~\ref{thm:damping}, the universal upper bound $Y_{\mathrm{lossy}}(\eta)\le Y_{\mathrm{elastic},M_R}(\eta)$ uses the \emph{relaxed} elastic modulus $M_R\ge M_{\min}>0$ (Proposition~\ref{prop:unrelaxed} shows the unrelaxed modulus $M_U$ can be exceeded by dispersion) and parallel velocity drag, with uniform relaxation-measure tightness near the surface for the wide-band unrelaxed cap; shallow-water series bottom friction $r q$ satisfies the exact dissipation inequality $\langle|A_{\mathrm{friction}}|^2\rangle_{\mathrm{L},\eta} \le Z_0 Y_{\mathrm{friction}}(\eta)$ while reversing $Y_{\mathrm{friction}}(\eta)\ge Y_{\mathrm{lossless}}(\eta)$ (Remark~\ref{rem:friction-duality}).
+\item \emph{Subcriticality in every layer for coupled P--SV / 3D anisotropy:} Theorem~\ref{thm:matrix} requires $\rho(z)I_m - \boldsymbol{\Gamma}(\mathbf{p},z)\succeq\delta_0 I_m$ throughout the stack; Proposition~\ref{prop:fastlayer} exhibits fast-layer counterexamples with poles on $\RePart s>0$ showing that subcriticality cannot be dropped (for any positive surface-layer thickness in oblique SH, and in an explicit intermediate-layer supercritical P--SV stack).
+\item \emph{3D compact perturbations, guided modes, and vector elastodynamics:} Theorem~\ref{thm:3d} treats perturbations of a uniform half-space supported inside a bounded ball $B_R$, giving exact equality for scalar waves when Rellich's theorem and unique continuation exclude $L^2$ eigenfunctions (and an exact upper bound for incident body waves whenever trapped or guided modes exist, as in non-compactly supported slow layers); vector 3D elastodynamics with free-surface Rayleigh waves introduces mode-converted surface waves whose directional sum rule remains open.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Open Question 1 (Supercritical tunneling bounds for coupled P--SV layers).}
+When a surface or intermediate high-velocity layer is supercritical ($v_S > 1/p$ or $v_P > 1/p$) while the basement remains subcritical, Proposition~\ref{prop:fastlayer} shows that a supercritical \emph{surface} oblique-SH layer produces infinitely many positive real poles in $\mathbb{C}_+$ for any positive layer thickness $h_1>0$, and exhibits a three-layer coupled P--SV counterexample with an intermediate supercritical layer whose mobility $\mathbf{Y}(s,\mathbf{p})$ develops a right-half-plane pole in $\mathbb{C}_+$. Does a modified finite-bandwidth identity (incorporating the RHP pole contributions) or an unconditional upper bound on $\langle \mathbf{A}\Herm(\mathbf{Z}_{b,\mathrm{dn}}^{-1})\mathbf{A}^H\rangle_{\mathrm{L},\eta}$ still hold for arbitrary supercritical layers?
+
+\medskip
+\noindent\textbf{Open Question 2 (Exact directional sum rule for 3D vector elastodynamic topography).}
+For full 3D vector elastodynamics $\rho\mathbf{u}_{tt}=\nabla\cdot(\mathbf{C}:\nabla\mathbf{u})$ with traction-free topography $\boldsymbol{\sigma}\mathbf{n}=\mathbf{0}$, does the trace of the elastic heat semigroup $\Tr\mathbf{K}_t(\mathbf{x},\mathbf{x})$ determine an exact closed-form wide-band ridge or corner amplification factor analogous to $\pi/\theta$ and $2\pi/\Theta_{\mathrm{peak}}$ in Theorem~\ref{thm:3d}(b) once Rayleigh-wave diffraction is separated from incident body waves?
+
+\medskip
+\noindent\textbf{Open Question 3 (Universal upper bound for shallow-water series bottom friction).}
+In Remark~\ref{rem:friction-duality}, linear shallow-water bottom friction $r q$ satisfies $\langle|A_{\mathrm{friction}}|^2\rangle_{\mathrm{L},\eta} \le Z_0 Y_{\mathrm{friction}}(\eta)$ while $Y_{\mathrm{friction}}(\eta)\ge Y_{\mathrm{lossless}}(\eta)$, yet every numerical shelf tested in Section~\ref{sec:data} also satisfies $\langle|A_{\mathrm{friction}}|^2\rangle_{\mathrm{L},\eta} \le Z_0 Y_{\mathrm{lossless}}(\eta)$. Does $\langle|A_{\mathrm{friction}}|^2\rangle_{\mathrm{L},\eta} \le Z_0 Y_{\mathrm{lossless}}(\eta)$ hold unconditionally for every bathymetry $h(x)$ and every $r(x)\ge 0$, or can bottom friction suppress a destructive resonance enough to raise the Lorentzian mean?
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{Green1838}
+G.~Green,
+``On the motion of waves in a variable canal of small depth and width,''
+\textit{Trans.\ Cambridge Philos.\ Soc.} \textbf{6}, 457--462 (1838); reprinted in \textit{Mathematical Papers of the Late George Green} (Cambridge Univ.\ Press, 2014), pp.~223--230, \doi{10.1017/CBO9781107325074.007}.
+\bibitem{JoynerWarrickFumal1981}
+W.~B.~Joyner, R.~E.~Warrick, and T.~E.~Fumal,
+``The effect of Quaternary alluvium on strong ground motion in the Coyote Lake, California, earthquake of 1979,''
+\textit{Bull.\ Seismol.\ Soc.\ Am.} \textbf{71}(4), 1333--1349 (1981), \doi{10.1785/BSSA0710041333}.
+\bibitem{BooreJoyner1997}
+D.~M.~Boore and W.~B.~Joyner,
+``Site amplifications for generic rock sites,''
+\textit{Bull.\ Seismol.\ Soc.\ Am.} \textbf{87}(2), 327--341 (1997), \doi{10.1785/BSSA0870020327}.
+\bibitem{Boore2013}
+D.~M.~Boore,
+``The uses and limitations of the square-root-impedance method for computing site amplification,''
+\textit{Bull.\ Seismol.\ Soc.\ Am.} \textbf{103}(4), 2356--2368 (2013), \doi{10.1785/0120120283}.
+\bibitem{Day1996}
+S.~M.~Day,
+``RMS response of a one-dimensional half-space to SH,''
+\textit{Bull.\ Seismol.\ Soc.\ Am.} \textbf{86}(2), 363--370 (1996), \doi{10.1785/bssa0860020363}.
+\bibitem{Goto2026}
+H.~Goto,
+``Conservation of Normalized Energy Density in multi-layered media: a proof for the general multi-layer 2D SH problem,''
+preprint arXiv:2609.05924v1 (2026).
+\bibitem{BooreAbrahamson2023}
+D.~M.~Boore and N.~A.~Abrahamson,
+``On the ratio of full-resonance to square-root-impedance amplifications for shear-wave velocity profiles that are a continuous function of depth,''
+\textit{Bull.\ Seismol.\ Soc.\ Am.} \textbf{113}(3), 1192--1207 (2023), \doi{10.1785/0120220197}.
+\bibitem{GotoSawadaHirai2011}
+H.~Goto, S.~Sawada, and T.~Hirai,
+``Conserved quantity of elastic waves in multi-layered media: 2D SH case---Normalized Energy Density,''
+\textit{Wave Motion} \textbf{48}(7), 603--613 (2011), \doi{10.1016/j.wavemoti.2011.04.011}.
+\bibitem{Goto2013GJI}
+H.~Goto, Y.~Kawamura, S.~Sawada, and T.~Akazawa,
+``Direct estimation of near-surface damping based on normalized energy density,''
+\textit{Geophys.\ J.\ Int.} \textbf{194}(1), 488--498 (2013), \doi{10.1093/gji/ggt104}.
+\bibitem{BarnettLoudon1996}
+S.~M.~Barnett and R.~Loudon,
+``Sum rule for modified spontaneous emission rates,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{77}(12), 2444--2446 (1996), \doi{10.1103/PhysRevLett.77.2444}.
+\bibitem{LobkisWeaver2001}
+O.~I.~Lobkis and R.~L.~Weaver,
+``On the emergence of the Green's function in the correlations of a diffuse field,''
+\textit{J.\ Acoust.\ Soc.\ Am.} \textbf{110}(6), 3011--3017 (2001), \doi{10.1121/1.1417528}.
+\bibitem{SanchezSesma2011}
+F.~J.~S\'anchez-Sesma, M.~Rodr\'iguez, U.~Iturrar\'an-Viveros, F.~Luz\'on, M.~Campillo, L.~Margerin, A.~Garc\'ia-Jerez, M.~Suarez, M.~A.~Santoyo, and A.~Rodr\'iguez-Castellanos,
+``A theory for microtremor H/V spectral ratio: application for a layered medium,''
+\textit{Geophys.\ J.\ Int.} \textbf{186}(1), 221--225 (2011), \doi{10.1111/j.1365-246X.2011.05064.x}.
+\bibitem{Kawase2011}
+H.~Kawase, F.~J.~S\'anchez-Sesma, and S.~Matsushima,
+``The optimal use of horizontal-to-vertical spectral ratios of earthquake motions for velocity inversions based on diffuse-field theory for plane waves,''
+\textit{Bull.\ Seismol.\ Soc.\ Am.} \textbf{101}(5), 2001--2014 (2011), \doi{10.1785/0120100263}.
+\bibitem{SanchezSesma1985}
+F.~J.~S\'anchez-Sesma,
+``Diffraction of elastic SH waves by wedges,''
+\textit{Bull.\ Seismol.\ Soc.\ Am.} \textbf{75}(5), 1435--1446 (1985).
+\bibitem{Donoghue1974}
+W.~F.~Donoghue, Jr.,
+\textit{Monotone Matrix Functions and Analytic Continuation} (Springer, Berlin, 1974), \doi{10.1007/978-3-642-65755-9}.
+\bibitem{BinghamGoldieTeugels1987}
+N.~H.~Bingham, C.~M.~Goldie, and J.~L.~Teugels,
+\textit{Regular Variation} (Cambridge Univ.\ Press, Cambridge, 1987), \doi{10.1017/CBO9780511721434}.
+\bibitem{Stroh1962}
+A.~N.~Stroh,
+``Steady state problems in anisotropic elasticity,''
+\textit{J.\ Math.\ and Phys.\ (MIT)} \textbf{41}, 77--103 (1962), \doi{10.1002/sapm196241177}.
+\bibitem{AkiRichards2002}
+K.~Aki and P.~G.~Richards,
+\textit{Quantitative Seismology}, 2nd ed. (University Science Books, Sausalito, CA, 2002).
+\bibitem{CherkaevGibiansky1994}
+A.~V.~Cherkaev and L.~V.~Gibiansky,
+``Variational principles for complex conductivity, viscoelasticity, and similar problems in media with complex moduli,''
+\textit{J.\ Math.\ Phys.} \textbf{35}(1), 127--145 (1994), \doi{10.1063/1.530782}.
+\bibitem{MiltonSeppecherBouchitte2009}
+G.~W.~Milton, P.~Seppecher, and G.~Bouchitt\'e,
+``Minimization variational principles for acoustics, elastodynamics and electromagnetism in lossy inhomogeneous bodies at fixed frequency,''
+\textit{Proc.\ R.\ Soc.\ A} \textbf{465}(2102), 367--396 (2009), \doi{10.1098/rspa.2008.0195}.
+\bibitem{MiltonWillis2010}
+G.~W.~Milton and J.~R.~Willis,
+``Minimum variational principles for time-harmonic waves in a dissipative medium and associated variational principles of Hashin--Shtrikman type,''
+\textit{Proc.\ R.\ Soc.\ A} \textbf{466}(2122), 3013--3032 (2010), \doi{10.1098/rspa.2010.0006}.
+\bibitem{Davies1989}
+E.~B.~Davies,
+\textit{Heat Kernels and Spectral Theory} (Cambridge Univ.\ Press, Cambridge, 1989), \doi{10.1017/CBO9780511566158}.
+\bibitem{Mosco1994}
+U.~Mosco,
+``Composite media and asymptotic Dirichlet forms,''
+\textit{J.\ Funct.\ Anal.} \textbf{123}(2), 368--421 (1994), \doi{10.1006/jfan.1994.1093}.
+\bibitem{KuwaeShioya2003}
+K.~Kuwae and T.~Shioya,
+``Convergence of spectral structures: a functional analytic theory and its applications to spectral geometry,''
+\textit{Commun.\ Anal.\ Geom.} \textbf{11}(4), 599--673 (2003), \doi{10.4310/CAG.2003.v11.n4.a1}.
+\bibitem{Wilcox1975}
+C.~H.~Wilcox,
+\textit{Scattering Theory for the d'Alembert Equation in Exterior Domains}, Lecture Notes in Mathematics (Springer, Berlin, 1975), \doi{10.1007/BFb0070581}.
+\bibitem{Yafaev2010}
+D.~R.~Yafaev,
+\textit{Mathematical Scattering Theory: Analytic Theory}, Mathematical Surveys and Monographs \textbf{158} (American Mathematical Society, Providence, RI, 2010), \doi{10.1090/surv/158}.
+\bibitem{ColtonKress2019}
+D.~Colton and R.~Kress,
+\textit{Inverse Acoustic and Electromagnetic Scattering Theory}, 4th ed., Applied Mathematical Sciences (Springer, Cham, 2019), \doi{10.1007/978-3-030-30351-8}.
+\bibitem{Comina2024Piedmont}
+C.~Comina, G.~M.~Adinolfi, C.~Bertok, A.~Bertea, V.~Giraud, and P.~Pieruccini,
+``Regional-scale shear-wave velocity profiles for ground response analyses and uncertainty evaluations---the Piedmont region (northwest Italy) database,''
+\textit{Earth Syst.\ Sci.\ Data} \textbf{17}, 2175--2191 (2025), \doi{10.5194/essd-17-2175-2025}; Zenodo dataset (2024), \doi{10.5281/zenodo.13685087}.
+\bibitem{Brocher2005}
+T.~M.~Brocher,
+``Empirical relations between elastic wavespeeds and density in the Earth's crust,''
+\textit{Bull.\ Seismol.\ Soc.\ Am.} \textbf{95}(6), 2081--2092 (2005), \doi{10.1785/0120050077}.
+\bibitem{Zhu2026OpenAmp}
+C.~Zhu, D.-Y.~Kwak, M.~Pilz, A.~Haendel, J.~Xie, H.~Kawase, and F.~Cotton,
+``OpenAmp: An open-source site amplification database to unlock the potential of machine learning,''
+\textit{Earthq.\ Spectra} (2026), \doi{10.1002/esp4.70054}; dataset at Northumbria University Research Data Repository, \doi{10.25398/rd.northumbria.29649008.v1}.
+\bibitem{Zhu2021}
+C.~Zhu, G.~Weatherill, F.~Cotton, M.~Pilz, D.-Y.~Kwak, and H.~Kawase,
+``An open-source site database of strong-motion stations in Japan: K-NET and KiK-net (v1.0.0),''
+\textit{Earthq.\ Spectra} \textbf{37}(3), 2126--2149 (2021), \doi{10.1177/8755293020988028}.
+\bibitem{PilzCotton2019}
+M.~Pilz and F.~Cotton,
+``Does the one-dimensional assumption hold for site response analysis? A study of seismic site responses and implication for ground motion assessment using KiK-net strong-motion data,''
+\textit{Earthq.\ Spectra} \textbf{35}(2), 883--905 (2019), \doi{10.1193/050718EQS113M}.
+\bibitem{PilzCottonZhu2022}
+M.~Pilz, F.~Cotton, and C.~Zhu,
+``How much are sites affected by 2-D and 3-D site effects? A study based on single-station earthquake records and implications for ground motion modelling,''
+\textit{Geophys.\ J.\ Int.} \textbf{228}(3), 1992--2004 (2022), \doi{10.1093/gji/ggab454}.
+\bibitem{Nakano2015}
+K.~Nakano, S.~Matsushima, and H.~Kawase,
+``Statistical properties of strong ground motions from the generalized spectral inversion of data observed by K-NET, KiK-net, and the JMA Shindokei network in Japan,''
+\textit{Bull.\ Seismol.\ Soc.\ Am.} \textbf{105}(5), 2662--2680 (2015), \doi{10.1785/0120140349}.
+\bibitem{Synolakis2008}
+C.~E.~Synolakis, E.~N.~Bernard, V.~V.~Titov, U.~K\^ano\u{g}lu, and F.~I.~Gonz\'alez,
+``Validation and verification of tsunami numerical models,''
+\textit{Pure Appl.\ Geophys.} \textbf{165}, 2197--2228 (2008); reprinted in \textit{Tsunami Science Four Years after the 2004 Indian Ocean Tsunami} (Birkh\"auser, Basel, 2008), pp.~2197--2228, \doi{10.1007/978-3-0346-0057-6_11}.
+
+\end{thebibliography}
+
+\end{document}
