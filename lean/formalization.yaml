@@ -1,0 +1,204 @@
+version: v0.4
+project:
+  name: >-
+    Frequency-Averaged Wave Amplification Laws: Wide-Band Interior/NED Conservation and Coupled Elastic Stroh Matrix Laws (4 compared theorems)
+  description: >-
+    Four compared theorems in RegistryChallenge.lean formalizing Theorem 2(b) (interior/interface
+    Cesaro laws and its multi-layer Normalized Energy Density conservation corollary resolving
+    Goto's Problem 7.6) and Theorem 4(a)-(b) (coupled multi-mode elastic Stroh finite-bandwidth
+    matrix amplification law and wide-band layer-independence), taking no unproved external result
+    and no step of this paper's own proof as a hypothesis, and using only Lean's three standard
+    axioms with zero custom axioms. In one-dimensional lossless media (ImpedanceProfile1D:
+    measurable on R, with positive uniform bounds almost everywhere on [0, infinity), matching a
+    uniform basement Z_b for tau >= T > 0 in one-way travel time tau), free-surface scattering
+    fields (v_2, f_2) use bare-rock outcrop normalization (f_2(0) = 0, 2 v_up = 1; the paper
+    derives |v_down| = 1/2 from total reflection, and no Lean statement states it) and frequency
+    averages use angular frequency omega (cesaroAvg Omega F = (1/Omega) int_0^Omega F(omega) d omega):
+    thm_2b_wideband_interface (eq. (2.12)) proves the interior, interface, and basement Cesaro
+    limits at any tau_0 in (0, T] with positive left/right Lebesgue limits Z_-, Z_+ > 0, and its
+    corollary thm_2b_wideband_ned_goto (eq. (2.13)) proves multi-layer NED conservation at every
+    strictly interior depth of any discrete LayeredStack n (n > 0, positive travel times and
+    positive layer and basement impedances) across all rational commensurability dimensions. For
+    measurable, uniformly bounded, uniformly elliptic, uniformly subcritical coupled elastic Stroh
+    strata (StrohProfile m, m > 0, matching a uniform basement for z >= H > 0), thm_4a_matrix_law
+    (eq. (2.24)) proves uniform SPD Q(z), unique downgoing (f = Z_dn v) and upgoing (f = -Z_up v)
+    basement impedances with Sym Z > 0 and invertible determinants, holomorphicity and Herm Y > 0
+    on the right half-plane, transpose reciprocity for Re s >= 0 between P and the profile with R
+    replaced by -R (how Lean writes -p), boundary identity, and the finite-bandwidth matrix Poisson
+    amplification law for all eta > 0; thm_4b_matrix_wideband (eq. (2.25)) proves wide-band matrix
+    layer-independence under right-continuity of (rho, T, R, Gamma) at 0+ for outcrop-normalized
+    A = T_v T_bare^-1. The WaveAmp library additionally contains formulations of Theorem 1(a)-(d),
+    Theorem 2(a) and 2(c), Theorem 3, Theorem 4(c), Remark 2, Proposition 1 (inequalities only,
+    given seven elementary numerical premises), Proposition 2 (fixed-parameter oblique-SH h_1 = 2
+    and 3-layer P-SV denominator zeros and negative signs), and conditional parts of Theorem 5
+    (4 declarations taking assumed 3D structures and 6 not, assuming 6 paper-specific steps of
+    Theorem 5), all omitted from Comparator comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, math.AP]
+  msc2020: [74J20, 86A15, 76B15, 35P25]
+sources:
+- title: "Frequency-Averaged Wave Amplification Obeys Exact Resonance-Free Laws from Earthquakes to Tsunamis"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25628106
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25628106
+  relationship: formalizes
+  note: >-
+    Preprint, December 25, 2026 (version 1: doi:10.5281/zenodo.25628107). Lean proves the
+    formulations of Theorems 1-4 and Remark 2 (plus the inequality part of Proposition 1 and the
+    fixed-parameter denominator-zero/sign parts of Proposition 2) in WaveAmp without external
+    hypothesis structures or assumed paper-proof steps, and conditional parts of Theorem 5 in
+    WaveAmp given assumed 3D PDE/spectral structures (4 of 10 declarations) and six paper-specific
+    steps of Theorem 5. Four core theorems (Theorem 2(b) including Goto Problem 7.6, and Theorem
+    4(a)-(b)) are compared in RegistryChallenge.lean / comparator.json.
+- title: "Conservation of Normalized Energy Density in multi-layered media: a proof for the general multi-layer 2D SH problem"
+  authors: [Hiroyuki Goto]
+  id: "arXiv:2609.05924v1"
+  type: paper
+  relationship: background
+  note: >-
+    Background source of Problem 7.6 (multi-layer SH NED conservation for intermediate rational
+    commensurability dimensions 1 < d < n), resolved unconditionally by thm_2b_wideband_ned_goto
+    using a self-contained Herglotz-Tauberian proof.
+- title: "Steady state problems in anisotropic elasticity"
+  authors: [A. N. Stroh]
+  id: 10.1002/sapm196241177
+  type: paper
+  relationship: background
+  note: >-
+    Background reference for the 2m x 2m Stroh elastodynamic formalism modeled by StrohProfile m
+    in Theorem 4.
+related_formalizations: []
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Frequency-Averaged Wave Amplification Laws: Wide-Band Interior/NED Conservation and Coupled Elastic Stroh Matrix Laws (4 compared theorems)
+  abstract: >-
+    Machine-checked Lean 4 proofs of four core theorems of the paper compared in
+    RegistryChallenge.lean / comparator.json: the 1D wide-band interior, interface, and basement
+    Cesaro laws (eq. (2.12)) and their multi-layer Normalized Energy Density conservation corollary
+    resolving Goto's Problem 7.6 across all commensurability classes (eq. (2.13)) (Theorem 2(b));
+    and the coupled multi-mode elastic Stroh finite-bandwidth matrix amplification law (eq. (2.24))
+    and wide-band layer-independence law (eq. (2.25)) (Theorem 4(a)-(b)). All four compared
+    theorems take no unproved external result and no step of this paper's own proof as a hypothesis
+    and use only Lean's three standard axioms with zero custom axioms. Formulations of Theorem
+    1(a)-(d), Theorem 2(a) and 2(c), Theorem 3, Theorem 4(c), Remark 2, Proposition 1 (inequalities
+    given seven numerical premises), Proposition 2 (fixed-parameter denominator zeros and negative
+    signs), and conditional parts of Theorem 5 (4 of 10 declarations taking assumed 3D structures;
+    6 paper-specific steps assumed) are additionally in the WaveAmp library and omitted from the
+    Comparator comparison.
+status:
+  scope: >-
+    Four core theorems (Theorem 2(b) interface laws and Goto Problem 7.6 corollary, and
+    Theorem 4(a)-(b)) are compared in RegistryChallenge.lean / comparator.json with zero unproved
+    external results assumed, zero paper-proof steps assumed, and zero custom axioms. The full
+    WaveAmp library additionally contains formulations in Statements.lean (20 declarations total,
+    zero external hypothesis structures and zero paper-proof steps assumed) of Theorem 1(a)-(d)
+    (including real-axis reality; (d) for Z monotone at every point of [0, infinity) with a
+    positive pointwise right limit at 0+ in the nondecreasing branch only), Theorem 2(a)
+    (positive exponential-average or right-Lebesgue limit Z_0 > 0), Theorem 2(c) (averaged Green's
+    shoaling law, eq. (2.14), for positive coastal right Lebesgue limits h_c, b_c > 0), Theorem 3
+    (causal viscoelastic and parallel-drag ceilings, eq. (2.18), written with Re Y(eta), with the
+    unrelaxed wide-band cap requiring V.eta_KV z = 0 on all of R, positive right Lebesgue limits,
+    and uniform tightness, and ViscoelasticProfile.hnu_meas requiring measurability on R), Theorem
+    4(c) (Cherkaev-Gibiansky variational principles and Loewner brackets, eqs. (2.26)-(2.29), for
+    eta > 0 and downgoing Z_dn, over IsTrialField pairs tending to zero at infinity and matrix
+    trials V(0) = F(0) = I_m, written with Sym(Re Y(eta))), Remark 2 (shallow-water bottom friction
+    duality against the identical lossless channel, written with Re Y(eta)), Proposition 1
+    (inequalities only, given seven elementary numerical positivity and ordering premises), and
+    Proposition 2 (denominator zeros and negative signs for the single fixed oblique-SH tuple with
+    h_1 = 2 and the 3-layer P-SV stack, where the SH denominator, P-SV basement impedance, and P-SV
+    propagator are explicit formulas not proved in Lean to come from the wave system, without
+    arbitrary h_1 > 0, pole non-cancellation, decimal evaluations, or loss of Q-positivity); plus
+    10 declarations for conditional parts of Theorem 5 in Statements3D.lean (4 taking assumed 3D
+    spectral, blow-up, or abstract Hilbert-space trace structures and 6 taking none of those
+    structures, so 26 of 30 declarations take none of them; six paper-specific steps of Theorem 5
+    are assumed: HeatKernelSpectralData.hspectral, hstep in
+    thm_5a_piecewise_constant_face_propagation, S.mu_other (Ici 0) = 0 in thm_5a_3d_heat_kernel and
+    thm_5b_3d_topography, ConeBlowupData.hblowup, FootprintResolventSpace.htrace_mult, and hdecomp
+    in thm_5c_3d_footprint_body_lower), all omitted from Comparator comparison. Not formalized:
+    Remark 1, Remark 3, Theorem 1(d) endpoint limits, Theorem 4(c) basement-truncated Loewner
+    bounds, Theorem 5(a) full diffuse-field LDOS equality and Rellich/unique-continuation deduction
+    of mu_other = 0, Theorem 5(c) reduction to Re Y_phi(-i omega + 0^+) d omega under purely a.c.
+    spectrum, PDE-to-ODE derivations, and Sections 3-4 (measured data and time-domain simulations).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    One-dimensional lossless media (ImpedanceProfile1D: measurable on R, with positive uniform
+    bounds almost everywhere on [0, infinity), matching Z_b for tau >= T > 0) are parameterized
+    directly in one-way travel-time coordinates tau >= 0, and coupled elastic media (StrohProfile m,
+    m > 0) are parameterized directly by their Stroh acoustic blocks (T, R, Gamma, rho) matching a
+    uniform basement for z >= H > 0, without formalizing PDE-to-ODE reductions from continuum wave
+    equations. Matrix mobility (StrohProfile.mobility), A, v_2, and f_2 are defined in
+    WaveAmp/Defs.lean / RegistryChallenge.lean, while scalar mobility (scalar1DMobility) is defined
+    in WaveAmp/DefsInternal.lean, all via closed formulas from the Peano-Baker series peanoBaker
+    (proved in WaveAmp/Core/CaratheodoryODE.lean to solve the Caratheodory ODE system for
+    measurable, entrywise pointwise bounded coefficient matrices on [0, T]). Normalizations: 1D
+    scattering fields (v_2, f_2) use bare-rock outcrop normalization (f_2(0) = 0, 2 v_up = 1; the
+    paper derives |v_down| = 1/2 from total reflection, and no Lean statement says it); cesaroAvg
+    uses angular frequency omega; Stroh basement impedances use f = Z_dn v (downgoing) and
+    f = -Z_up v (upgoing) and outcrop-normalized A = T_v T_bare^-1. In thm_2b_wideband_ned_goto,
+    the limit is stated directly as Z_b / 2 rather than Z_b (|v_up|^2 + |v_down|^2) (Lean fixes
+    2 v_up = 1 and does not state |v_down| = 1/2). All conditions of StrohProfile m (symmetry,
+    T >= c_min I, Gamma >= 0, bounds, and subcriticality) are stated pointwise for all z : R
+    (including z < 0) rather than a.e. on [0, infinity); to pass from the paper's a.e. conditions
+    on [0, infinity) to these, change the profile on a null set and extend it to z < 0 (neither
+    the paper nor Lean states this step). In thm_4a_matrix_law, transpose reciprocity between P and
+    P.negSlowness (R |-> -R, how Lean writes -p) is stated for 0 <= s.re. In thm_4b_matrix_wideband,
+    Z_dn, Z_up, and Z_surf are passed as hypotheses: unique existence of Z_dn and Z_up follows from
+    thm_4a_matrix_law for P, and that of Z_surf follows from the same theorem applied to the
+    constant profile with the values of P at z = 0. Theorem 1, Theorem 2(a) and 2(c), Theorem 3,
+    Theorem 4(c), Propositions 1-2, Remark 2, and conditional parts of Theorem 5 remain in WaveAmp
+    and are omitted from RegistryChallenge.lean / comparator.json.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: WaveAmp.Paper
+  statements:
+  - source: "Theorem 2(b) (Interior, interface, and basement Cesaro laws, eq. (2.12)): for every 1D impedance profile P : ImpedanceProfile1D (measurable on R, with positive uniform bounds a.e. on [0, infinity), matching a uniform basement Z_b for tau >= T > 0 in one-way travel time tau) and tau_0 in (0, T] with positive left/right Lebesgue limits Z_-, Z_+ > 0, the free-surface scattering fields (v_2, f_2) normalized to unit bare-rock outcrop motion (f_2(0) = 0, 2 v_up = 1) satisfy cesaroAvg Omega (|v_2(tau_0)|^2) -> Z_b / (Z_- + Z_+) and cesaroAvg Omega (|f_2(tau_0)|^2) -> Z_b Z_- Z_+ / (Z_- + Z_+)."
+    lean: WaveAmp.Paper.thm_2b_wideband_interface
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2(b) (Unconditional multi-layer NED conservation - Goto Problem 7.6, eq. (2.13), corollary of thm_2b_wideband_interface): for every discrete n-layer stack S : LayeredStack n (n > 0) with arbitrary positive travel times and positive layer and basement impedances Z_k, Z_b > 0, Z_k cesaroAvg Omega (|v_k^+|^2 + |v_k^-|^2) -> Z_b / 2 (with outcrop normalization 2 v_up = 1 and v_k^+- = (1/2)(v_2 -+ f_2/Z_k); the paper derives |v_down| = 1/2 from total reflection, and no Lean statement says it) at every strictly interior depth tau_0 in (cumDepth k, cumDepth (k + 1)) of every layer k."
+    lean: WaveAmp.Paper.thm_2b_wideband_ned_goto
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4(a) (Coupled P-SV and 3D anisotropic matrix amplification law, eq. (2.24)): for every measurable, uniformly bounded, uniformly elliptic (T >= c_min I, rho >= c_min > 0), uniformly subcritical (rho I - Gamma >= delta_0 I, delta_0 > 0 on R) StrohProfile m (m > 0, matching a uniform basement for z >= H > 0), uniform SPD Q(z), unique downgoing (f = Z_dn v) and upgoing (f = -Z_up v) basement impedances Z_dn, Z_up with Sym Z > 0 and invertible det, holomorphicity and Herm Y > 0 on RHP, transpose reciprocity for Re s >= 0 between P and P.negSlowness (R |-> -R, how Lean writes -p), boundary identity, and matrix Poisson law (2.24) for all eta > 0."
+    lean: WaveAmp.Paper.thm_4a_matrix_law
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4(b) (Wide-band matrix layer-independence, eq. (2.25)): for every StrohProfile m (m > 0, uniformly subcritical, matching a uniform basement for z >= H > 0) with right-continuous (rho, T, R, Gamma) at 0+, basement impedances Z_dn (f = Z_dn v) and Z_up (f = -Z_up v), and downgoing surface half-space impedance Z_surf at z = 0, the two-sided Cesaro average of A(omega, p) Herm(Z_{b,dn}^-1) A(omega, p)^H (with outcrop-normalized A = T_v T_bare^-1) converges to Herm(Z_surf^-1)."
+    lean: WaveAmp.Paper.thm_4b_matrix_wideband
+    module: RegistryChallenge
+    status: proved
