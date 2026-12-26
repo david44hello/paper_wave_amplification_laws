@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-26 08:55:31 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `fc3bf1390bb8b841361f87cbd8e2a5f605bf56158e3c52ebecf37009b4f073cf`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-26 08:55:25 UTC** (signed by DigiCert, serial `0x4AA4644151D044F45F09EDAA507D4634`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-26 08:55 UTC** (3 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981670 at 2026-12-26 09:32:15 UTC** (block hash `000000000000000000018d97f601b6450372ddfa878e89eb060c5b015b5a7701`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `fc3bf1390bb8b841361f87cbd8e2a5f605bf56158e3c52ebecf37009b4f073cf`) at **`2026-12-26 08:55:25 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `wave_amplification_laws_v2.pdf.tsr` certifies `wave_amplification_laws_v2.pdf` (SHA-256 `dad46e62f8e3bc3d2914e65dcd77945c450d3a437674e7767f123cafb8b582cf`) at **`2026-12-26 08:55:25 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `fc3bf1390bb8b841361f87cbd8e2a5f605bf56158e3c52ebecf37009b4f073cf`) — **Pending Bitcoin confirmation — submitted 2026-12-26 08:55 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `wave_amplification_laws_v2.pdf.ots` certifies `wave_amplification_laws_v2.pdf` (SHA-256 `dad46e62f8e3bc3d2914e65dcd77945c450d3a437674e7767f123cafb8b582cf`) — **Pending Bitcoin confirmation — submitted 2026-12-26 08:55 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `fc3bf1390bb8b841361f87cbd8e2a5f605bf56158e3c52ebecf37009b4f073cf`) — **Confirmed in Bitcoin block #981670 at `2026-12-26 09:32:15 UTC`** (block `000000000000000000018d97f601b6450372ddfa878e89eb060c5b015b5a7701`).
+- **OpenTimestamps (`.ots`):** `wave_amplification_laws_v2.pdf.ots` certifies `wave_amplification_laws_v2.pdf` (SHA-256 `dad46e62f8e3bc3d2914e65dcd77945c450d3a437674e7767f123cafb8b582cf`) — **Confirmed in Bitcoin block #981670 at `2026-12-26 09:32:15 UTC`** (block `000000000000000000018d97f601b6450372ddfa878e89eb060c5b015b5a7701`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25643520
