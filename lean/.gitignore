@@ -1,0 +1,4 @@
+.lake/
+*.log
+*.ndjson
+scripts/audit_output.log

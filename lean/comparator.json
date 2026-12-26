@@ -1,0 +1,16 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "WaveAmp.Paper.thm_2b_wideband_interface",
+    "WaveAmp.Paper.thm_2b_wideband_ned_goto",
+    "WaveAmp.Paper.thm_4a_matrix_law",
+    "WaveAmp.Paper.thm_4b_matrix_wideband"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
