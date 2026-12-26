@@ -16,5 +16,7 @@ public import WaveAmp.Proofs.MatrixStrohCore
 public import WaveAmp.Proofs.MatrixStrohBounds
 public import WaveAmp.Proofs.HeatKernel3D
 public import WaveAmp.Proofs.Footprint3D
+public import WaveAmp.Proofs.Trace3D
+public import WaveAmp.Proofs.Theorem5OwnSteps
 public import WaveAmp.Paper.Statements
 public import WaveAmp.Paper.Statements3D

@@ -45,21 +45,29 @@ public import WaveAmp
 #print axioms WaveAmp.Paper.prop_2_fastlayer_sharpness
 #check @WaveAmp.Paper.thm_5a_3d_heat_kernel
 #print axioms WaveAmp.Paper.thm_5a_3d_heat_kernel
+#check @WaveAmp.Paper.thm_5a_3d_heat_kernel_eq_piecewise_constant
+#print axioms WaveAmp.Paper.thm_5a_3d_heat_kernel_eq_piecewise_constant
+#check @WaveAmp.Paper.thm_5a_3d_heat_kernel_eq_smooth
+#print axioms WaveAmp.Paper.thm_5a_3d_heat_kernel_eq_smooth
 #check @WaveAmp.Paper.thm_5a_piecewise_constant_face_propagation
 #print axioms WaveAmp.Paper.thm_5a_piecewise_constant_face_propagation
 #check @WaveAmp.Paper.thm_5a_witness_flat_halfSpace
 #print axioms WaveAmp.Paper.thm_5a_witness_flat_halfSpace
 #check @WaveAmp.Paper.thm_5b_3d_topography
 #print axioms WaveAmp.Paper.thm_5b_3d_topography
+#check @WaveAmp.Paper.thm_5b_3d_topography_eq_piecewise_constant
+#print axioms WaveAmp.Paper.thm_5b_3d_topography_eq_piecewise_constant
+#check @WaveAmp.Paper.thm_5b_3d_topography_eq_smooth
+#print axioms WaveAmp.Paper.thm_5b_3d_topography_eq_smooth
+#check @WaveAmp.Paper.thm_5b_cone_fundamental_solution
+#print axioms WaveAmp.Paper.thm_5b_cone_fundamental_solution
 #check @WaveAmp.Paper.thm_5b_3d_topography_specializations
 #print axioms WaveAmp.Paper.thm_5b_3d_topography_specializations
 #check @WaveAmp.Paper.thm_5c_3d_footprint
 #print axioms WaveAmp.Paper.thm_5c_3d_footprint
-#check @WaveAmp.Paper.thm_5c_3d_footprint_halfline_measure
-#print axioms WaveAmp.Paper.thm_5c_3d_footprint_halfline_measure
 #check @WaveAmp.Paper.thm_5c_3d_footprint_body_lower
 #print axioms WaveAmp.Paper.thm_5c_3d_footprint_body_lower
 #check @WaveAmp.Paper.thm_5c_3d_footprint_monotone
 #print axioms WaveAmp.Paper.thm_5c_3d_footprint_monotone
-#check @WaveAmp.Paper.thm_5c_witness_footprint_space
-#print axioms WaveAmp.Paper.thm_5c_witness_footprint_space
+#check @WaveAmp.Paper.thm_5c_witness_grisvard_footprint
+#print axioms WaveAmp.Paper.thm_5c_witness_grisvard_footprint

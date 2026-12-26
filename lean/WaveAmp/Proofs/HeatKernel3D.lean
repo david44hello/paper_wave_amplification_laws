@@ -13,11 +13,11 @@ import Mathlib.Tactic
 
 Proves parts (a) and (b) of Theorem 5 (`thm:3d`):
 - Exact Gaussian/Gamma flat half-space benchmark integral for `d ∈ {1, 2, 3}`.
-- **Theorem 5(a):** Exact Gaussian-band and direction-averaged heat-kernel upper bound (2.25),
+- **Theorem 5(a):** Exact Gaussian-band and direction-averaged heat-kernel upper bound (2.31),
   exact equality whenever `μ_other = 0` (no trapped/guided/singular modes), and the paper's
   piecewise-constant face-adjacency propagation lemma showing that vanishing on an exterior
   subdomain forces `u = 0` across every connected subdomain.
-- **Theorem 5(b):** Wide-band topographic and `c^{-d}` scaling law (2.26) via our Lean-proved
+- **Theorem 5(b):** Wide-band topographic and `c^{-d}` scaling law (2.32) via our Lean-proved
   Karamata Tauberian theorem (`karamata_laplace_tauberian`) over the cited Mosco/Davies blow-up
   input (`ConeBlowupData`), together with the exact ridge (`π / θ`), 3D conical peak
   (`2π / Θ_peak`), and `c^{-d}` specializations.

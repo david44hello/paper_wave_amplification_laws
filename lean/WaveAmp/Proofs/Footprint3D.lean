@@ -20,12 +20,12 @@ For any `FootprintResolventSpace V B` and nonzero real surface footprint `φ : B
   (`Im Y_φ(η) = 0` for `η > 0`).
 - Uniform bound `Y_φ(η) ≤ C_D ‖φ‖²` for `η ≥ 1` via the multiplicative trace inequality,
   forcing vanishing Herglotz slope (`a_φ = 0`) and establishing the Herglotz–Poisson measure
-  representation (2.27) on both `ℝ` (`1/π`) and `[0, ∞)` (`2/π`).
+  representation (2.33) on both `ℝ` (`1/π`) and `[0, ∞)` (`2/π`).
 - Exact real-axis variational maximum characterization
   `Y_φ(η) = max_{v ∈ V} { 2 ⟨φ, γ v⟩ - (1/η) a(v, v) - η m(v, v) }`.
 - Monotonicity in `(κ, ρ)`: `a₁ ≤ a₂` and `m₁ ≤ m₂` imply `Y_φ^{(2)}(η) ≤ Y_φ^{(1)}(η)` for all
   `η > 0`.
-- Body-wave spectral lower bound (2.27).
+- Body-wave spectral lower bound (2.33).
 - Concrete non-vacuity witness showing all hypotheses of `FootprintResolventSpace` hold jointly.
 -/
 
@@ -891,7 +891,7 @@ theorem theorem_3d_part_c_monotone {V B : Type*}
     linarith [hv₁ v₁, hv₁ e, hnonneg]
   linarith
 
-/-- **Theorem 5(c) (Body-wave spectral lower bound (2.27)):**
+/-- **Theorem 5(c) (Body-wave spectral lower bound (2.33)):**
 Given the spectral decomposition `dμ_φ = dμ_φ^{body} + dμ_φ^{other}` with nonnegative `μ_other`
 and body-wave density `f_body(ω) ≥ 0`, `Y_φ(η) ≥ (2/π) ∫_0^∞ (η / (η² + ω²)) f_body(ω) dω`. -/
 theorem theorem_3d_part_c_body_lower {Y_η : ℝ} {μ_other : Measure ℝ} {f_body : ℝ → ℝ}
